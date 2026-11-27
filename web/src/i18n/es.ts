@@ -91,4 +91,6 @@ export const es: { [K in keyof typeof en]: string } = {
   recap: 'Resumen',
   lawsCited: 'Leyes de World Rugby',
   signalsInLesson: 'Gestos del árbitro de esta lección',
+  signalTryTitle: 'Ensayo y ensayo de castigo',
+  signalTryDesc: 'De espaldas a la línea de balón muerto, con el brazo levantado en vertical.',
 };

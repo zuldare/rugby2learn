@@ -174,3 +174,19 @@ test('startAt resumes on a step without animating from step 0, even with motion 
   expectAtSnapshot(root, 4);
   expect(raf.mock.calls.length).toBe(0);
 });
+
+test('a numeric arc lifts the ball that many metres at mid-flight (kicks)', async () => {
+  const kick = structuredClone(scene);
+  kick.steps[arcStep]!.moves = [{ entity: 'ball', pos: { x: 24.5, y: 34 }, arc: 6 }];
+  const root = document.createElement('div'); root.innerHTML = renderScene(kick, { step: 0 });
+  document.body.append(root);
+  const p = new LessonPlayer(root, kick, { reducedMotion: false });
+  players.push(p);
+  p.goTo(arcStep - 1); await vi.advanceTimersByTimeAsync(MOVE_MS + 100);
+  p.goTo(arcStep);
+  await vi.advanceTimersByTimeAsync(MOVE_MS / 2);
+  const mid = at(root, 'ball');
+  const from = project(resolveSnapshots(kick)[arcStep - 1]!.ball!.pos);
+  const to = project(resolveSnapshots(kick)[arcStep]!.ball!.pos);
+  expect(mid.sy).toBeLessThan((from.sy + to.sy) / 2 - 5 * 32); // ~6 m up, well above a 1.5 m pass
+});

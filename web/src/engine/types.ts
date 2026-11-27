@@ -5,7 +5,7 @@ import type { SignalName } from './signals';
 export type { Locale, LawKey, SignalName };
 export type Category = 'basics' | 'common-fouls' | 'ground' | 'set-pieces' | 'referee';
 export type Level = 'beginner' | 'intermediate' | 'advanced';
-export type EntityKind = 'player' | 'referee' | 'ball' | 'line' | 'zone';
+export type EntityKind = 'player' | 'referee' | 'ball' | 'line' | 'zone' | 'posts';
 export type Tone = 'neutral' | 'accent' | 'warn' | 'danger';
 export type Team = 'a' | 'b';
 export type Pose = 'standing' | 'bound' | 'ground';
@@ -30,7 +30,8 @@ export type Entity = {
 };
 
 /** What changes for one entity at a step; omitted fields carry over from the previous step. */
-export type Move = { entity: string; pos?: IsoPoint; to?: IsoPoint; pose?: Pose; arc?: boolean };
+/** `arc`: true for a pass (ARC_HEIGHT), or the height in metres at mid-flight (kicks). */
+export type Move = { entity: string; pos?: IsoPoint; to?: IsoPoint; pose?: Pose; arc?: boolean | number };
 
 export type LawRef = { number: number; key: LawKey };
 export type RefereeRef = { signal?: SignalName; law?: LawRef; outcome?: Outcome; card?: Card };

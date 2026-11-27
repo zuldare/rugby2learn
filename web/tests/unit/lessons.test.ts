@@ -2,7 +2,10 @@ import { listLessons, loadLesson } from '../../src/lib/lessons';
 
 test('listLessons returns the real lessons and never the fixtures', async () => {
   const slugs = (await listLessons()).map((l) => l.slug);
-  expect([...slugs].sort()).toEqual(['tackle-ruck']);
+  const { catalogSlugs } = await import('../../src/lib/catalog');
+  expect(slugs).toContain('tackle-ruck');
+  expect(slugs).not.toContain('demo');
+  for (const s of slugs) expect(catalogSlugs.has(s), s).toBe(true);
 });
 
 test('loadLesson rejects unknown slug', async () => {

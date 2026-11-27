@@ -256,9 +256,14 @@ test('the camera frames each step without changing the canvas height', async ({ 
   const first = await read();
   expect(first.vb[2]).toBeLessThan(first.full[2]);                         // step 1 is zoomed in
   expect(first.vb[2] / first.vb[3]).toBeCloseTo(first.full[2] / first.full[3], 2);
-  await page.evaluate(() => { location.hash = 'step-joining'; });
-  await expect.poll(async () => (await read()).vb[2]).toBeGreaterThan(first.vb[2]);   // a fuller step shows more
-  expect((await read()).h).toBe(first.h);
+  for (const id of ['offside-lines', 'use-it']) {
+    await page.evaluate((s) => { location.hash = `step-${s}`; }, id);
+    await page.waitForTimeout(600);
+    const now = await read();
+    expect(now.vb[2] / now.vb[3]).toBeCloseTo(first.full[2] / first.full[3], 2); // same aspect: the canvas never jumps
+    expect(now.vb[2]).toBeLessThanOrEqual(now.full[2] + 0.5);
+    expect(now.h).toBe(first.h);
+  }
 });
 
 for (const width of [320, 768, 1024, 1280, 1920])

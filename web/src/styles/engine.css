@@ -45,6 +45,10 @@
 .fig-arms { fill: none; stroke: var(--ink); stroke-width: 4px; stroke-linecap: round; }
 .fig-ball { fill: var(--ball); stroke: var(--team-ink); }
 
+/* Goal posts */
+.fig-post, .fig-crossbar { fill: none; stroke: var(--pitch-line); stroke-width: 5px; stroke-linecap: round; }
+.fig-crossbar { stroke-width: 4px; }
+
 /* Ground marks */
 .fig-line {
   fill: none;

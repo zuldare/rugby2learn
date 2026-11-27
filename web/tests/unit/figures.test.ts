@@ -58,3 +58,13 @@ test('super deformed: the head is at least as tall as the shirt and legs togethe
   expect(2 * r).toBeGreaterThanOrEqual(Number(h) + legs);
   expect(svg).toMatch(/<text[^>]*>9<\/text>/);
 });
+
+test('posts draw two uprights and a crossbar, taller than a player', () => {
+  const posts: Entity = { id: 'gp', kind: 'posts', pos: { x: 100, y: 35 }, tone: 'neutral' };
+  const svg = figureMarkup(posts, { pos: posts.pos });
+  expect(svg.match(/class="fig-post"/g)).toHaveLength(2);
+  expect(svg).toContain('fig-crossbar');
+  const box = figureBox(posts, { pos: posts.pos });
+  const pb = figureBox(player('a'), { pos: posts.pos });
+  expect(box.maxY - box.minY).toBeGreaterThan(pb.maxY - pb.minY);
+});

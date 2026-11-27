@@ -77,7 +77,9 @@ export class LessonPlayer {
     this.current = i;
     const step = this.scene.steps[i]!;
     const target = this.snapshots[i]!;
-    const arcs = forwardOne ? new Set(step.moves.filter((m) => m.arc).map((m) => m.entity)) : new Set<string>();
+    const arcs = new Map<string, number>(
+      forwardOne ? step.moves.filter((m) => m.arc).map((m) => [m.entity, typeof m.arc === 'number' ? m.arc : ARC_HEIGHT]) : [],
+    );
 
     for (const el of this.figures()) {
       const id = el.dataset.id ?? '';
@@ -150,7 +152,7 @@ export class LessonPlayer {
   }
 
   /** Draws every entity between `from` and `to` at progress `t`; arcing entities rise and fall. */
-  private draw(from: Snapshot, to: Snapshot, t: number, arcs: Set<string>): void {
+  private draw(from: Snapshot, to: Snapshot, t: number, arcs: Map<string, number>): void {
     for (const el of this.figures()) {
       const id = el.dataset.id ?? '';
       const e = this.entity(id);
@@ -159,7 +161,8 @@ export class LessonPlayer {
       if (!e || !a || !b) continue;
       const state: EntityState = { ...b, pos: lerpPt(a.pos, b.pos, t) };
       if (isPositioned(e)) {
-        if (arcs.has(id)) state.pos.z = 4 * ARC_HEIGHT * t * (1 - t);
+        const h = arcs.get(id);
+        if (h !== undefined) state.pos.z = 4 * h * t * (1 - t);
         el.setAttribute('transform', figureTransform(state));
       } else if (a.to && b.to) {
         state.to = lerpPt(a.to, b.to, t);

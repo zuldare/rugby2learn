@@ -21,7 +21,10 @@ const HEAD_R = 14;
 const SHADOW = { rx: 15, ry: 6 };
 const BALL = { rx: 8, ry: 5 };
 
-export const isPositioned = (e: Entity): boolean => e.kind === 'player' || e.kind === 'referee' || e.kind === 'ball';
+export const isPositioned = (e: Entity): boolean => e.kind !== 'line' && e.kind !== 'zone';
+
+/** Goal posts (Law 1): uprights 5.6 m apart, crossbar 3 m up; uprights drawn 8 m tall. */
+const POSTS = { half: 2.8, bar: 3, top: 8 };
 
 /** Super-deformed player: oversized head with eyes looking ahead, small shirt with the number, stubby legs. */
 function chibiMarkup(pose: Pose, cls: string, fill: string, label?: string): string {
@@ -73,6 +76,14 @@ export function figureMarkup(e: Entity, state: EntityState): string {
         `<ellipse class="fig-shadow fig-ball-shadow" cx="0" cy="0" rx="${BALL.rx}" ry="${n(BALL.ry / 2)}"/>` +
         `<ellipse class="fig-ball" cx="0" cy="${-BALL.ry}" rx="${BALL.rx}" ry="${BALL.ry}"/>`
       );
+    case 'posts': {
+      const pt = (y: number, z: number) => { const p = project({ x: 0, y, z }); return `${n(p.sx)},${n(p.sy)}`; };
+      return (
+        `<path class="fig-post" d="M${pt(-POSTS.half, 0)} L${pt(-POSTS.half, POSTS.top)}"/>` +
+        `<path class="fig-post" d="M${pt(POSTS.half, 0)} L${pt(POSTS.half, POSTS.top)}"/>` +
+        `<path class="fig-crossbar" d="M${pt(-POSTS.half, POSTS.bar)} L${pt(POSTS.half, POSTS.bar)}"/>`
+      );
+    }
     case 'line': {
       const a = project(state.pos);
       const b = project(state.to ?? state.pos);
@@ -102,6 +113,10 @@ export function figureBox(e: Entity, state: EntityState): Box {
     };
   }
   const o = project(state.pos);
+  if (e.kind === 'posts') {
+    const pts = [-POSTS.half, POSTS.half].flatMap((y) => [project({ ...state.pos, y: state.pos.y + y }), project({ ...state.pos, y: state.pos.y + y, z: POSTS.top })]);
+    return { minX: Math.min(...pts.map((p) => p.sx)) - 3, minY: Math.min(...pts.map((p) => p.sy)), maxX: Math.max(...pts.map((p) => p.sx)) + 3, maxY: Math.max(...pts.map((p) => p.sy)) };
+  }
   if (e.kind === 'ball') return { minX: o.sx - BALL.rx, minY: o.sy - 2 * BALL.ry, maxX: o.sx + BALL.rx, maxY: o.sy + BALL.ry };
   const { w, h } = BODY[state.pose ?? 'standing'];
   const half = Math.max(w / 2 + (state.pose === 'ground' ? 2 * HEAD_R : 0), SHADOW.rx);

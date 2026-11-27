@@ -83,9 +83,9 @@ export function fullViewBox(scene: Scene): ViewBox {
   return full;
 }
 
-/** Screen boxes of the entities visible at a step, for framing. */
+/** Screen boxes of the figures visible at a step, for framing. Lines and zones are left out: they span the pitch window and would keep the camera zoomed out. */
 export function visibleBoxes(scene: Scene, step: SceneStep, snapshot: Snapshot): Box[] {
-  return scene.entities.filter((e) => step.visible.includes(e.id)).map((e) => figureBox(e, snapshot[e.id]!));
+  return scene.entities.filter((e) => isPositioned(e) && step.visible.includes(e.id)).map((e) => figureBox(e, snapshot[e.id]!));
 }
 
 /** `translate(sx sy)` for a positioned figure at a state (z lifts the ball in flight). */

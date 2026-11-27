@@ -14,6 +14,7 @@ export const SIGNALS = [
   'handling-in-ruck', // Handling ball in ruck or scrum
   'joining-from-side', // Joining a ruck or a maul in front of the back foot and from the side
   'offside-ruck', // Offside at scrum, ruck or maul
+  'try', // Try and penalty try
 ] as const;
 export type SignalName = (typeof SIGNALS)[number];
 
@@ -59,6 +60,7 @@ const GESTURES: Record<SignalName, Gesture> = {
     arms: [LEFT_DOWN, '74,52 114,52'],
     extra: `<path class="sig-motion" d="M82,38 L114,38"/>${arrow(116, 38, 'right')}`,
   },
+  try: { arms: [LEFT_DOWN, '74,50 78,6'] },
   'offside-ruck': {
     arms: [LEFT_DOWN, '74,52 80,114'],
     extra: `<path class="sig-motion" d="M62,124 Q80,138 100,122"/>${arrow(100, 122, 'right')}`,

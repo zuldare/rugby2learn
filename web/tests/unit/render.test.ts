@@ -83,3 +83,12 @@ test('parseBox', () => {
 test('the ball is filled with a token that stands out on the pitch', () => {
   expect(renderScene(scene, { step: 0 })).toContain('class="fig-ball"');
 });
+
+test('camera framing ignores lines and zones, which span the whole pitch window', async () => {
+  const { visibleBoxes } = await import('../../src/engine/render');
+  const snaps = resolveSnapshots(scene);
+  const step = scene.steps[4]!; // offside line and gate zone are visible
+  const boxes = visibleBoxes(scene, step, snaps[4]!);
+  const figures = step.visible.filter((id) => !['off', 'gate'].includes(id));
+  expect(boxes).toHaveLength(figures.length);
+});

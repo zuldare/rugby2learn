@@ -89,4 +89,6 @@ export const en = {
   recap: 'Recap',
   lawsCited: 'World Rugby laws',
   signalsInLesson: 'Referee signals in this lesson',
+  signalTryTitle: 'Try and penalty try',
+  signalTryDesc: 'Back to the dead-ball line, arm raised straight up.',
 } as const;

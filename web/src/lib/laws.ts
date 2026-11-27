@@ -25,8 +25,10 @@ export const CARDS = ['yellow', 'red'] as const satisfies readonly Card[];
 
 /** World Rugby Passport page per law. Only verified slugs are listed; others link to the law index. */
 const LAW_PAGES: Partial<Record<LawKey, string>> = {
+  scoring: '8-scoring',
   tackle: '14-tackle',
   ruck: '15-ruck',
+  'in-goal': '21-in-goal',
 };
 const LAW_INDEX = 'https://passport.world.rugby/laws-of-the-game/laws-by-number/';
 
