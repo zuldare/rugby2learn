@@ -40,19 +40,6 @@ function resolveColour(value: string, t: Record<string, string>): string {
   throw new Error(`Unresolvable colour: ${value}`);
 }
 
-for (const theme of ['paper', 'blueprint', 'dark'] as const) {
-  const t = readTokens(css, theme);
-  const shiki = Object.keys(t).filter((k) => k.startsWith('--shiki-') && k !== '--shiki-background');
-  test(`${theme}: defines the shiki token colours`, () => {
-    expect(shiki).toEqual(expect.arrayContaining(['--shiki-foreground', '--shiki-token-keyword', '--shiki-token-string', '--shiki-token-comment']));
-  });
-  test.each(shiki)(`${theme}: %s readable on surface and highlighted line ≥ 4.5`, (k) => {
-    expect(t[k]).toMatch(/var\(--/); // derived from the palette, never a loose hex
-    const fg = resolveColour(t[k]!, t);
-    expect(contrastRatio(fg, t['--surface']!)).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio(fg, resolveColour(t['--code-hl']!, t))).toBeGreaterThanOrEqual(4.5);
-  });
-}
 
 for (const theme of ['paper', 'blueprint', 'dark'] as const) {
   const t = readTokens(css, theme);

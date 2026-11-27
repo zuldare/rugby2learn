@@ -1,5 +1,4 @@
 import type { Locale } from '../i18n';
-import type { Snippet } from '../lib/snippets';
 import type { IconName } from './icons';
 
 export type { Locale };
@@ -27,14 +26,11 @@ export type Link = { id: string; from: string; to: string; style: LinkStyle };
 
 export type Packet = { link: string; label: string; reverse?: boolean };
 
-export type SnippetRef = { file: string; region: string; highlight: number[] };
-
 export type SceneStep = {
   id: string;
   visible: string[];
   highlight: string[];
   packets: Packet[];
-  code?: SnippetRef;
 };
 
 export type Scene = { entities: Entity[]; links: Link[]; steps: SceneStep[] };
@@ -66,8 +62,6 @@ export type Lesson = {
   category: Category;
   scene: Scene;
   texts: Record<Locale, LessonText>;
-  /** Loaded code snippets keyed `${file}#${region}`. */
-  snippets: Map<string, Snippet>;
 };
 
-export type ResolvedStep = SceneStep & { text: StepText; snippet?: Snippet };
+export type ResolvedStep = SceneStep & { text: StepText };

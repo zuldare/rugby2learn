@@ -1,11 +1,10 @@
-// rehecho en Task 2: la fixture depende de examples/ hasta que se quite el código
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const webRoot = resolve(__dirname, '../..');
 
-test.skip('build emits both locales with hreflang, step sections and svg', async () => {
+test('build emits both locales with hreflang, step sections and svg', async () => {
   execSync('pnpm astro build', { cwd: webRoot, env: { ...process.env, R2L_FIXTURES: '1' } });
   for (const lang of ['es', 'en']) {
     const html = readFileSync(`${webRoot}/dist/${lang}/patterns/demo/index.html`, 'utf8');
@@ -13,13 +12,14 @@ test.skip('build emits both locales with hreflang, step sections and svg', async
     expect(html).toContain('rel="alternate" hreflang="es"'); expect(html).toContain('rel="alternate" hreflang="en"');
     expect(html.match(/class="step-text"/g)?.length).toBe(6);
     expect(html).toContain('<svg'); expect(html).toContain('role="img"');
-    expect(html).toContain('var(--shiki-');
+    expect(html).not.toContain('examples/');
+    expect(html).not.toContain('code-panel');
   }
   expect(readFileSync(`${webRoot}/dist/index.html`, 'utf8')).toContain('<noscript>');
 }, 120_000);
 
-test.skip('every page has a footer with the author LinkedIn and GitHub links', () => {
-  for (const page of ['es/index.html', 'en/index.html', 'es/patterns/strategy/index.html', 'en/patterns/strategy/cheatsheet/index.html']) {
+test('every page has a footer with the author LinkedIn and GitHub links', () => {
+  for (const page of ['es/index.html', 'en/index.html', 'es/patterns/demo/index.html', 'en/patterns/demo/cheatsheet/index.html']) {
     const html = readFileSync(`${webRoot}/dist/${page}`, 'utf8');
     const footer = html.slice(html.indexOf('<footer class="site-footer"'), html.indexOf('</footer>'));
     expect(footer).toContain('href="https://www.linkedin.com/in/jaimehernandezortiz"');
@@ -29,26 +29,27 @@ test.skip('every page has a footer with the author LinkedIn and GitHub links', (
   }
 });
 
-test.skip('SEO and a11y basics on strategy pages', () => {
-  const html = readFileSync(`${webRoot}/dist/es/patterns/strategy/index.html`, 'utf8');
-  expect(html).toMatch(/<link rel="canonical" href="https:\/\/patterns2learn\.vercel\.app\/es\/patterns\/strategy\/?"/);
-  expect(html).toContain('hreflang="x-default" href="https://patterns2learn.vercel.app/"');
-  expect(html).toContain('property="og:image" content="https://patterns2learn.vercel.app/og.png"');
+test('SEO and a11y basics on demo pages', () => {
+  const html = readFileSync(`${webRoot}/dist/es/patterns/demo/index.html`, 'utf8');
+  expect(html).toMatch(/<link rel="canonical" href="https:\/\/rugby2learn\.vercel\.app\/es\/patterns\/demo\/?"/);
+  expect(html).toContain('hreflang="x-default" href="https://rugby2learn.vercel.app/"');
+  expect(html).toContain('property="og:image" content="https://rugby2learn.vercel.app/og.png"');
   expect(html).toContain('name="twitter:card" content="summary_large_image"');
   expect(html).toContain('rel="icon"');
-  expect(html).toMatch(/aria-describedby="describe-problem"/);
+  expect(html).toMatch(/aria-describedby="describe-intro"/);
   expect(existsSync(`${webRoot}/dist/sitemap-index.xml`)).toBe(true);
   expect(existsSync(`${webRoot}/dist/og.png`)).toBe(true);
-  expect(readFileSync(`${webRoot}/dist/robots.txt`, 'utf8')).toContain('Sitemap: https://patterns2learn.vercel.app/sitemap-index.xml');
+  expect(readFileSync(`${webRoot}/dist/robots.txt`, 'utf8')).toContain('Sitemap: https://rugby2learn.vercel.app/sitemap-index.xml');
   const root = readFileSync(`${webRoot}/dist/index.html`, 'utf8');
   expect(root).not.toContain('rel="canonical"');
-  expect(root).toContain('hreflang="x-default" href="https://patterns2learn.vercel.app/"');
+  expect(root).toContain('hreflang="x-default" href="https://rugby2learn.vercel.app/"');
 });
 
+// rehecho en Task 5 (catálogo de rugby)
 test.skip('home lists the start-here path with the finished lessons linked', () => {
   for (const lang of ['es', 'en']) {
     const home = readFileSync(`${webRoot}/dist/${lang}/index.html`, 'utf8');
-    expect(home).toContain(`href="/${lang}/patterns/strategy/"`);
+    expect(home).toContain(`href="/${lang}/patterns/demo/"`);
     expect(home).toContain(`href="/${lang}/patterns/singleton/"`);
     expect(home).toContain(`href="/${lang}/patterns/proxy/"`);
     expect(home).toContain(`href="/${lang}/patterns/template-method/"`);
@@ -68,6 +69,7 @@ test.skip('home lists the start-here path with the finished lessons linked', () 
   }
 });
 
+// rehecho en Task 5 (catálogo de rugby)
 test.skip('course tree shows all 23 GoF patterns, unfinished ones as coming soon', async () => {
   const { listLessons } = await import('../../src/lib/lessons');
   const { CATALOG } = await import('../../src/lib/catalog');
@@ -78,7 +80,7 @@ test.skip('course tree shows all 23 GoF patterns, unfinished ones as coming soon
   const done = inCatalog;
   const extra = slugs.length - inCatalog;
   for (const lang of ['es', 'en']) {
-    for (const page of [`${lang}/index.html`, `${lang}/patterns/strategy/index.html`]) {
+    for (const page of [`${lang}/index.html`, `${lang}/patterns/demo/index.html`]) {
       const html = readFileSync(`${webRoot}/dist/${page}`, 'utf8');
       const tree = html.slice(html.indexOf('tree-card--course'), html.indexOf('tree-card--sheets'));
       const sheets = html.slice(html.indexOf('tree-card--sheets'), html.indexOf('</aside>', html.indexOf('tree-card--sheets')));
@@ -98,47 +100,10 @@ test.skip('course tree shows all 23 GoF patterns, unfinished ones as coming soon
   }
 });
 
-test.skip('donate placeholder URL is never published', () => {
-  for (const page of ['es/index.html', 'en/patterns/strategy/index.html', 'es/patterns/strategy/cheatsheet/index.html']) {
+test('donate placeholder URL is never published', () => {
+  for (const page of ['es/index.html', 'en/patterns/demo/index.html', 'es/patterns/demo/cheatsheet/index.html']) {
     const html = readFileSync(`${webRoot}/dist/${page}`, 'utf8');
     expect(html, page).not.toContain('REPLACE_ME');
   }
 });
 
-test.skip.each([
-  ['strategy', 'behavioral'],
-  ['singleton', 'creational'],
-  ['proxy', 'structural'],
-  ['template-method', 'behavioral'],
-  ['observer', 'behavioral'],
-  ['decorator', 'structural'],
-  ['chain-of-responsibility', 'behavioral'],
-  ['factory-method', 'creational'],
-  ['builder', 'creational'],
-  ['adapter', 'structural'],
-  ['facade', 'structural'],
-  ['composite', 'structural'],
-  ['command', 'behavioral'],
-  ['state', 'behavioral'],
-  ['abstract-factory', 'creational'],
-  ['iterator', 'behavioral'],
-  ['mediator', 'behavioral'],
-  ['prototype', 'creational'],
-  ['visitor', 'behavioral'],
-  ['bridge', 'structural'],
-  ['memento', 'behavioral'],
-  ['flyweight', 'structural'],
-  ['interpreter', 'behavioral'],
-])('%s lesson and cheatsheet link to the runnable example', (slug, category) => {
-  const href = `href="https://github.com/zuldare/patterns2learn/tree/main/examples/${category}/${slug}"`;
-  for (const lang of ['es', 'en']) {
-    for (const page of [`${lang}/patterns/${slug}/index.html`, `${lang}/patterns/${slug}/cheatsheet/index.html`]) {
-      const html = readFileSync(`${webRoot}/dist/${page}`, 'utf8');
-      const link = html.match(new RegExp(`<a[^>]*${href}[^>]*>`))?.[0];
-      expect(link, page).toBeDefined();
-      expect(link).toContain('target="_blank"');
-      expect(link).toContain('rel="noopener"');
-      expect(html).toContain(lang === 'es' ? 'Ejecútalo' : 'Run it');
-    }
-  }
-});

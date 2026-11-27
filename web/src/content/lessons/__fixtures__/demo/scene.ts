@@ -3,7 +3,6 @@ import type { Category, Scene } from '../../../../engine/types';
 /** Fixture lesson used by the build smoke test (only loaded when R2L_FIXTURES=1). */
 export const category: Category = 'behavioral';
 
-const S = 'behavioral/strategy/src/main/java/com/patterns2learn/box/strategy';
 
 const scene: Scene = {
   entities: [
@@ -25,35 +24,30 @@ const scene: Scene = {
       visible: ['client', 'ctx', 'strategy'],
       highlight: ['strategy'],
       packets: [],
-      code: { file: `${S}/PricingStrategy.java`, region: 'pricing-interface', highlight: [2] },
     },
     {
       id: 'service',
       visible: ['client', 'ctx', 'strategy', 'service'],
       highlight: ['service'],
       packets: [],
-      code: { file: `${S}/PricingService.java`, region: 'service-map', highlight: [1, 3, 4, 5] },
     },
     {
       id: 'request',
       visible: ['client', 'ctx', 'strategy', 'service'],
       highlight: [],
       packets: [{ link: 'l-call', label: 'plan=ten-pack' }],
-      code: { file: `${S}/PricingService.java`, region: 'service-map', highlight: [7, 8] },
     },
     {
       id: 'strategies',
       visible: ['client', 'ctx', 'strategy', 'service', 'tenpack'],
       highlight: ['tenpack'],
       packets: [],
-      code: { file: `${S}/TenPackPricing.java`, region: 'ten-pack-strategy', highlight: [1, 2] },
     },
     {
       id: 'price',
       visible: ['client', 'ctx', 'strategy', 'service', 'tenpack'],
       highlight: ['tenpack'],
       packets: [{ link: 'l-call', label: '120.00 EUR', reverse: true }],
-      code: { file: `${S}/TenPackPricing.java`, region: 'ten-pack-strategy', highlight: [5] },
     },
   ],
 };

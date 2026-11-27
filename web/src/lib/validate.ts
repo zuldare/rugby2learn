@@ -1,15 +1,8 @@
 import { isIconName } from '../engine/icons';
 import { locales } from '../i18n';
 import type { Locale, LessonText, Scene } from '../engine/types';
-import type { Snippet } from './snippets';
 
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
-
-/** Snippet files are relative to examples/: no `..` segments, no absolute or drive paths. */
-export function isSafeSnippetPath(file: string): boolean {
-  if (file === '' || file.startsWith('/') || file.startsWith('\\') || /^[a-zA-Z]:/.test(file)) return false;
-  return !file.split(/[\\/]/).includes('..');
-}
 
 function duplicates(ids: string[]): string[] {
   const seen = new Set<string>();
@@ -69,7 +62,6 @@ export function validateLesson(
   slug: string,
   scene: Scene,
   texts: Record<Locale, LessonText>,
-  snippets: Map<string, Snippet>,
 ): string[] {
   const errors: string[] = [];
   const sceneFile = `${slug}/scene.ts`;
@@ -114,26 +106,6 @@ export function validateLesson(
     for (const p of step.packets) {
       if (!linkIds.has(p.link)) {
         errors.push(`${sceneFile}: step "${step.id}" references unknown link "${p.link}"`);
-      }
-    }
-    // Rule 3: snippet highlight lines
-    if (step.code && !isSafeSnippetPath(step.code.file)) {
-      errors.push(
-        `${sceneFile}: step "${step.id}" snippet file "${step.code.file}" must be a relative path inside examples/ (no "..", not absolute)`,
-      );
-    } else if (step.code) {
-      const key = `${step.code.file}#${step.code.region}`;
-      const snip = snippets.get(key);
-      if (!snip) {
-        errors.push(`${sceneFile}: step "${step.id}" snippet "${key}" not loaded`);
-      } else {
-        for (const line of step.code.highlight) {
-          if (line < 1 || line > snip.lineCount) {
-            errors.push(
-              `${sceneFile}: step "${step.id}" highlight line ${line} outside snippet "${key}" (1..${snip.lineCount})`,
-            );
-          }
-        }
       }
     }
   }

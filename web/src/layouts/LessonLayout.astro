@@ -1,14 +1,11 @@
 ---
-import '../styles/code.css';
 import '../styles/lesson.css';
 import BaseLayout from './BaseLayout.astro';
-import CodePanel from '../components/CodePanel.astro';
 import CourseTree from '../components/CourseTree.astro';
 import IsoCanvas from '../components/IsoCanvas.astro';
 import StepBar from '../components/StepBar.astro';
 import DonateCard from '../components/DonateCard.astro';
 import Quiz from '../components/Quiz.astro';
-import RunItLink from '../components/RunItLink.astro';
 import StepPanel from '../components/StepPanel.astro';
 import type { Lesson } from '../engine/types';
 import { resolveSteps } from '../lib/lessons';
@@ -68,11 +65,9 @@ const sceneJson = JSON.stringify(lesson.scene).replace(/</g, '\\u003c');
       <IsoCanvas scene={lesson.scene} steps={steps} label={text.title} />
       <StepBar lang={lang} steps={steps} />
       <StepPanel lang={lang} steps={steps} cheatsheetHref={`/${lang}/patterns/${lesson.slug}/cheatsheet/`} />
-      <CodePanel lang={lang} steps={steps} />
       </div>
       <div class="lesson-end">
         <Quiz lang={lang} slug={lesson.slug} questions={text.quiz} />
-        <p class="lesson-end__run"><RunItLink lang={lang} lesson={lesson} class="btn" /></p>
         <DonateCard lang={lang} />
       </div>
       <script type="application/json" data-lesson-scene set:html={sceneJson} />

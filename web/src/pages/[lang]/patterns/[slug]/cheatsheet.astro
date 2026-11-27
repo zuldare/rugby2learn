@@ -1,15 +1,11 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import '../../../../styles/code.css';
 import '../../../../styles/lesson.css';
 import CourseTree from '../../../../components/CourseTree.astro';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import RunItLink from '../../../../components/RunItLink.astro';
 import printCss from '../../../../styles/print.css?url';
-import { highlightJava } from '../../../../lib/highlight';
 import { renderScene } from '../../../../engine/render';
 import { listLessons, resolveSteps } from '../../../../lib/lessons';
-import { structureOf } from '../../../../lib/structure';
 import type { Lesson } from '../../../../engine/types';
 import { locales, t, type Locale } from '../../../../i18n';
 
@@ -30,9 +26,6 @@ const steps = resolveSteps(lesson, lang);
 const last = steps.find((s) => s.id === 'recap') ?? steps[steps.length - 1]!;
 // Static mini diagram with the recap step baked in, so it needs no JS.
 const svg = renderScene(lesson.scene, { step: last, label: text.title });
-const codeHtml = last.snippet ? await highlightJava(last.snippet.code, last.code?.highlight ?? []) : undefined;
-const codeFile = last.snippet?.file.split('/').pop();
-const uml = structureOf(lesson.slug);
 ---
 <BaseLayout lang={lang} title={`${t(lang, 'cheatsheet')}: ${text.title} — patterns2learn`} description={recap.intent} path={`/patterns/${lesson.slug}/cheatsheet/`} hasTree>
   <link slot="head" rel="stylesheet" href={printCss} media="print" />
@@ -52,15 +45,6 @@ const uml = structureOf(lesson.slug);
       <h2>{t(lang, 'intent')}</h2>
       <p>{recap.intent}</p>
     </section>
-    {uml && (
-      <section class="sheet__uml" aria-labelledby="uml-title">
-        <h2 id="uml-title">{t(lang, 'structure')}</h2>
-        {/* Mermaid source; scripts/uml.ts swaps it for the rendered SVG. Without JS the source stays readable. */}
-        <figure class="sheet__uml-figure" role="img" aria-label={t(lang, 'structureAlt')}>
-          <pre class="sheet__uml-src" data-uml>{uml}</pre>
-        </figure>
-      </section>
-    )}
     <div class="sheet__cols">
       <section class="sheet__diagram">
         <div class="sheet__svg" set:html={svg} />
@@ -70,12 +54,6 @@ const uml = structureOf(lesson.slug);
         <ul>{recap.participants.map((p) => <li>{p}</li>)}</ul>
       </section>
     </div>
-    {codeHtml && (
-      <section class="sheet__code code-snippet">
-        <p class="code-snippet__file">{codeFile}</p>
-        <Fragment set:html={codeHtml} />
-      </section>
-    )}
     <div class="sheet__cols sheet__cols--even">
       <section>
         <h2>{t(lang, 'pros')}</h2>
@@ -92,13 +70,12 @@ const uml = structureOf(lesson.slug);
         </section>
       )}
     </div>
-    <p class="sheet__back"><a href={`/${lang}/patterns/${lesson.slug}/`}>← {text.title}</a> · <RunItLink lang={lang} lesson={lesson} /></p>
+    <p class="sheet__back"><a href={`/${lang}/patterns/${lesson.slug}/`}>← {text.title}</a></p>
   </article>
   </div>
 </BaseLayout>
 
 <script>
-  import '../../../../scripts/uml';
   import '../../../../scripts/tree-drawer';
   import '../../../../scripts/tree-folds';
   import '../../../../scripts/tree-progress';
@@ -119,11 +96,6 @@ const uml = structureOf(lesson.slug);
   .sheet__cols--even { grid-template-columns: 1fr 1fr 0.8fr; }
   .sheet__svg { border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--bg); padding: 8px; }
   .sheet__svg svg { display: block; width: 100%; height: auto; max-height: 280px; }
-  .sheet__uml-figure { margin: 0; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--bg); padding: 12px; overflow-x: auto; }
-  .sheet__uml-src { margin: 0; font-size: 0.8rem; color: var(--muted); white-space: pre-wrap; }
-  .sheet__uml-src[data-rendered] { white-space: normal; }
-  .sheet__uml-figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; max-height: 520px; }
-  .sheet__code { border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
   .sheet__tags { list-style: none; padding: 0 !important; display: flex !important; flex-wrap: wrap; gap: 8px !important; }
   .sheet__tags li { border: 1.5px solid var(--line); border-radius: 999px; padding: 0 10px; background: var(--surface); }
   .sheet__pros li::marker { content: '+ '; color: var(--accent-ink); font-weight: 700; }

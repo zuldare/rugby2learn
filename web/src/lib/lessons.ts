@@ -1,4 +1,3 @@
-import { resolve } from 'node:path';
 import { locales } from '../i18n';
 import type {
   Category,
@@ -8,9 +7,8 @@ import type {
   ResolvedStep,
   Scene,
 } from '../engine/types';
-import { loadSnippet, type Snippet } from './snippets';
 import { parseLessonText } from './lesson-text';
-import { isSafeSnippetPath, validateLesson } from './validate';
+import { validateLesson } from './validate';
 
 export class LessonValidationError extends Error {
   errors: string[];
@@ -23,8 +21,6 @@ export class LessonValidationError extends Error {
 }
 
 type SceneModule = { default: Scene; category: Category };
-
-const examplesRoot = resolve(process.cwd(), '../examples') // cwd is web/ under vitest and astro build;
 
 const scenes = import.meta.glob<SceneModule>('../content/lessons/*/scene.ts', { eager: true });
 const texts = import.meta.glob<string>('../content/lessons/*/{es,en}.md', {
@@ -86,24 +82,10 @@ export async function loadLesson(slug: string): Promise<Lesson> {
     parsed[locale] = parseLessonText(raw, `${slug}/${locale}.md`);
   }
 
-  const snippets = new Map<string, Snippet>();
-  const errors: string[] = [];
-  for (const step of scene.steps) {
-    if (!step.code) continue;
-    const key = `${step.code.file}#${step.code.region}`;
-    // Unsafe paths are never read; validateLesson reports them.
-    if (snippets.has(key) || !isSafeSnippetPath(step.code.file)) continue;
-    try {
-      snippets.set(key, loadSnippet(examplesRoot, step.code.file, step.code.region));
-    } catch (e) {
-      errors.push(`${slug}/scene.ts: step "${step.id}" ${(e as Error).message}`);
-    }
-  }
-
-  errors.push(...validateLesson(slug, scene, parsed, snippets));
+  const errors = validateLesson(slug, scene, parsed);
   if (errors.length > 0) throw new LessonValidationError(slug, errors);
 
-  return { slug, category: mod.category, scene, texts: parsed, snippets };
+  return { slug, category: mod.category, scene, texts: parsed };
 }
 
 export async function listLessons(): Promise<Lesson[]> {
@@ -116,9 +98,6 @@ export function resolveSteps(lesson: Lesson, lang: Locale): ResolvedStep[] {
   return lesson.scene.steps.map((step) => {
     const text = byId.get(step.id);
     if (!text) throw new Error(`${lesson.slug}/${lang}.md: step "${step.id}" missing`);
-    const snippet = step.code
-      ? lesson.snippets.get(`${step.code.file}#${step.code.region}`)
-      : undefined;
-    return { ...step, text, snippet };
+    return { ...step, text };
   });
 }

@@ -20,19 +20,6 @@
   /* Depth in drawings (ground shadows, socket holes): always darker than --bg. */
   --recess: #1c1f1a;
   --on-accent: var(--ink);
-  /* Code (Shiki css-variables theme): every colour derives from the palette, AA on --surface and --code-hl. */
-  --code-hl: var(--accent-soft);
-  --shiki-foreground: var(--ink);
-  --shiki-background: var(--surface);
-  --shiki-token-keyword: var(--accent-ink);
-  --shiki-token-string: color-mix(in srgb, var(--warn) 70%, var(--ink));
-  --shiki-token-string-expression: color-mix(in srgb, var(--warn) 70%, var(--ink));
-  --shiki-token-constant: var(--danger);
-  --shiki-token-function: color-mix(in srgb, var(--accent-ink) 50%, var(--ink));
-  --shiki-token-parameter: var(--ink);
-  --shiki-token-comment: var(--muted);
-  --shiki-token-punctuation: var(--muted);
-  --shiki-token-link: var(--accent-ink);
 }
 
 :root[data-theme="blueprint"] {
@@ -51,18 +38,6 @@
   --pop-shadow: 2px 3px 0 #061a33;
   --recess: #061a33;
   --on-accent: var(--bg);
-  --code-hl: var(--accent-soft);
-  --shiki-foreground: var(--ink);
-  --shiki-background: var(--surface);
-  --shiki-token-keyword: var(--accent);
-  --shiki-token-string: var(--warn);
-  --shiki-token-string-expression: var(--warn);
-  --shiki-token-constant: var(--danger);
-  --shiki-token-function: var(--accent-ink);
-  --shiki-token-parameter: var(--ink);
-  --shiki-token-comment: var(--muted);
-  --shiki-token-punctuation: var(--muted);
-  --shiki-token-link: var(--accent-ink);
 }
 
 /* Dark: a neutral charcoal IDE-style palette (inspired by classic dark editor themes), Spring green accent. */
@@ -82,22 +57,4 @@
   --pop-shadow: 2px 3px 0 #1b1b1b;
   --recess: #1b1b1b;
   --on-accent: var(--bg);
-  /* Syntax palette for code; every colour AA on --surface and --code-hl. */
-  --syntax-keyword: #e0975c;
-  --syntax-string: #9cbb7e;
-  --syntax-number: #8fb8da;
-  --syntax-function: #ffc66d;
-  --syntax-plain: #b8c4d0;
-  --code-hl: #2a3a2f;
-  --shiki-foreground: var(--syntax-plain);
-  --shiki-background: var(--surface);
-  --shiki-token-keyword: var(--syntax-keyword);
-  --shiki-token-string: var(--syntax-string);
-  --shiki-token-string-expression: var(--syntax-string);
-  --shiki-token-constant: var(--syntax-number);
-  --shiki-token-function: var(--syntax-function);
-  --shiki-token-parameter: var(--syntax-plain);
-  --shiki-token-comment: var(--muted);
-  --shiki-token-punctuation: var(--muted);
-  --shiki-token-link: var(--accent-ink);
 }
