@@ -1,0 +1,92 @@
+---
+/* Figure lab (Task 9): compares two figure styles on a ruck, plus every referee signal.
+   Not linked from the site, noindex, excluded from the sitemap. */
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/700.css';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import '../../styles/engine.css';
+import '../../styles/lesson.css';
+import { renderScene } from '../../engine/render';
+import { signalDesc, signalMarkup, SIGNALS, signalTitle } from '../../engine/signals';
+import type { Scene } from '../../engine/types';
+
+// A ruck seen from the side: a12 tackled on the ground, a4 and b7 bound over the ball,
+// a9 waiting at the base, b6 and a6 behind their offside lines, the referee to one side.
+const ruck: Scene = {
+  frame: { from: { x: 30, y: 22 }, to: { x: 46, y: 36 } },
+  entities: [
+    { id: 'a12', kind: 'player', team: 'a', number: 12, pos: { x: 38, y: 29 }, pose: 'ground', tone: 'neutral' },
+    { id: 'a4', kind: 'player', team: 'a', number: 4, pos: { x: 37.2, y: 28.6 }, pose: 'bound', tone: 'neutral' },
+    { id: 'b7', kind: 'player', team: 'b', number: 7, pos: { x: 39.6, y: 29.2 }, pose: 'bound', tone: 'neutral' },
+    { id: 'a9', kind: 'player', team: 'a', number: 9, pos: { x: 35.6, y: 30.2 }, pose: 'standing', tone: 'neutral' },
+    { id: 'a6', kind: 'player', team: 'a', number: 6, pos: { x: 34.6, y: 26 }, pose: 'standing', tone: 'neutral' },
+    { id: 'b6', kind: 'player', team: 'b', number: 6, pos: { x: 42, y: 32 }, pose: 'standing', tone: 'neutral' },
+    { id: 'ref', kind: 'referee', pos: { x: 39, y: 24.5 }, tone: 'neutral' },
+    { id: 'ball', kind: 'ball', pos: { x: 36.6, y: 29.4 }, tone: 'accent' },
+    { id: 'off-a', kind: 'line', pos: { x: 36.6, y: 22.5 }, to: { x: 36.6, y: 35.5 }, tone: 'warn' },
+    { id: 'off-b', kind: 'line', pos: { x: 40.4, y: 22.5 }, to: { x: 40.4, y: 35.5 }, tone: 'warn' },
+  ],
+  steps: [{ id: 'ruck', visible: ['a12', 'a4', 'b7', 'a9', 'a6', 'b6', 'ref', 'ball', 'off-a', 'off-b'], highlight: [], moves: [] }],
+};
+const styles = [
+  { id: 'pawn', name: 'A · Peón', note: 'Geométrico, continuista con el aire «pop» de patterns2learn.' },
+  { id: 'silhouette', name: 'B · Silueta', note: 'Figura humana simplificada: se lee antes como «jugador».' },
+] as const;
+---
+<!doctype html>
+<html lang="es" data-theme="paper">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Laboratorio de figuras · rugby2learn</title>
+    <script is:inline>
+      (function () {
+        var t = null;
+        try { t = new URLSearchParams(location.search).get('theme') || JSON.parse(localStorage.getItem('r2l:theme')); } catch (e) {}
+        if (t !== 'paper' && t !== 'blueprint' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'paper';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <style>
+      body { background: var(--bg); color: var(--ink); }
+      .lab { max-width: 1280px; margin: 0 auto; padding: 24px 16px 64px; }
+      .lab h1 { margin: 0 0 4px; font-size: 1.5rem; }
+      .lab p { color: var(--muted); max-width: 75ch; }
+      h2 { margin: 32px 0 8px; font-size: 1.15rem; }
+      .card { background: var(--surface); border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 12px; box-shadow: var(--pop-shadow); }
+      .styles { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+      .styles h3 { margin: 0 0 4px; font-size: 1rem; }
+      .signals { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+      .signals .referee-step__signal { grid-template-columns: 80px 1fr; }
+      .signals svg { width: 80px; }
+    </style>
+  </head>
+  <body>
+    <main class="lab">
+      <h1>Laboratorio de figuras</h1>
+      <p>Mismo ruck en los dos estilos candidatos. Cambia de tema con <code>?theme=paper|blueprint|dark</code>.
+        Equipo A en rojo liso, equipo B en azul con rayas (se distinguen también sin color). Las líneas discontinuas son las de fuera de juego.</p>
+      <section class="styles" data-gallery="styles">
+        {styles.map((s) => (
+          <figure class="card stage" data-style={s.id} style="margin:0">
+            <h3>{s.name}</h3>
+            <p>{s.note}</p>
+            <Fragment set:html={renderScene(ruck, { step: 0, label: `Ruck, estilo ${s.name}`, figureStyle: s.id })} />
+          </figure>
+        ))}
+      </section>
+      <h2>Gestos del árbitro</h2>
+      <section class="signals" data-gallery="signals">
+        {SIGNALS.map((name) => (
+          <figure class="card referee-step__signal" data-signal={name} style="margin:0">
+            <Fragment set:html={signalMarkup(name)} />
+            <figcaption><strong>{signalTitle('es', name)}</strong><span class="referee-step__desc">{signalDesc('es', name)}</span></figcaption>
+          </figure>
+        ))}
+      </section>
+    </main>
+  </body>
+</html>

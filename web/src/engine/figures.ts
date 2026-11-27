@@ -21,6 +21,9 @@ const HEAD_R = 7;
 const SHADOW = { rx: 15, ry: 6 };
 const BALL = { rx: 8, ry: 5 };
 
+/** Lab candidates (Task 9): geometric pawn (default) or simplified human silhouette. */
+export type FigureStyle = 'pawn' | 'silhouette';
+
 export const isPositioned = (e: Entity): boolean => e.kind === 'player' || e.kind === 'referee' || e.kind === 'ball';
 
 function bodyMarkup(pose: Pose, cls: string, fill: string, label?: string): string {
@@ -37,15 +40,48 @@ function bodyMarkup(pose: Pose, cls: string, fill: string, label?: string): stri
   );
 }
 
+/** Simplified human: head, shirt (torso) carrying the number, shorts and two legs; posture per pose. */
+function silhouetteMarkup(pose: Pose, cls: string, fill: string, label?: string): string {
+  const num = (x: number, y: number) => (label === undefined ? '' : `<text class="fig-number" x="${x}" y="${y}" dy="0.35em" text-anchor="middle">${label}</text>`);
+  const shadow = `<ellipse class="fig-shadow" cx="0" cy="0" rx="${SHADOW.rx}" ry="${SHADOW.ry}"/>`;
+  if (pose === 'ground') {
+    return (
+      shadow +
+      `<path class="fig-legs" d="M-4,-6 L-22,-4 M-4,-2 L-22,0"/>` +
+      `<rect class="fig-body ${cls}" x="-6" y="-12" width="26" height="12" rx="5" style="fill:${fill}"/>` +
+      `<circle class="fig-head" cx="27" cy="-7" r="${HEAD_R}" style="fill:${fill}"/>` +
+      num(7, -6)
+    );
+  }
+  if (pose === 'bound') {
+    return (
+      shadow +
+      `<path class="fig-legs" d="M-10,-18 L-14,0 M-4,-18 L-2,0"/>` +
+      `<path class="fig-body ${cls}" d="M-14,-30 L14,-34 L16,-20 L-12,-16 Z" style="fill:${fill}"/>` +
+      `<circle class="fig-head" cx="22" cy="-30" r="${HEAD_R}" style="fill:${fill}"/>` +
+      num(1, -25)
+    );
+  }
+  return (
+    shadow +
+    `<path class="fig-legs" d="M-5,-26 L-6,0 M5,-26 L6,0"/>` +
+    `<path class="fig-body ${cls}" d="M-11,-54 L11,-54 L9,-24 L-9,-24 Z" style="fill:${fill}"/>` +
+    `<path class="fig-arms" d="M-11,-52 L-15,-30 M11,-52 L15,-30"/>` +
+    `<circle class="fig-head" cx="0" cy="-${54 + HEAD_R - 1}" r="${HEAD_R}" style="fill:${fill}"/>` +
+    num(0, -40)
+  );
+}
+
 /** Inner markup of an entity. Positioned kinds are local to their feet; lines and zones use absolute coordinates. */
-export function figureMarkup(e: Entity, state: EntityState): string {
+export function figureMarkup(e: Entity, state: EntityState, style: FigureStyle = 'pawn'): string {
+  const body = style === 'silhouette' ? silhouetteMarkup : bodyMarkup;
   switch (e.kind) {
     case 'player': {
       const fill = e.team === 'b' ? 'url(#team-b-stripes)' : 'var(--team-a)';
-      return bodyMarkup(state.pose ?? 'standing', `fig-player team-${e.team}`, fill, String(e.number ?? ''));
+      return body(state.pose ?? 'standing', `fig-player team-${e.team}`, fill, String(e.number ?? ''));
     }
     case 'referee':
-      return bodyMarkup(state.pose ?? 'standing', 'fig-referee', 'var(--ink)');
+      return body(state.pose ?? 'standing', 'fig-referee', 'var(--ink)');
     case 'ball':
       return (
         `<ellipse class="fig-shadow fig-ball-shadow" cx="0" cy="0" rx="${BALL.rx}" ry="${n(BALL.ry / 2)}"/>` +

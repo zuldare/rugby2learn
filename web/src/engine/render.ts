@@ -1,4 +1,4 @@
-import { FIGURE_DEFS, figureBox, figureMarkup, isPositioned } from './figures';
+import { FIGURE_DEFS, figureBox, figureMarkup, isPositioned, type FigureStyle } from './figures';
 import { project } from './iso';
 import { pitchMarkup } from './pitch';
 import { resolveSnapshots } from './snapshots';
@@ -94,7 +94,7 @@ export function figureTransform(state: EntityState): string {
   return `translate(${n(p.sx)} ${n(p.sy)})`;
 }
 
-function entityMarkup(e: Entity, state: EntityState, step?: SceneStep): string {
+function entityMarkup(e: Entity, state: EntityState, step?: SceneStep, style?: FigureStyle): string {
   const s = step ? itemState(step, e.id) : { hidden: false, highlighted: false };
   const cls =
     `iso-entity kind-${e.kind} tone-${e.tone}` +
@@ -103,7 +103,7 @@ function entityMarkup(e: Entity, state: EntityState, step?: SceneStep): string {
     (s.hidden ? ' is-hidden' : '') +
     (s.highlighted ? ' is-highlighted' : '');
   const transform = isPositioned(e) ? ` transform="${figureTransform(state)}"` : '';
-  return `<g class="${cls}" data-id="${escapeXml(e.id)}"${transform}>${figureMarkup(e, state)}</g>`;
+  return `<g class="${cls}" data-id="${escapeXml(e.id)}"${transform}>${figureMarkup(e, state, style)}</g>`;
 }
 
 const DEFS = `<defs>${FIGURE_DEFS}</defs>`;
@@ -115,10 +115,12 @@ export type RenderOptions = {
   label?: string;
   /** Id of the element describing the diagram (`aria-describedby`). */
   describedBy?: string;
+  /** Figure drawing style (lab comparison); defaults to the pawn. */
+  figureStyle?: FigureStyle;
 };
 
 export function renderScene(scene: Scene, opts: RenderOptions = {}): string {
-  const { label, describedBy } = opts;
+  const { label, describedBy, figureStyle } = opts;
   const snapshots = resolveSnapshots(scene);
   const index = opts.step === undefined ? undefined : Math.min(Math.max(0, opts.step), scene.steps.length - 1);
   const step = index === undefined ? undefined : scene.steps[index];
@@ -147,7 +149,7 @@ export function renderScene(scene: Scene, opts: RenderOptions = {}): string {
     DEFS +
     pitchMarkup(scene.frame) +
     `<g class="iso-ground">${ground.map((e) => entityMarkup(e, snap[e.id]!, step)).join('')}</g>` +
-    `<g class="iso-entities">${figures.map((e) => entityMarkup(e, snap[e.id]!, step)).join('')}</g>` +
+    `<g class="iso-entities">${figures.map((e) => entityMarkup(e, snap[e.id]!, step, figureStyle)).join('')}</g>` +
     `</svg>`
   );
 }

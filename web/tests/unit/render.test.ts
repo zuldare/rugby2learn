@@ -79,3 +79,8 @@ test('parseBox', () => {
   expect(parseBox('1 2 3 4')).toEqual({ minX: 1, minY: 2, maxX: 3, maxY: 4 });
   expect(parseBox('x')).toBeNull();
 });
+
+test('renderScene passes the figure style through', () => {
+  expect(renderScene(scene, { step: 0, figureStyle: 'silhouette' })).toContain('fig-legs');
+  expect(renderScene(scene, { step: 0 })).not.toContain('fig-legs');
+});
