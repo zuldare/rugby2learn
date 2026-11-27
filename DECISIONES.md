@@ -105,3 +105,8 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
 
 - **Escena:** junto a la banda, para animar el golpe de castigo pateado a la banda y explicar que la touche la lanza el equipo que pateó.
 - **Revisión de reglas:** 3 matices aplicados (no retroceder siempre da golpe de castigo 10 m más adelante, aunque fuera free kick; el límite de la propia línea de ensayo; volver a estar en juego tras un castigo jugado rápido).
+
+## Lección: Ventaja (`advantage`)
+
+- **Escena:** un avant azul, y el rojo recoge el balón suelto. Se muestran la ventaja conseguida y la versión en la que no llega (vuelta a la melé). Más la «jugada gratis» con ventaja de golpe de castigo y los casos en que no se da ventaja.
+- **Revisión de reglas:** sin errores; añadidas dos omisiones de la Ley 7 (saques mal ejecutados; segunda falta del infractor).
