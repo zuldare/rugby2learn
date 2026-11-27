@@ -32,3 +32,10 @@ test('resolveSteps attaches each step snapshot and the ids that move in an arc',
     delete process.env.R2L_FIXTURES;
   }
 });
+
+test('tackle-ruck makes no unsourced claim about which offence is penalised most', async () => {
+  const lesson = await loadLesson('tackle-ruck');
+  const noHands = (lang: 'es' | 'en') => lesson.texts[lang].steps.find((s) => s.id === 'no-hands')!.html;
+  expect(noHands('es')).not.toMatch(/más se pita/);
+  expect(noHands('en')).not.toMatch(/most penalised/);
+});

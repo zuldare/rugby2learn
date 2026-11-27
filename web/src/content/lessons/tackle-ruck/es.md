@@ -88,7 +88,7 @@ Para unirte al ruck tienes que llegar **de pie**, entrar desde detrás de la lí
 @describe: El 5 rojo entra por detrás junto al 4 y se agarra; la línea roja retrocede hasta su pie.
 
 ## @step:no-hands — Sin manos
-Con el ruck formado, **nadie puede tocar el balón con la mano**. Se gana empujando al rival o talonando el balón hacia atrás con los pies. Es la falta que más se pita en un ruck.
+Con el ruck formado, **nadie puede tocar el balón con la mano**. Se gana empujando al rival o talonando el balón hacia atrás con los pies.
 > [!referee]
 > Manos en el ruck: el árbitro hace un barrido con la mano a ras de suelo.
 @describe: El balón, resaltado, sale talonado hacia atrás entre los pies de los delanteros rojos.

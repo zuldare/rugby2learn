@@ -138,3 +138,6 @@ test('the same number in different teams is fine', () => {
 test('related lessons must exist in the catalog', () => {
   expect(run((_s, t) => { t.es.recap.related = ['offside', 'foo']; })).toContain('demo/es.md: recap.related "foo" is not in the catalog');
 });
+test('an empty referee block is rejected (it would show an empty panel)', () => {
+  expect(run((s) => { s.steps[0].referee = {}; })).toContain('demo/scene.ts: step "s1" has an empty referee block');
+});

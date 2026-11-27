@@ -88,7 +88,7 @@ To join the ruck you must arrive **on your feet**, come in from behind your team
 @describe: Red 5 joins from behind next to 4 and binds on; the red line moves back to his foot.
 
 ## @step:no-hands — No hands
-Once the ruck has formed, **nobody may handle the ball**. It is won by driving the opponent back or heeling the ball backwards with the feet. It is the most penalised offence at a ruck.
+Once the ruck has formed, **nobody may handle the ball**. It is won by driving the opponent back or heeling the ball backwards with the feet.
 > [!referee]
 > Hands in the ruck: the referee makes a sweeping movement with a hand at ground level.
 @describe: The highlighted ball is heeled back between the red forwards' feet.

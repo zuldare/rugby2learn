@@ -181,6 +181,10 @@ function validateRugby(sceneFile: string, scene: Scene): string[] {
     }
     const ref = step.referee;
     if (!ref) continue;
+    if (ref.signal === undefined && ref.law === undefined && ref.outcome === undefined && ref.card === undefined) {
+      errors.push(`${at} has an empty referee block`);
+      continue;
+    }
     if (ref.signal !== undefined && !isSignalName(ref.signal)) errors.push(`${at} has unknown signal "${String(ref.signal)}"`);
     if (ref.law !== undefined) {
       if (!isLawKey(ref.law.key)) errors.push(`${at} has unknown law "${String(ref.law.key)}"`);
