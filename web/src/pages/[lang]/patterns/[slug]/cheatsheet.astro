@@ -27,7 +27,7 @@ const last = steps.find((s) => s.id === 'recap') ?? steps[steps.length - 1]!;
 // Static mini diagram with the recap step baked in, so it needs no JS.
 const svg = renderScene(lesson.scene, { step: last, label: text.title });
 ---
-<BaseLayout lang={lang} title={`${t(lang, 'cheatsheet')}: ${text.title} — patterns2learn`} description={recap.intent} path={`/patterns/${lesson.slug}/cheatsheet/`} hasTree>
+<BaseLayout lang={lang} title={`${t(lang, 'cheatsheet')}: ${text.title} — patterns2learn`} description={recap.why} path={`/patterns/${lesson.slug}/cheatsheet/`} hasTree>
   <link slot="head" rel="stylesheet" href={printCss} media="print" />
   <div class="lesson-shell sheet-shell">
   <CourseTree lang={lang} lessons={lessons} current={lesson.slug} section="sheets" />
@@ -42,26 +42,26 @@ const svg = renderScene(lesson.scene, { step: last, label: text.title });
       </div>
     </header>
     <section class="sheet__intent">
-      <h2>{t(lang, 'intent')}</h2>
-      <p>{recap.intent}</p>
+      <h2>{t(lang, 'why')}</h2>
+      <p>{recap.why}</p>
     </section>
     <div class="sheet__cols">
       <section class="sheet__diagram">
         <div class="sheet__svg" set:html={svg} />
       </section>
       <section class="sheet__parts">
-        <h2>{t(lang, 'participants')}</h2>
-        <ul>{recap.participants.map((p) => <li>{p}</li>)}</ul>
+        <h2>{t(lang, 'who')}</h2>
+        <ul>{recap.who.map((p) => <li>{p}</li>)}</ul>
       </section>
     </div>
     <div class="sheet__cols sheet__cols--even">
       <section>
-        <h2>{t(lang, 'pros')}</h2>
-        <ul class="sheet__pros">{recap.pros.map((p) => <li>{p}</li>)}</ul>
+        <h2>{t(lang, 'allowed')}</h2>
+        <ul class="sheet__pros">{recap.allowed.map((p) => <li>{p}</li>)}</ul>
       </section>
       <section>
-        <h2>{t(lang, 'cons')}</h2>
-        <ul class="sheet__cons">{recap.cons.map((p) => <li>{p}</li>)}</ul>
+        <h2>{t(lang, 'notAllowed')}</h2>
+        <ul class="sheet__cons">{recap.notAllowed.map((p) => <li>{p}</li>)}</ul>
       </section>
       {recap.related.length > 0 && (
         <section class="sheet__related">

@@ -33,6 +33,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   ['visitor', 'Visitor', 'behavioral'],
 ].map(([slug, name, category]) => ({ slug, name, category }) as CatalogEntry);
 
+/** Every catalog slug, for validating `recap.related`. */
+export const catalogSlugs: ReadonlySet<string> = new Set(CATALOG.map((p) => p.slug));
+
 export interface CatalogItem {
   slug: string;
   name: string;

@@ -5,13 +5,13 @@ title: Strategy
 summary: s
 minutes: 12
 level: beginner
-recap: { intent: i, participants: [a], pros: [p], cons: [c], related: [state] }
+recap: { why: w, who: [a], allowed: [p], notAllowed: [c], related: [offside] }
 quiz:
   - { q: Q1, options: [a, b, c], answer: 1, explain: e }
 ---
 ## @step:problem — El problema
 Texto **fuerte**.
-> [!problem]
+> [!seen]
 > Cuidado.
 @describe: Un bloque grande con tres ramas.
 
@@ -26,7 +26,7 @@ test('parses steps, describe and callouts', () => {
   expect(t.steps[0].title).toBe('El problema');
   expect(t.steps[0].describe).toBe('Un bloque grande con tres ramas.');
   expect(t.steps[0].html).toContain('<strong>fuerte</strong>');
-  expect(t.steps[0].html).toContain('callout--problem');
+  expect(t.steps[0].html).toContain('<aside class="callout callout--seen">');
   expect(t.steps[0].html).not.toContain('@describe');
   expect(t.quiz[0].answer).toBe(1);
 });
@@ -47,7 +47,7 @@ describe('frontmatter validation', () => {
     'summary: S',
     'minutes: 12',
     'level: beginner',
-    'recap: { intent: i, participants: [a], pros: [p], cons: [c], related: [] }',
+    'recap: { why: w, who: [a], allowed: [p], notAllowed: [c], related: [] }',
     'quiz:',
     '  - { q: Q, options: [a, b], answer: 0, explain: e }',
   ];
@@ -67,7 +67,7 @@ describe('frontmatter validation', () => {
       'summary: S',
       'minutes: soon',
       'level: expert',
-      'recap: { intent: i, participants: a, pros: [p] }',
+      'recap: { why: w, who: a, allowed: [p] }',
       'quiz:',
       '  - { q: Q, options: [a], explain: e }',
       '  - just text',
@@ -83,8 +83,8 @@ describe('frontmatter validation', () => {
       'frontmatter "title" must be a non-empty string',
       'frontmatter "minutes" must be a positive number',
       'frontmatter "level" must be one of beginner, intermediate, advanced',
-      'frontmatter "recap.participants" must be a list of strings',
-      'frontmatter "recap.cons" must be a list of strings',
+      'frontmatter "recap.who" must be a list of strings',
+      'frontmatter "recap.notAllowed" must be a list of strings',
       'frontmatter "recap.related" must be a list of strings',
       'frontmatter "quiz[1].answer" must be an integer',
       'frontmatter "quiz[2]" must be an object with q, options, answer, explain',
@@ -92,4 +92,25 @@ describe('frontmatter validation', () => {
       expect(message).toContain(part);
     }
   });
+});
+
+test.each(['seen', 'key-idea', 'referee', 'warning'])('callout %s renders as an aside', (kind) => {
+  const t = parseLessonText(md.replace('> [!seen]', `> [!${kind}]`), 'x/es.md');
+  expect(t.steps[0].html).toContain(`<aside class="callout callout--${kind}">`);
+});
+
+test('the old spring callout is no longer recognised', () => {
+  const t = parseLessonText(md.replace('> [!seen]', '> [!spring]'), 'x/es.md');
+  expect(t.steps[0].html).not.toContain('callout--spring');
+  expect(t.steps[0].html).toContain('<blockquote>');
+});
+
+test('recap that is not an object names the new keys', () => {
+  expect(() => parseLessonText(md.replace(/recap: .*/, 'recap: nope'), 'x/es.md')).toThrow(
+    'frontmatter "recap" must be an object with why, who, allowed, notAllowed, related',
+  );
+});
+
+test('recap.why must be a non-empty string', () => {
+  expect(() => parseLessonText(md.replace('why: w', 'why: ""'), 'x/es.md')).toThrow('frontmatter "recap.why" must be a non-empty string');
 });

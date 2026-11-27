@@ -220,9 +220,9 @@ main:focus { outline: none; }
   background: var(--bg);
 }
 .callout > :last-child { margin-bottom: 0; }
-.callout--problem { border-left-color: var(--danger); }
+.callout--seen { border-left-color: var(--muted); }
 .callout--warning { border-left-color: var(--warn); }
 .callout--key-idea,
-.callout--spring { border-left-color: var(--accent-strong); background: var(--accent-soft); color: var(--ink); }
-.callout--spring code,
+.callout--referee { border-left-color: var(--accent-strong); background: var(--accent-soft); color: var(--ink); }
+.callout--referee code,
 .callout--key-idea code { background: var(--surface); }

@@ -13,7 +13,7 @@ import { validateFrontmatter } from './validate';
 const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
 const STEP_RE = /^## @step:([a-z0-9-]+)\s+[—-]\s+(.+?)\s*$/;
 const DESCRIBE_RE = /^@describe:[ \t]*(.*)$/;
-const CALLOUT_RE = /^>\s*\[!(problem|key-idea|spring|warning)\]\s*$/;
+const CALLOUT_RE = /^>\s*\[!(seen|key-idea|referee|warning)\]\s*$/;
 
 function renderCallouts(body: string): string {
   const lines = body.split('\n');

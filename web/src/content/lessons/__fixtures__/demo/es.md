@@ -4,11 +4,11 @@ summary: Lección de prueba con seis pasos para el build.
 minutes: 5
 level: beginner
 recap:
-  intent: Encapsular algoritmos intercambiables detrás de una interfaz.
-  participants: [PricingStrategy, PricingService, TenPackPricing]
-  pros: [Abierto a extensión]
-  cons: [Más clases]
-  related: [state]
+  why: Demo why.
+  who: [Demo]
+  allowed: [Demo]
+  notAllowed: [Demo]
+  related: []
 quiz:
   - { q: ¿Quién elige la estrategia?, options: [El cliente, El mapa de Spring, Nadie], answer: 1, explain: Spring inyecta un mapa por nombre de bean. }
   - { q: ¿Qué es PricingStrategy?, options: [Una clase, Una interfaz, Un enum], answer: 1, explain: Es el contrato común. }
@@ -16,7 +16,7 @@ quiz:
 ---
 ## @step:intro — Un cliente pide precio
 Un socio del box quiere saber cuánto cuesta su plan.
-> [!problem]
+> [!seen]
 > Cada plan calcula el precio de forma distinta.
 @describe: Un cliente aparece solo a la izquierda del lienzo.
 
@@ -26,7 +26,7 @@ Todas las tarifas cumplen la interfaz `PricingStrategy`.
 
 ## @step:service — El servicio
 `PricingService` recibe **todas** las estrategias en un mapa.
-> [!spring]
+> [!referee]
 > Spring inyecta un `Map<String, PricingStrategy>` con el nombre de cada bean como clave.
 @describe: El bloque PricingService aparece junto a la interfaz y queda resaltado.
 

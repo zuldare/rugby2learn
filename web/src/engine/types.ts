@@ -1,6 +1,8 @@
 import type { Locale } from '../i18n';
+import type { LawKey } from '../lib/laws';
+import type { SignalName } from './signals';
 
-export type { Locale };
+export type { Locale, LawKey, SignalName };
 export type Category = 'creational' | 'structural' | 'behavioral' | 'spring';
 export type Level = 'beginner' | 'intermediate' | 'advanced';
 export type EntityKind = 'player' | 'referee' | 'ball' | 'line' | 'zone';
@@ -9,10 +11,6 @@ export type Team = 'a' | 'b';
 export type Pose = 'standing' | 'bound' | 'ground';
 export type Outcome = 'penalty' | 'free-kick' | 'scrum' | 'lineout' | 'play-on' | 'advantage-played';
 export type Card = 'yellow' | 'red';
-/** Narrowed in lib/laws.ts (Task 4). */
-export type LawKey = string;
-/** Narrowed in engine/signals.ts (Task 8). */
-export type SignalName = string;
 
 /** Metres: x along the pitch (0 = team a's try line), y across it (0–70). One grid unit is one metre. */
 export type IsoPoint = { x: number; y: number; z?: number };
@@ -56,13 +54,7 @@ export type StepText = { id: string; title: string; html: string; describe: stri
 
 export type QuizQuestion = { q: string; options: string[]; answer: number; explain: string };
 
-export type Recap = {
-  intent: string;
-  participants: string[];
-  pros: string[];
-  cons: string[];
-  related: string[];
-};
+export type Recap = { why: string; who: string[]; allowed: string[]; notAllowed: string[]; related: string[] };
 
 export type LessonText = {
   title: string;

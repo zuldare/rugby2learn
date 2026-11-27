@@ -4,11 +4,11 @@ summary: Six-step test lesson for the build.
 minutes: 5
 level: beginner
 recap:
-  intent: Encapsulate interchangeable algorithms behind an interface.
-  participants: [PricingStrategy, PricingService, TenPackPricing]
-  pros: [Open for extension]
-  cons: [More classes]
-  related: [state]
+  why: Demo why.
+  who: [Demo]
+  allowed: [Demo]
+  notAllowed: [Demo]
+  related: []
 quiz:
   - { q: Who picks the strategy?, options: [The client, The Spring map, Nobody], answer: 1, explain: Spring injects a map keyed by bean name. }
   - { q: What is PricingStrategy?, options: [A class, An interface, An enum], answer: 1, explain: It is the common contract. }
@@ -16,7 +16,7 @@ quiz:
 ---
 ## @step:intro — A client asks for a price
 A box member wants to know what their plan costs.
-> [!problem]
+> [!seen]
 > Every plan computes its price differently.
 @describe: A client appears alone on the left of the canvas.
 
@@ -26,7 +26,7 @@ Every tariff fulfils the `PricingStrategy` interface.
 
 ## @step:service — The service
 `PricingService` receives **every** strategy in a map.
-> [!spring]
+> [!referee]
 > Spring injects a `Map<String, PricingStrategy>` keyed by each bean name.
 @describe: The PricingService block appears next to the interface and is highlighted.
 

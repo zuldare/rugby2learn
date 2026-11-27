@@ -9,6 +9,7 @@ import type {
 } from '../engine/types';
 import { resolveSnapshots } from '../engine/snapshots';
 import { parseLessonText } from './lesson-text';
+import { catalogSlugs } from './catalog';
 import { validateLesson } from './validate';
 
 export class LessonValidationError extends Error {
@@ -83,7 +84,7 @@ export async function loadLesson(slug: string): Promise<Lesson> {
     parsed[locale] = parseLessonText(raw, `${slug}/${locale}.md`);
   }
 
-  const errors = validateLesson(slug, scene, parsed);
+  const errors = validateLesson(slug, scene, parsed, catalogSlugs);
   if (errors.length > 0) throw new LessonValidationError(slug, errors);
 
   return { slug, category: mod.category, scene, texts: parsed };

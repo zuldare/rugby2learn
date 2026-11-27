@@ -1,5 +1,8 @@
 import { locales } from '../i18n';
+import { isSignalName } from '../engine/signals';
+import { resolveSnapshots } from '../engine/snapshots';
 import type { Locale, LessonText, Scene } from '../engine/types';
+import { CARDS, isLawKey, LAWS, OUTCOMES } from './laws';
 
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
 
@@ -34,10 +37,10 @@ export function validateFrontmatter(meta: Record<string, unknown>, file: string)
   else if (!LEVELS.includes(meta.level as string)) err('level', `must be one of ${LEVELS.join(', ')}`);
 
   if (meta.recap === undefined) missing('recap');
-  else if (!isObject(meta.recap)) err('recap', 'must be an object with intent, participants, pros, cons, related');
+  else if (!isObject(meta.recap)) err('recap', 'must be an object with why, who, allowed, notAllowed, related');
   else {
-    if (!isText(meta.recap.intent)) err('recap.intent', 'must be a non-empty string');
-    for (const key of ['participants', 'pros', 'cons', 'related'] as const) {
+    if (!isText(meta.recap.why)) err('recap.why', 'must be a non-empty string');
+    for (const key of ['who', 'allowed', 'notAllowed', 'related'] as const) {
       if (!isTextList(meta.recap[key])) err(`recap.${key}`, 'must be a list of strings');
     }
   }
@@ -61,6 +64,7 @@ export function validateLesson(
   slug: string,
   scene: Scene,
   texts: Record<Locale, LessonText>,
+  catalogSlugs: ReadonlySet<string>,
 ): string[] {
   const errors: string[] = [];
   const sceneFile = `${slug}/scene.ts`;
@@ -87,6 +91,8 @@ export function validateLesson(
       }
     }
   }
+
+  errors.push(...validateRugby(sceneFile, scene));
 
   // Rules 1, 4, 5: texts
   const sceneIds = scene.steps.map((s) => s.id);
@@ -125,6 +131,10 @@ export function validateLesson(
     if (text.quiz.length < 3 || text.quiz.length > 5) {
       errors.push(`${file}: ${text.quiz.length} quiz questions (allowed 3..5)`);
     }
+    for (const r of text.recap.related) {
+      if (!catalogSlugs.has(r)) errors.push(`${file}: recap.related "${r}" is not in the catalog`);
+    }
+
     text.quiz.forEach((q, i) => {
       if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) {
         errors.push(`${file}: quiz question ${i + 1} answer ${q.answer} out of range`);
@@ -132,5 +142,63 @@ export function validateLesson(
     });
   }
 
+  return errors;
+}
+
+const inside = (p: { x: number; y: number }, scene: Scene): boolean => {
+  const { from, to } = scene.frame;
+  return p.x >= Math.min(from.x, to.x) && p.x <= Math.max(from.x, to.x) && p.y >= Math.min(from.y, to.y) && p.y <= Math.max(from.y, to.y);
+};
+
+/** Spec §8.3: entities, moves, frame and referee references. */
+function validateRugby(sceneFile: string, scene: Scene): string[] {
+  const errors: string[] = [];
+  const byId = new Map(scene.entities.map((e) => [e.id, e]));
+
+  const numbers = new Map<string, number>();
+  for (const e of scene.entities) {
+    const shaped = e.kind === 'line' || e.kind === 'zone';
+    if (shaped && !e.to) errors.push(`${sceneFile}: entity "${e.id}" (${e.kind}) needs "to"`);
+    if (!shaped && e.to) errors.push(`${sceneFile}: entity "${e.id}" (${e.kind}) cannot have "to"`);
+    if (e.kind === 'player') {
+      const ok = (e.team === 'a' || e.team === 'b') && Number.isInteger(e.number) && e.number! >= 1 && e.number! <= 15;
+      if (!ok) errors.push(`${sceneFile}: entity "${e.id}" (player) needs team and number 1..15`);
+      else {
+        const key = `${e.number} in team ${e.team}`;
+        numbers.set(key, (numbers.get(key) ?? 0) + 1);
+      }
+    } else if (e.team !== undefined || e.number !== undefined) {
+      errors.push(`${sceneFile}: entity "${e.id}" (${e.kind}) cannot have team/number`);
+    }
+  }
+  for (const [key, count] of numbers) if (count > 1) errors.push(`${sceneFile}: duplicate number ${key}`);
+
+  for (const step of scene.steps) {
+    const at = `${sceneFile}: step "${step.id}"`;
+    for (const m of step.moves) {
+      if (!byId.has(m.entity)) errors.push(`${at} moves unknown entity "${m.entity}"`);
+      else if (!step.visible.includes(m.entity)) errors.push(`${at} moves entity "${m.entity}" which is not visible`);
+    }
+    const ref = step.referee;
+    if (!ref) continue;
+    if (ref.signal !== undefined && !isSignalName(ref.signal)) errors.push(`${at} has unknown signal "${String(ref.signal)}"`);
+    if (ref.law !== undefined) {
+      if (!isLawKey(ref.law.key)) errors.push(`${at} has unknown law "${String(ref.law.key)}"`);
+      else if (ref.law.number !== LAWS[ref.law.key]) errors.push(`${at} law ${ref.law.key} must be number ${LAWS[ref.law.key]} (got ${ref.law.number})`);
+    }
+    if (ref.outcome !== undefined && !(OUTCOMES as readonly string[]).includes(ref.outcome)) errors.push(`${at} has unknown outcome "${String(ref.outcome)}"`);
+    if (ref.card !== undefined && !(CARDS as readonly string[]).includes(ref.card)) errors.push(`${at} has unknown card "${String(ref.card)}"`);
+  }
+
+  const snapshots = resolveSnapshots(scene);
+  scene.steps.forEach((step, i) => {
+    for (const id of step.visible) {
+      const state = snapshots[i]![id];
+      if (!state) continue;
+      if (!inside(state.pos, scene) || (state.to && !inside(state.to, scene))) {
+        errors.push(`${sceneFile}: entity "${id}" at step "${step.id}" is outside frame`);
+      }
+    }
+  });
   return errors;
 }
