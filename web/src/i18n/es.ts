@@ -119,4 +119,7 @@ export const es: { [K in keyof typeof en]: string } = {
   signalEarlyLiftingDesc: 'Los dos puños cerrados delante, a la cintura, haciendo el gesto de levantar.',
   signalDropOutTitle: 'Saque de 22 o desde la línea de ensayo',
   signalDropOutDesc: 'El brazo apunta a la línea desde la que se saca.',
+  signalTmoTitle: 'El árbitro consulta al TMO',
+  signalTmoDesc: 'Los índices extendidos dibujan un rectángulo, como una pantalla de televisión.',
+  lawGround: 'El campo',
 };

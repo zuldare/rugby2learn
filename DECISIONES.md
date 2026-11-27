@@ -110,3 +110,9 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
 
 - **Escena:** un avant azul, y el rojo recoge el balón suelto. Se muestran la ventaja conseguida y la versión en la que no llega (vuelta a la melé). Más la «jugada gratis» con ventaja de golpe de castigo y los casos en que no se da ventaja.
 - **Revisión de reglas:** sin errores; añadidas dos omisiones de la Ley 7 (saques mal ejecutados; segunda falta del infractor).
+
+## Lección: Tarjetas y TMO (`cards-tmo`)
+
+- **Gesto nuevo:** «El árbitro consulta al TMO» (los índices dibujan una pantalla).
+- **Contenido:** el TMO aconseja y el árbitro decide; amarilla (10 min), dos amarillas = roja, roja con la sustitución a los 20 min en élite (redacción de la Ley 9.30) y faltas repetidas.
+- **Revisión de reglas:** sin errores. Se omite a propósito la excepción de primera línea con amarilla (otro jugador puede cambiarse para que la melé siga disputándose), por ser demasiado detalle para empezar.

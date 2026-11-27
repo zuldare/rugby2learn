@@ -117,4 +117,7 @@ export const en = {
   signalEarlyLiftingDesc: 'Both fists clenched in front at waist level, making a lifting gesture.',
   signalDropOutTitle: 'Drop-out',
   signalDropOutDesc: 'The arm points to the line the drop-out is taken from.',
+  signalTmoTitle: 'Referee consults the TMO',
+  signalTmoDesc: 'Extended index fingers draw a rectangle, like a TV screen.',
+  lawGround: 'The ground',
 } as const;

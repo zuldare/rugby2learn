@@ -28,6 +28,7 @@ export const SIGNALS = [
   'offside-lineout', // Offside in the lineout
   'early-lifting', // Early lifting and lifting in lineout
   'drop-out', // Drop-out
+  'tmo', // Referee consults TMO
 ] as const;
 export type SignalName = (typeof SIGNALS)[number];
 
@@ -118,6 +119,10 @@ const GESTURES: Record<SignalName, Gesture> = {
   'drop-out': {
     arms: [LEFT_DOWN, '74,52 112,70'],
     extra: `<path class="sig-motion" d="M90,96 L118,96"/>`,
+  },
+  tmo: {
+    arms: ['46,52 34,40 40,22', '74,52 86,40 80,22'],
+    extra: '<rect class="sig-motion" x="40" y="10" width="40" height="26" rx="3"/>',
   },
   'offside-10m': {
     arms: ['46,50 36,12', '74,50 84,12'],
