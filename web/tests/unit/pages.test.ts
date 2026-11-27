@@ -1,11 +1,10 @@
-// TEMP Task 6→7: el build importa player.ts, que se rehace en Task 7
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const webRoot = resolve(__dirname, '../..');
 
-test.skip('build emits both locales with hreflang, step sections and svg', async () => {
+test('build emits both locales with hreflang, step sections and svg', async () => {
   execSync('pnpm astro build', { cwd: webRoot, env: { ...process.env, R2L_FIXTURES: '1' } });
   for (const lang of ['es', 'en']) {
     const html = readFileSync(`${webRoot}/dist/${lang}/rules/demo/index.html`, 'utf8');
@@ -19,7 +18,7 @@ test.skip('build emits both locales with hreflang, step sections and svg', async
   expect(readFileSync(`${webRoot}/dist/index.html`, 'utf8')).toContain('<noscript>');
 }, 120_000);
 
-test.skip('every page has a footer with the author LinkedIn and GitHub links', () => {
+test('every page has a footer with the author LinkedIn and GitHub links', () => {
   for (const page of ['es/index.html', 'en/index.html', 'es/rules/demo/index.html', 'en/rules/demo/cheatsheet/index.html']) {
     const html = readFileSync(`${webRoot}/dist/${page}`, 'utf8');
     const footer = html.slice(html.indexOf('<footer class="site-footer"'), html.indexOf('</footer>'));
@@ -30,7 +29,7 @@ test.skip('every page has a footer with the author LinkedIn and GitHub links', (
   }
 });
 
-test.skip('SEO and a11y basics on demo pages', () => {
+test('SEO and a11y basics on demo pages', () => {
   const html = readFileSync(`${webRoot}/dist/es/rules/demo/index.html`, 'utf8');
   expect(html).toMatch(/<link rel="canonical" href="https:\/\/rugby2learn\.vercel\.app\/es\/rules\/demo\/?"/);
   expect(html).toContain('hreflang="x-default" href="https://rugby2learn.vercel.app/"');
@@ -46,7 +45,7 @@ test.skip('SEO and a11y basics on demo pages', () => {
   expect(root).toContain('hreflang="x-default" href="https://rugby2learn.vercel.app/"');
 });
 
-test.skip('home lists the six start-here rules in order, unfinished ones as coming soon', () => {
+test('home lists the six start-here rules in order, unfinished ones as coming soon', () => {
   for (const lang of ['es', 'en'] as const) {
     const home = readFileSync(`${webRoot}/dist/${lang}/index.html`, 'utf8');
     expect(home).toContain(lang === 'es' ? 'Empieza aquí' : 'Start here');
@@ -60,7 +59,7 @@ test.skip('home lists the six start-here rules in order, unfinished ones as comi
   }
 });
 
-test.skip('course tree shows the 15 rules in 5 groups, links only finished lessons under /rules/', async () => {
+test('course tree shows the 15 rules in 5 groups, links only finished lessons under /rules/', async () => {
   const { listLessons } = await import('../../src/lib/lessons');
   const { CATALOG } = await import('../../src/lib/catalog');
   const slugs = (await listLessons()).map((l) => l.slug);
@@ -77,7 +76,7 @@ test.skip('course tree shows the 15 rules in 5 groups, links only finished lesso
   }
 });
 
-test.skip('donate placeholder URL is never published', () => {
+test('donate placeholder URL is never published', () => {
   for (const page of ['es/index.html', 'en/rules/demo/index.html', 'es/rules/demo/cheatsheet/index.html']) {
     const html = readFileSync(`${webRoot}/dist/${page}`, 'utf8');
     expect(html, page).not.toContain('REPLACE_ME');

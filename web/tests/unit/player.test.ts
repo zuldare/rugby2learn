@@ -1,11 +1,12 @@
-// TEMP Task 6→7: rehecho en Task 7 (reproductor con movimiento)
-import { LessonPlayer } from '../../src/engine/player';
+import { project } from '../../src/engine/iso';
+import { ARC_HEIGHT, LessonPlayer, MOVE_MS } from '../../src/engine/player';
 import { renderScene } from '../../src/engine/render';
-import { indexWithPackets, scene } from './fixtures/scene';
+import { resolveSnapshots } from '../../src/engine/snapshots';
+import { arcStep, scene } from './fixtures/scene';
 
 let players: LessonPlayer[] = [];
 function mount(reducedMotion = false, onStep?: (i: number) => void) {
-  const root = document.createElement('div'); root.innerHTML = renderScene(scene);
+  const root = document.createElement('div'); root.innerHTML = renderScene(scene, { step: 0 });
   document.body.append(root);
   const p = new LessonPlayer(root, scene, { reducedMotion, onStep });
   players.push(p);
@@ -13,6 +14,19 @@ function mount(reducedMotion = false, onStep?: (i: number) => void) {
 }
 const visibleIds = (root: HTMLElement) =>
   [...root.querySelectorAll('.iso-entity:not(.is-hidden)')].map(e => (e as HTMLElement).dataset.id).sort();
+const snaps = resolveSnapshots(scene);
+/** Screen position encoded in a figure's transform. */
+const at = (root: HTMLElement, id: string) => {
+  const m = root.querySelector(`[data-id="${id}"]`)!.getAttribute('transform')!.match(/translate\(([-\d.]+) ([-\d.]+)\)/)!;
+  return { sx: Number(m[1]), sy: Number(m[2]) };
+};
+const expectAtSnapshot = (root: HTMLElement, i: number) => {
+  for (const id of ['a9', 'a10', 'b7', 'ref', 'ball']) {
+    const p = project(snaps[i]![id]!.pos);
+    expect(at(root, id).sx, `${id} sx at step ${i}`).toBeCloseTo(p.sx, 1);
+    expect(at(root, id).sy, `${id} sy at step ${i}`).toBeCloseTo(p.sy, 1);
+  }
+};
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance', 'Date'] });
@@ -23,104 +37,94 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-test.skip('mount applies step 0', () => {
+test('mount applies step 0', () => {
   const { root, p } = mount();
   expect(p.index).toBe(0);
   expect(visibleIds(root)).toEqual([...scene.steps[0].visible].sort());
   expect(root.dataset.step).toBe(scene.steps[0].id);
 });
-test.skip('goTo applies the step snapshot', () => {
-  const { root, p } = mount(); p.goTo(2);
+test('goTo applies visibility, highlight and the description', () => {
+  const { root, p } = mount(true); p.goTo(2);
   expect(visibleIds(root)).toEqual([...scene.steps[2].visible].sort());
-  expect(root.dataset.step).toBe(scene.steps[2].id);
-  expect(root.querySelector('svg')!.getAttribute('aria-describedby')).toBe(`describe-${scene.steps[2].id}`);
+  expect([...root.querySelectorAll('.is-highlighted')].map(e => (e as HTMLElement).dataset.id)).toEqual(['b7']);
+  expect(root.querySelector('svg')!.getAttribute('aria-describedby')).toBe('describe-contest');
 });
-test.skip('highlight and link visibility follow the snapshot', () => {
-  const { root, p } = mount(); p.goTo(4);
-  const hl = [...root.querySelectorAll('.is-highlighted')].map(e => (e as HTMLElement).dataset.id);
-  expect(hl).toEqual(['strategy']);
-  const visibleLinks = [...root.querySelectorAll('.iso-link:not(.is-hidden)')].map(e => (e as HTMLElement).dataset.id).sort();
-  expect(visibleLinks).toEqual(['l-call', 'l-impl', 'l-inject']);
-  p.goTo(0);
-  expect(root.querySelectorAll('.iso-link:not(.is-hidden)').length).toBe(0);
-  expect(root.querySelectorAll('.is-highlighted').length).toBe(0);
+test('goTo clamps out-of-range indices', () => {
+  const { p } = mount(true); p.goTo(99); expect(p.index).toBe(scene.steps.length - 1); p.goTo(-3); expect(p.index).toBe(0);
 });
-test.skip('goTo clamps out-of-range indices', () => {
-  const { p } = mount(); p.goTo(99); expect(p.index).toBe(scene.steps.length - 1); p.goTo(-3); expect(p.index).toBe(0);
-});
-test.skip('next and prev move one step and clamp', () => {
+test('next and prev move one step and clamp', () => {
   const { p } = mount(true);
   p.prev(); expect(p.index).toBe(0);
   p.next(); p.next(); expect(p.index).toBe(2);
   p.prev(); expect(p.index).toBe(1);
 });
-test.skip('onStep fires after each applied step with the index', () => {
+test('onStep fires after each applied step with the index', () => {
   const calls: number[] = [];
   const { p } = mount(true, i => calls.push(i));
   p.goTo(2); p.next();
   expect(calls).toEqual([0, 2, 3]);
 });
-test.skip('rapid goTo during animation ends on last snapshot with no orphan packets', async () => {
-  const { root, p } = mount();
-  for (let i = 0; i < 5; i++) p.next();
-  await vi.runAllTimersAsync();
-  expect(p.index).toBe(5);
-  expect(visibleIds(root)).toEqual([...scene.steps[5].visible].sort());
-  expect(root.querySelectorAll('.iso-packets > *').length).toBe(scene.steps[5].packets.length);
-});
-test.skip('leaving a packet step mid-animation removes its packet', async () => {
-  const { root, p } = mount(); p.goTo(indexWithPackets);
-  await vi.advanceTimersByTimeAsync(200);
-  expect(root.querySelectorAll('.iso-packets > *').length).toBe(1);
-  p.goTo(4);
-  await vi.runAllTimersAsync();
-  expect(root.querySelectorAll('.iso-packets > *').length).toBe(0);
-});
-const mid = (link: SVGGElement) =>
-  `translate(${(Number(link.dataset.x1) + Number(link.dataset.x2)) / 2} ${(Number(link.dataset.y1) + Number(link.dataset.y2)) / 2})`;
-test.skip('animated packet parks in the middle of its link, clear of both entities', async () => {
-  const { root, p } = mount(); p.goTo(indexWithPackets);
-  await vi.runAllTimersAsync();
-  const link = root.querySelector<SVGGElement>('.iso-link[data-id="l-call"]')!;
-  const pk = root.querySelector('.iso-packets > *')!;
-  expect(pk.textContent).toContain('plan=monthly');
-  expect(pk.getAttribute('transform')).toBe(mid(link));
-});
-test.skip('a packet starts at its source end: the origin, or the destination when reversed', async () => {
-  const { root, p } = mount(); p.goTo(indexWithPackets);
-  await vi.advanceTimersByTimeAsync(0);
-  const link = root.querySelector<SVGGElement>('.iso-link[data-id="l-call"]')!;
-  expect(root.querySelector('.iso-packets > *')!.getAttribute('transform')).toBe(`translate(${link.dataset.x1} ${link.dataset.y1})`);
-  p.goTo(5);
-  await vi.advanceTimersByTimeAsync(0);
-  expect(root.querySelector('.iso-packets > *')!.getAttribute('transform')).toBe(`translate(${link.dataset.x2} ${link.dataset.y2})`);
-  await vi.runAllTimersAsync();
-  expect(root.querySelector('.iso-packets > *')!.getAttribute('transform')).toBe(mid(link));
-});
-test.skip('a new packet on a link replaces the one resting there', async () => {
-  const root = document.createElement('div');
-  const twice = { ...scene, steps: [{ ...scene.steps[indexWithPackets], packets: [{ link: 'l-call', label: 'ask' }, { link: 'l-call', label: 'answer', reverse: true }] }] };
-  root.innerHTML = renderScene(twice);
-  document.body.append(root);
-  players.push(new LessonPlayer(root, twice, { reducedMotion: true }));
-  const packets = root.querySelectorAll('.iso-packets > *');
-  expect(packets.length).toBe(1);
-  expect(packets[0].textContent).toBe('answer');
-});
-test.skip('reduced motion places packets at destination without animating', () => {
+
+// Movement (Review Focus 1–3)
+test('goTo(3) with reducedMotion places every figure at snapshot 3 immediately', () => {
   const raf = vi.spyOn(window, 'requestAnimationFrame');
-  const { root, p } = mount(true); p.goTo(indexWithPackets);
+  const { root, p } = mount(true);
+  raf.mockClear();
+  p.goTo(3);
+  expectAtSnapshot(root, 3);
   expect(raf).not.toHaveBeenCalled();
-  expect(root.querySelectorAll('.iso-packets > *').length).toBeGreaterThan(0);
 });
-test.skip('keyboard navigation', () => {
+test('jumping from 0 to 5 ends exactly at snapshot 5, with poses and line ends', async () => {
+  const { root, p } = mount();
+  p.goTo(5);
+  await vi.advanceTimersByTimeAsync(MOVE_MS + 100);
+  expectAtSnapshot(root, 5);
+  expect(root.querySelector('[data-id="b7"]')!.classList.contains('pose-bound')).toBe(true);
+  expect(root.querySelector('[data-id="a10"]')!.classList.contains('pose-ground')).toBe(true);
+  const b = project({ x: 28, y: 39 });
+  expect(root.querySelector('[data-id="off"] path')!.getAttribute('d')).toContain(`L${b.sx},${b.sy}`);
+});
+test('next(); next(); prev() mid-animation leaves the DOM at snapshot 1 with no running tween', async () => {
+  const { root, p } = mount();
+  p.next(); await vi.advanceTimersByTimeAsync(100);
+  p.next(); await vi.advanceTimersByTimeAsync(100);
+  p.prev();
+  await vi.advanceTimersByTimeAsync(MOVE_MS + 100);
+  expectAtSnapshot(root, 1);
+  const before = at(root, 'b7');
+  await vi.advanceTimersByTimeAsync(MOVE_MS * 2);
+  expect(at(root, 'b7')).toEqual(before);
+});
+test('ball with arc rises mid-flight and lands at its destination', async () => {
+  const { root, p } = mount();
+  p.goTo(arcStep - 1); await vi.advanceTimersByTimeAsync(MOVE_MS + 100);
+  p.goTo(arcStep);
+  await vi.advanceTimersByTimeAsync(MOVE_MS / 2);
+  const mid = at(root, 'ball');
+  const from = project(snaps[arcStep - 1]!.ball!.pos);
+  const to = project(snaps[arcStep]!.ball!.pos);
+  expect(mid.sy).toBeLessThan((from.sy + to.sy) / 2 - ARC_HEIGHT * 16); // lifted above the straight path
+  await vi.advanceTimersByTimeAsync(MOVE_MS);
+  expect(at(root, 'ball').sx).toBeCloseTo(to.sx, 1);
+  expect(at(root, 'ball').sy).toBeCloseTo(to.sy, 1);
+});
+test('a non-adjacent jump into an arc step moves the ball in a straight line', async () => {
+  const { root, p } = mount();
+  p.goTo(arcStep);
+  await vi.advanceTimersByTimeAsync(MOVE_MS / 2);
+  const mid = at(root, 'ball');
+  const from = project(snaps[0]!.ball!.pos);
+  const to = project(snaps[arcStep]!.ball!.pos);
+  expect(mid.sy).toBeGreaterThan(Math.min(from.sy, to.sy) - 1);
+});
+test('keyboard navigation', () => {
   const { root, p } = mount();
   root.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' })); expect(p.index).toBe(1);
   root.dispatchEvent(new KeyboardEvent('keydown', { key: 'End' })); expect(p.index).toBe(scene.steps.length - 1);
   root.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' })); expect(p.index).toBe(scene.steps.length - 2);
   root.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home' })); expect(p.index).toBe(0);
 });
-test.skip('keys with modifiers are left to the browser', () => {
+test('keys with modifiers are left to the browser', () => {
   const { root, p } = mount();
   for (const mod of ['altKey', 'ctrlKey', 'metaKey', 'shiftKey'] as const) {
     const ev = new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true, [mod]: true });
@@ -129,7 +133,7 @@ test.skip('keys with modifiers are left to the browser', () => {
     expect(ev.defaultPrevented).toBe(false);
   }
 });
-test.skip('keys typed inside form controls, forms and code are left alone', () => {
+test('keys typed inside form controls, forms and code are left alone', () => {
   const { root, p } = mount();
   root.insertAdjacentHTML(
     'beforeend',
@@ -148,11 +152,12 @@ test.skip('keys typed inside form controls, forms and code are left alone', () =
   root.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
   expect(p.index).toBe(1);
 });
-test.skip('destroy removes keyboard handling and packets', async () => {
-  const { root, p } = mount(); p.goTo(indexWithPackets);
+test('destroy removes keyboard handling and stops movement', async () => {
+  const { root, p } = mount(); p.goTo(5);
   p.destroy();
+  const frozen = at(root, 'b7');
   await vi.runAllTimersAsync();
-  expect(root.querySelectorAll('.iso-packets > *').length).toBe(0);
+  expect(at(root, 'b7')).toEqual(frozen);
   root.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
-  expect(p.index).toBe(indexWithPackets);
+  expect(p.index).toBe(5);
 });

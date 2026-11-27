@@ -1,41 +1,49 @@
-import { fitViewBox, itemState, packetBox, packetMarkup, packetWidth, parseBox, type Box, type ViewBox } from './render';
+import { figureMarkup, isPositioned } from './figures';
+import { project } from './iso';
+import { fitViewBox, figureTransform, itemState, visibleBoxes, type ViewBox } from './render';
+import { resolveSnapshots } from './snapshots';
 import { tween, type Tween } from './tween';
-import type { Packet, Scene, SceneStep } from './types';
+import type { Entity, EntityState, IsoPoint, Scene, Snapshot } from './types';
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
-export const PACKET_MS = 600;
+/** How long figures take to move between two steps. */
+export const MOVE_MS = 700;
 /** How long the camera takes to reframe between steps. */
 export const ZOOM_MS = 450;
-/** Gap kept between a departing packet pill and the link end it leaves (arrowheads are 10–14 px). */
-const ARROW_CLEARANCE = 14;
+/** Height (metres) of a pass with `arc: true` at its midpoint. */
+export const ARC_HEIGHT = 1.5;
 
 export type LessonPlayerOptions = {
   onStep?: (index: number) => void;
   reducedMotion?: boolean;
 };
 
-type Pt = { x: number; y: number };
-
 /** Key events from inside these keep their native meaning instead of changing step. */
 const NATIVE_KEYS_SELECTOR = 'input, select, textarea, [contenteditable]:not([contenteditable="false"]), form, pre';
 
+const n = (v: number): string => String(Math.round(v * 100) / 100 + 0);
+const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
+const lerpPt = (a: IsoPoint, b: IsoPoint, t: number): IsoPoint => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) });
+
 /**
- * Drives a scene rendered by `renderScene` (spec §8.3).
+ * Drives a scene rendered by `renderScene` (spec §8.2).
  *
- * Every `goTo` cancels running tweens, discards packet elements, applies the
- * target step's snapshot (visibility + highlight classes) and then plays that
- * step's packets one after another. A generation counter guarantees that a
- * superseded animation never touches the DOM again, so after any sequence of
- * calls the DOM shows exactly the last requested step and no orphan packets.
+ * Each step has a resolved snapshot. `goTo(i)` cancels whatever is moving, applies the
+ * classes of step i (visibility, highlight, pose) and tweens every figure from where it
+ * is drawn right now to its place in snapshot i, so an interrupted move continues from
+ * the current frame and always ends exactly on the last requested snapshot. A pass with
+ * `arc: true` lifts the ball, but only when stepping forward one step.
  */
 export class LessonPlayer {
   private current = 0;
-  private generation = 0;
   private running: Tween | null = null;
   private zooming: Tween | null = null;
   private framed = false;
+  /** False until the first step is drawn: the first draw snaps instead of animating. */
+  private framedOnce = false;
+  private readonly snapshots: Snapshot[];
+  /** What is drawn right now, per entity (updated every frame). */
+  private shown: Snapshot;
   private readonly svg: SVGSVGElement | null;
-  private readonly packetLayer: Element | null;
   private readonly reducedMotion: boolean;
   private readonly onKey = (ev: KeyboardEvent) => this.handleKey(ev);
 
@@ -45,8 +53,9 @@ export class LessonPlayer {
     private readonly opts: LessonPlayerOptions = {},
   ) {
     if (scene.steps.length === 0) throw new Error('LessonPlayer: scene has no steps');
+    this.snapshots = resolveSnapshots(scene);
+    this.shown = structuredClone(this.snapshots[0]!);
     this.svg = root.querySelector('svg');
-    this.packetLayer = root.querySelector('.iso-packets');
     this.reducedMotion = opts.reducedMotion ?? prefersReducedMotion();
     if (!root.hasAttribute('tabindex')) root.tabIndex = 0;
     root.addEventListener('keydown', this.onKey);
@@ -58,15 +67,44 @@ export class LessonPlayer {
   }
 
   goTo(index: number): void {
-    const n = this.scene.steps.length;
-    const i = Math.min(n - 1, Math.max(0, Math.trunc(index) || 0));
-    this.stopAnimation();
+    const last = this.scene.steps.length - 1;
+    const i = Math.min(last, Math.max(0, Math.trunc(index) || 0));
+    this.running?.cancel();
+    this.running = null;
+    const forwardOne = i === this.current + 1;
     this.current = i;
-    const step = this.scene.steps[i];
-    this.applySnapshot(step);
+    const step = this.scene.steps[i]!;
+    const target = this.snapshots[i]!;
+    const arcs = forwardOne ? new Set(step.moves.filter((m) => m.arc).map((m) => m.entity)) : new Set<string>();
+
+    for (const el of this.figures()) {
+      const id = el.dataset.id ?? '';
+      const { hidden, highlighted } = itemState(step, id);
+      el.classList.toggle('is-hidden', hidden);
+      el.classList.toggle('is-highlighted', highlighted);
+    }
+    this.applyPoses(target);
+    this.reorder(target);
+    this.root.dataset.step = step.id;
+    this.svg?.setAttribute('aria-describedby', `describe-${step.id}`);
+    this.reframe();
     this.opts.onStep?.(i);
-    void this.playPackets(step, this.generation);
+
+    const from = structuredClone(this.shown);
+    if (this.reducedMotion || !this.framedOnce) {
+      this.framedOnce = true;
+      this.draw(from, target, 1, arcs);
+      return;
+    }
+    const run = tween(MOVE_MS, (t) => this.draw(from, target, t, arcs));
+    this.running = run;
+    void run.finished.then(() => {
+      if (this.running !== run) return;
+      this.running = null;
+      this.draw(from, target, 1, arcs); // exact resting state regardless of the last frame
+    });
   }
+
 
   next(): void {
     this.goTo(this.current + 1);
@@ -77,7 +115,8 @@ export class LessonPlayer {
   }
 
   destroy(): void {
-    this.stopAnimation();
+    this.running?.cancel();
+    this.running = null;
     this.zooming?.cancel();
     this.root.removeEventListener('keydown', this.onKey);
   }
@@ -100,25 +139,66 @@ export class LessonPlayer {
     this.goTo(target[ev.key]);
   }
 
-  /** Cancels the running tween, invalidates pending packet loops and removes packets. */
-  private stopAnimation(): void {
-    this.generation++;
-    this.running?.cancel();
-    this.running = null;
-    this.packetLayer?.replaceChildren();
+  private figures(): SVGGElement[] {
+    return [...this.root.querySelectorAll<SVGGElement>('.iso-entity')];
   }
 
-  private applySnapshot(step: SceneStep): void {
-    for (const el of this.root.querySelectorAll<SVGGElement>('.iso-entity, .iso-link')) {
-      const { id = '', from, to } = el.dataset;
-      const item = el.classList.contains('iso-link') ? { id, from: from ?? '', to: to ?? '' } : { id };
-      const { hidden, highlighted } = itemState(step, item);
-      el.classList.toggle('is-hidden', hidden);
-      el.classList.toggle('is-highlighted', highlighted);
+  private entity(id: string): Entity | undefined {
+    return this.scene.entities.find((e) => e.id === id);
+  }
+
+  /** Draws every entity between `from` and `to` at progress `t`; arcing entities rise and fall. */
+  private draw(from: Snapshot, to: Snapshot, t: number, arcs: Set<string>): void {
+    for (const el of this.figures()) {
+      const id = el.dataset.id ?? '';
+      const e = this.entity(id);
+      const a = from[id];
+      const b = to[id];
+      if (!e || !a || !b) continue;
+      const state: EntityState = { ...b, pos: lerpPt(a.pos, b.pos, t) };
+      if (isPositioned(e)) {
+        if (arcs.has(id)) state.pos.z = 4 * ARC_HEIGHT * t * (1 - t);
+        el.setAttribute('transform', figureTransform(state));
+      } else if (a.to && b.to) {
+        state.to = lerpPt(a.to, b.to, t);
+        const path = el.querySelector('path');
+        if (path) {
+          const p = project(state.pos);
+          const q = project(state.to);
+          path.setAttribute('d', `M${n(p.sx)},${n(p.sy)} L${n(q.sx)},${n(q.sy)}`);
+        } else el.innerHTML = figureMarkup(e, state);
+      }
+      this.shown[id] = { ...state, pos: { x: state.pos.x, y: state.pos.y } };
     }
-    this.reframe();
-    this.root.dataset.step = step.id;
-    this.svg?.setAttribute('aria-describedby', `describe-${step.id}`);
+  }
+
+  /** Redraws figures whose pose changes at this step (a pose is a different drawing, not a tween). */
+  private applyPoses(target: Snapshot): void {
+    for (const el of this.figures()) {
+      const id = el.dataset.id ?? '';
+      const e = this.entity(id);
+      const pose = target[id]?.pose;
+      if (!e || (e.kind !== 'player' && e.kind !== 'referee')) continue;
+      const next = `pose-${pose ?? 'standing'}`;
+      if (el.classList.contains(next)) continue;
+      el.classList.remove('pose-standing', 'pose-bound', 'pose-ground');
+      el.classList.add(next);
+      el.innerHTML = figureMarkup(e, { ...target[id]!, pos: this.shown[id]?.pos ?? target[id]!.pos });
+      if (this.shown[id]) this.shown[id]!.pose = pose;
+    }
+  }
+
+  /** Keeps painter's order right for where figures end up. */
+  private reorder(target: Snapshot): void {
+    const layer = this.root.querySelector('.iso-entities');
+    if (!layer) return;
+    const depth = (el: Element) => {
+      const p = target[(el as HTMLElement).dataset.id ?? '']?.pos;
+      return p ? p.x + p.y : 0;
+    };
+    const els = [...layer.children];
+    const sorted = [...els].sort((a, b) => depth(a) - depth(b));
+    if (sorted.some((el, k) => el !== els[k])) layer.append(...sorted);
   }
 
   /** Moves the camera (the svg viewBox) to frame the visible entities; snaps on the first step or with reduced motion. */
@@ -126,101 +206,21 @@ export class LessonPlayer {
     const svg = this.svg;
     const full = parseView(svg?.dataset.fullView);
     if (!svg || !full) return;
-    const visible: Box[] = [];
-    for (const el of svg.querySelectorAll<SVGGElement>('.iso-entity:not(.is-hidden)')) {
-      const b = parseBox(el.dataset.bbox);
-      if (b) visible.push(b);
-    }
-    // Packets park mid-link: keep their pills in frame too, so a long message is never cut by the canvas edge.
-    for (const pk of this.scene.steps[this.current].packets) {
-      const link = svg.querySelector<SVGGElement>(`.iso-link[data-id="${cssEscape(pk.link)}"]`);
-      const mx = Number(link?.dataset.mx);
-      const my = Number(link?.dataset.my);
-      if (Number.isFinite(mx) && Number.isFinite(my) && link) visible.push(packetBox(mx, my, pk.label));
-    }
-    const to = fitViewBox(visible, full);
+    const step = this.scene.steps[this.current]!;
+    const to = fitViewBox(visibleBoxes(this.scene, step, this.snapshots[this.current]!), full);
     const from = parseView(svg.getAttribute('viewBox') ?? undefined) ?? to;
     this.zooming?.cancel();
     this.zooming = null;
-    const set = (v: ViewBox) => svg.setAttribute('viewBox', v.map(x => String(Math.round(x * 100) / 100)).join(' '));
+    const set = (v: ViewBox) => svg.setAttribute('viewBox', v.map((x) => n(x)).join(' '));
     centreStage(svg);
-    if (!this.framed || this.reducedMotion || from.every((v, i) => Math.abs(v - to[i]) < 0.5)) {
+    if (!this.framed || this.reducedMotion || from.every((v, i) => Math.abs(v - to[i]!) < 0.5)) {
       this.framed = true;
       set(to);
       return;
     }
-    this.zooming = tween(ZOOM_MS, t => set(from.map((v, i) => v + (to[i] - v) * t) as ViewBox));
-  }
-
-  private async playPackets(step: SceneStep, gen: number): Promise<void> {
-    for (const packet of step.packets) {
-      if (gen !== this.generation) return;
-      const at = this.createPacket(packet);
-      if (!at) continue;
-      if (this.reducedMotion) {
-        at(1);
-        continue;
-      }
-      at(0);
-      this.running = tween(PACKET_MS, t => at(t));
-      await this.running.finished;
-      if (gen !== this.generation) return;
-      this.running = null;
-      at(1); // exact resting position regardless of the last frame
-    }
-  }
-
-  /** Builds the packet pill and a positioner `at(t)` along its link (t = travel progress). */
-  private createPacket(packet: Packet): ((t: number) => void) | null {
-    const link = this.root.querySelector<SVGGElement>(`.iso-link[data-id="${cssEscape(packet.link)}"]`);
-    if (!link || !this.packetLayer) return null;
-    const a: Pt = { x: Number(link.dataset.x1), y: Number(link.dataset.y1) };
-    const b: Pt = { x: Number(link.dataset.x2), y: Number(link.dataset.y2) };
-    const path = link.querySelector<SVGPathElement>('path');
-    const [start, end] = packet.reverse ? [b, a] : [a, b];
-
-    // A new message on a link replaces the one resting there (a reply takes the request's place).
-    for (const old of this.packetLayer.querySelectorAll<SVGGElement>('.iso-packet')) {
-      if (old.dataset.link === packet.link) old.remove();
-    }
-    const el = document.createElementNS(SVG_NS, 'g');
-    el.setAttribute('class', 'iso-packet');
-    el.dataset.link = packet.link;
-    el.innerHTML = packetMarkup(packet.label);
-    this.packetLayer.append(el);
-
-    // In browsers the pill leaves its source (inset by half its width, so it
-    // starts clear of the figure) and parks in the middle of the drawn path,
-    // like a label on the arrow: as far as it can be from both entities and
-    // their labels. happy-dom has no getPointAtLength, so there it interpolates
-    // from the source to the midpoint of the stored endpoints.
-    const inset = packetWidth(packet.label) / 2 + ARROW_CLEARANCE;
-    const mid = lerp(start, end, 0.5);
-    const at = (t: number) => {
-      const p = pointOnPath(path, t, inset, !!packet.reverse) ?? lerp(start, mid, t);
-      el.setAttribute('transform', `translate(${round(p.x)} ${round(p.y)})`);
-    };
-    return at;
+    this.zooming = tween(ZOOM_MS, (t) => set(from.map((v, i) => v + (to[i]! - v) * t) as ViewBox));
   }
 }
-
-/** Point at travel progress `t` from the source end (inset) to the middle of the path. */
-function pointOnPath(path: SVGPathElement | null, t: number, inset: number, reverse: boolean): Pt | null {
-  if (!path || typeof path.getTotalLength !== 'function' || typeof path.getPointAtLength !== 'function') return null;
-  try {
-    const total = path.getTotalLength();
-    if (!(total > 0)) return null;
-    const pad = Math.min(inset, total / 2);
-    const along = pad + t * (total / 2 - pad);
-    const p = path.getPointAtLength(reverse ? total - along : along);
-    return { x: p.x, y: p.y };
-  } catch {
-    return null;
-  }
-}
-
-const lerp = (a: Pt, b: Pt, t: number): Pt => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
-const round = (v: number): number => Math.round(v * 100) / 100 + 0;
 
 /** On narrow screens the stage scrolls sideways (lesson.css): keep the framed step in the middle. */
 function centreStage(svg: SVGSVGElement): void {
@@ -231,10 +231,6 @@ function centreStage(svg: SVGSVGElement): void {
 function parseView(attr: string | undefined): ViewBox | null {
   const v = (attr ?? '').split(' ').map(Number);
   return v.length === 4 && v.every(Number.isFinite) && v[2] > 0 && v[3] > 0 ? (v as ViewBox) : null;
-}
-
-function cssEscape(s: string): string {
-  return typeof CSS !== 'undefined' && typeof CSS.escape === 'function' ? CSS.escape(s) : s.replace(/["\\]/g, '\\$&');
 }
 
 function prefersReducedMotion(): boolean {
