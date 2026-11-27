@@ -48,3 +48,7 @@ body { font-size: 9pt; line-height: 1.3; }
 .sheet__related h2 { margin: 0; }
 .sheet__svg, .sheet section { break-inside: avoid; }
 .sheet a { color: #000; }
+.sheet__signal-list { grid-template-columns: 1fr 1fr !important; gap: 3pt 10pt !important; }
+.sheet__signal { padding: 2pt 4pt; border-color: #999; break-inside: avoid; grid-template-columns: 30pt 1fr; }
+.sheet__signal svg { width: 30pt; }
+.sheet__signal div { font-size: 7pt; }

@@ -88,4 +88,7 @@ export const es: { [K in keyof typeof en]: string } = {
   signalOffsideRuckDesc: 'El brazo cuelga recto y se balancea en arco a lo largo de la línea de fuera de juego.',
   sanction: 'Sanción',
   card: 'Tarjeta',
+  recap: 'Resumen',
+  lawsCited: 'Leyes de World Rugby',
+  signalsInLesson: 'Gestos del árbitro de esta lección',
 };

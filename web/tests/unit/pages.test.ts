@@ -97,3 +97,25 @@ test('referee panel: gesture + law when the step has a signal, law only without 
   expect(html).toMatch(/<section[^>]*class="referee-step[^"]*"[^>]*data-step-id="intro"[^>]*hidden/);
   expect(html).toContain('[data-lesson][data-step="intro"] .referee-panel{display:none}');
 });
+
+test('tackle-ruck lesson: 8 steps, recap block with allowed / not allowed, related rules and the law links', () => {
+  for (const lang of ['es', 'en'] as const) {
+    const html = readFileSync(`${webRoot}/dist/${lang}/rules/tackle-ruck/index.html`, 'utf8');
+    expect(html.match(/class="step-text"/g)?.length).toBe(8);
+    const recap = html.slice(html.indexOf('class="lesson-recap"'), html.indexOf('</section>', html.indexOf('class="lesson-recap"')));
+    expect(recap).toContain(lang === 'es' ? 'No se puede' : 'Not allowed');
+    expect(recap).toContain(lang === 'es' ? 'Fuera de juego' : 'Offside'); // related, still coming soon: no link
+    expect(recap).not.toContain(`href="/${lang}/rules/offside/"`);
+    expect(recap).toContain('href="https://passport.world.rugby/laws-of-the-game/laws-by-number/15-ruck/"');
+    expect(recap).toContain('href="https://passport.world.rugby/laws-of-the-game/laws-by-number/14-tackle/"');
+  }
+});
+
+test('tackle-ruck cheatsheet lists every referee signal the lesson uses', () => {
+  const html = readFileSync(`${webRoot}/dist/es/rules/tackle-ruck/cheatsheet/index.html`, 'utf8');
+  for (const s of ['tackler-not-releasing', 'offside-ruck', 'joining-from-side', 'handling-in-ruck']) {
+    expect(html, s).toContain(`signal--${s}`);
+  }
+  expect(html).toContain('Se puede');
+  expect(html).toContain('<svg');
+});

@@ -86,4 +86,7 @@ export const en = {
   signalOffsideRuckDesc: 'Arm hanging straight down, swinging in an arc along the offside line.',
   sanction: 'Sanction',
   card: 'Card',
+  recap: 'Recap',
+  lawsCited: 'World Rugby laws',
+  signalsInLesson: 'Referee signals in this lesson',
 } as const;

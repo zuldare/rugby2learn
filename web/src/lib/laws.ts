@@ -23,6 +23,23 @@ export type LawKey = keyof typeof LAWS;
 export const OUTCOMES = ['penalty', 'free-kick', 'scrum', 'lineout', 'play-on', 'advantage-played'] as const satisfies readonly Outcome[];
 export const CARDS = ['yellow', 'red'] as const satisfies readonly Card[];
 
+/** World Rugby Passport page per law. Only verified slugs are listed; others link to the law index. */
+const LAW_PAGES: Partial<Record<LawKey, string>> = {
+  tackle: '14-tackle',
+  ruck: '15-ruck',
+};
+const LAW_INDEX = 'https://passport.world.rugby/laws-of-the-game/laws-by-number/';
+
+export function lawUrl(key: LawKey): string {
+  const page = LAW_PAGES[key];
+  return page ? `${LAW_INDEX}${page}/` : LAW_INDEX;
+}
+
+/** Laws cited by a lesson's steps, in first-seen order. */
+export function citedLaws(steps: { referee?: { law?: { key: LawKey } } }[]): LawKey[] {
+  return [...new Set(steps.flatMap((s) => (s.referee?.law ? [s.referee.law.key] : [])))];
+}
+
 export function isLawKey(v: unknown): v is LawKey {
   return typeof v === 'string' && Object.hasOwn(LAWS, v);
 }

@@ -5,6 +5,8 @@ import CourseTree from '../../../../components/CourseTree.astro';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import printCss from '../../../../styles/print.css?url';
 import { renderScene } from '../../../../engine/render';
+import { signalDesc, signalMarkup, signalTitle, type SignalName } from '../../../../engine/signals';
+import { catalogName } from '../../../../lib/catalog';
 import { listLessons, resolveSteps } from '../../../../lib/lessons';
 import type { Lesson } from '../../../../engine/types';
 import { locales, t, type Locale } from '../../../../i18n';
@@ -23,9 +25,11 @@ const { lesson, lessons } = Astro.props;
 const text = lesson.texts[lang];
 const { recap } = text;
 const steps = resolveSteps(lesson, lang);
-const last = steps.find((s) => s.id === 'recap') ?? steps[steps.length - 1]!;
-// Static mini diagram with the recap step baked in, so it needs no JS.
-const svg = renderScene(lesson.scene, { step: steps.indexOf(last), label: text.title });
+// Static mini pitch: the step with the most players on it (the full picture), baked so it needs no JS.
+const busiest = steps.reduce((best, s, i) => (s.visible.length > steps[best]!.visible.length ? i : best), 0);
+const svg = renderScene(lesson.scene, { step: busiest, label: text.title });
+// Every referee signal the lesson teaches, in order of appearance.
+const signals = [...new Set(steps.flatMap((s) => (s.referee?.signal ? [s.referee.signal] : [])))] as SignalName[];
 ---
 <BaseLayout lang={lang} title={`${t(lang, 'cheatsheet')}: ${text.title} — rugby2learn`} description={recap.why} path={`/rules/${lesson.slug}/cheatsheet/`} hasTree>
   <link slot="head" rel="stylesheet" href={printCss} media="print" />
@@ -66,10 +70,23 @@ const svg = renderScene(lesson.scene, { step: steps.indexOf(last), label: text.t
       {recap.related.length > 0 && (
         <section class="sheet__related">
           <h2>{t(lang, 'related')}</h2>
-          <ul class="sheet__tags">{recap.related.map((r) => <li>{r}</li>)}</ul>
+          <ul class="sheet__tags">{recap.related.map((r) => <li>{catalogName(r, lang)}</li>)}</ul>
         </section>
       )}
     </div>
+    {signals.length > 0 && (
+      <section class="sheet__signals" aria-labelledby="signals-title">
+        <h2 id="signals-title">{t(lang, 'signalsInLesson')}</h2>
+        <ul class="sheet__signal-list">
+          {signals.map((sig) => (
+            <li class="sheet__signal">
+              <Fragment set:html={signalMarkup(sig)} />
+              <div><strong>{signalTitle(lang, sig)}</strong><span>{signalDesc(lang, sig)}</span></div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     <p class="sheet__back"><a href={`/${lang}/rules/${lesson.slug}/`}>← {text.title}</a></p>
   </article>
   </div>
@@ -96,6 +113,11 @@ const svg = renderScene(lesson.scene, { step: steps.indexOf(last), label: text.t
   .sheet__cols--even { grid-template-columns: 1fr 1fr 0.8fr; }
   .sheet__svg { border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--bg); padding: 8px; }
   .sheet__svg svg { display: block; width: 100%; height: auto; max-height: 280px; }
+  .sheet__signal-list { list-style: none; padding: 0 !important; display: grid !important; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px !important; }
+  .sheet__signal { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: center; border: 1.5px solid var(--line); border-radius: var(--radius); padding: 6px 10px; background: var(--surface); }
+  .sheet__signal svg { width: 56px; height: auto; }
+  .sheet__signal div { display: grid; gap: 2px; font-size: 0.85rem; }
+  .sheet__signal span { color: var(--muted); }
   .sheet__tags { list-style: none; padding: 0 !important; display: flex !important; flex-wrap: wrap; gap: 8px !important; }
   .sheet__tags li { border: 1.5px solid var(--line); border-radius: 999px; padding: 0 10px; background: var(--surface); }
   .sheet__pros li::marker { content: '+ '; color: var(--accent-ink); font-weight: 700; }

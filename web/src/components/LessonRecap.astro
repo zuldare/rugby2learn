@@ -1,0 +1,56 @@
+---
+import type { Lesson, ResolvedStep } from '../engine/types';
+import { t, type Locale } from '../i18n';
+import { catalogName } from '../lib/catalog';
+import { citedLaws, LAWS, lawLabel, lawUrl } from '../lib/laws';
+
+interface Props {
+  lang: Locale;
+  lesson: Lesson;
+  lessons: Lesson[];
+  steps: ResolvedStep[];
+}
+
+const { lang, lesson, lessons, steps } = Astro.props;
+const { recap } = lesson.texts[lang];
+const done = new Set(lessons.map((l) => l.slug));
+const laws = citedLaws(steps);
+---
+{/* End-of-lesson recap (spec §8.2): why, who, allowed / not allowed, related rules and the laws cited. */}
+<section class="lesson-recap" aria-labelledby="recap-title">
+  <h2 id="recap-title" class="lesson-recap__title">{t(lang, 'recap')}</h2>
+  <p class="lesson-recap__why"><strong>{t(lang, 'why')}:</strong> {recap.why}</p>
+  <div class="lesson-recap__cols">
+    <div>
+      <h3>{t(lang, 'allowed')}</h3>
+      <ul class="lesson-recap__allowed">{recap.allowed.map((a) => <li>{a}</li>)}</ul>
+    </div>
+    <div>
+      <h3>{t(lang, 'notAllowed')}</h3>
+      <ul class="lesson-recap__not">{recap.notAllowed.map((a) => <li>{a}</li>)}</ul>
+    </div>
+  </div>
+  <p class="lesson-recap__who"><strong>{t(lang, 'who')}:</strong> {recap.who.join(' · ')}</p>
+  {recap.related.length > 0 && (
+    <p class="lesson-recap__related">
+      <strong>{t(lang, 'related')}:</strong>{' '}
+      {recap.related.map((slug, i) => (
+        <>
+          {i > 0 && ' · '}
+          {done.has(slug) ? <a href={`/${lang}/rules/${slug}/`}>{catalogName(slug, lang)}</a> : <span>{catalogName(slug, lang)} <small>({t(lang, 'comingSoon')})</small></span>}
+        </>
+      ))}
+    </p>
+  )}
+  {laws.length > 0 && (
+    <p class="lesson-recap__laws">
+      <strong>{t(lang, 'lawsCited')}:</strong>{' '}
+      {laws.map((k, i) => (
+        <>
+          {i > 0 && ' · '}
+          <a href={lawUrl(k)} target="_blank" rel="noopener">{t(lang, 'law')} {LAWS[k]} · {lawLabel(lang, k)}</a>
+        </>
+      ))}
+    </p>
+  )}
+</section>

@@ -390,10 +390,10 @@ html:not(.js) .step-text + .step-text { border-top: 1.5px dashed var(--line); pa
 .referee-step__signal svg { width: 96px; height: auto; }
 .referee-step__signal figcaption { display: grid; gap: 4px; font-size: 0.9rem; }
 .referee-step__desc { color: var(--muted); }
-.referee-step__facts { margin: 10px 0 0; padding-top: 8px; border-top: 1.5px dashed var(--line); display: grid; gap: 2px; font-size: 0.9rem; }
+.referee-step__facts { margin: 0; display: grid; gap: 2px; font-size: 0.9rem; }
 .referee-step__facts div { display: flex; gap: 6px; }
 .referee-step__facts dd { margin: 0; font-weight: 600; }
-.referee-step__signal + .referee-step__facts { margin-top: 10px; }
+.referee-step__signal + .referee-step__facts { margin-top: 10px; padding-top: 8px; border-top: 1.5px dashed var(--line); }
 .referee-step__signal:only-child { margin-bottom: 0; }
 .referee-step__card--yellow::before, .referee-step__card--red::before { content: ''; display: inline-block; width: 10px; height: 14px; margin-right: 6px; border: 1.5px solid var(--ink); border-radius: 2px; vertical-align: -2px; }
 .referee-step__card--yellow::before { background: var(--warn); }
@@ -403,3 +403,14 @@ html:not(.js) .step-text + .step-text { border-top: 1.5px dashed var(--line); pa
 .signal .sig-motion { fill: none; stroke: var(--accent-strong); stroke-width: 2.5px; stroke-dasharray: 5 4; }
 .signal .sig-arrow { fill: var(--accent-strong); }
 .signal .sig-ball { fill: var(--surface); stroke: var(--ink); stroke-width: 2px; }
+
+/* End-of-lesson recap */
+.lesson-recap { background: var(--surface); border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 16px; box-shadow: var(--pop-shadow); display: grid; gap: 10px; }
+.lesson-recap__title { font-size: 1.1rem; margin: 0; }
+.lesson-recap p { margin: 0; }
+.lesson-recap h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 4px; }
+.lesson-recap ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 3px; }
+.lesson-recap__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.lesson-recap__allowed li::marker { content: '✓ '; color: var(--accent-ink); font-weight: 700; }
+.lesson-recap__not li::marker { content: '✗ '; color: var(--danger); font-weight: 700; }
+.lesson-recap small { color: var(--muted); }
