@@ -100,3 +100,8 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
 - **Gesto nuevo:** «Saque de 22 o desde la línea de ensayo» (el brazo apunta a la línea).
 - **Escena:** el encuadre no llega a la banda (y = 70), así que el saque directo a la banda se explica en el texto, sin animarlo. El saque desde la línea de ensayo también se explica solo en el texto.
 - **Revisión de reglas:** corregido que solo un tanto (ensayo o patada convertida) da saque inicial, y precisado cuándo hay saque de 22.
+
+## Lección: Golpe de castigo y free kick (`penalty-free-kick`)
+
+- **Escena:** junto a la banda, para animar el golpe de castigo pateado a la banda y explicar que la touche la lanza el equipo que pateó.
+- **Revisión de reglas:** 3 matices aplicados (no retroceder siempre da golpe de castigo 10 m más adelante, aunque fuera free kick; el límite de la propia línea de ensayo; volver a estar en juego tras un castigo jugado rápido).
