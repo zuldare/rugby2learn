@@ -25,7 +25,7 @@ const { recap } = text;
 const steps = resolveSteps(lesson, lang);
 const last = steps.find((s) => s.id === 'recap') ?? steps[steps.length - 1]!;
 // Static mini diagram with the recap step baked in, so it needs no JS.
-const svg = renderScene(lesson.scene, { step: last, label: text.title });
+const svg = renderScene(lesson.scene, { step: steps.indexOf(last), label: text.title });
 ---
 <BaseLayout lang={lang} title={`${t(lang, 'cheatsheet')}: ${text.title} — rugby2learn`} description={recap.why} path={`/rules/${lesson.slug}/cheatsheet/`} hasTree>
   <link slot="head" rel="stylesheet" href={printCss} media="print" />

@@ -1,10 +1,9 @@
-/* Isometric engine (spec §8). Every colour is a token from tokens.css. */
+/* Isometric rugby engine (spec §7.3). Every colour is a token from tokens.css. */
 
 .iso-scene {
   display: block;
   width: 100%;
   height: auto;
-  /* Platforms may run past the framed blocks: the canvas edge cuts them. */
   overflow: hidden;
   font-family: var(--font);
 }
@@ -12,76 +11,60 @@
 .iso-scene text {
   font-family: var(--font);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-weight: 700;
   pointer-events: none;
 }
-/* Messages are a size smaller than component labels (PACKET_FONT in render.ts). */
-.iso-scene .iso-packet-text { font-size: 9.5px; }
 
-/* Tones → tokens: consumed by the inline face fills via var(--tone). */
+/* Tones → tokens. */
 .tone-neutral { --tone: var(--muted); }
 .tone-accent  { --tone: var(--accent); }
-.tone-warn    { --tone: var(--warn); }
+.tone-warn    { --tone: var(--offside); }
 .tone-danger  { --tone: var(--danger); }
 
-.iso-entity,
-.iso-link {
-  transition: opacity 250ms ease-in-out;
-}
+/* Pitch */
+.pitch-grass { fill: var(--pitch); }
+.pitch-line { fill: none; stroke: var(--pitch-line); stroke-width: 2px; stroke-linecap: round; }
+.pitch-line--dashed { stroke-dasharray: 10 8; stroke-width: 1.5px; }
 
-.iso-face {
+/* Figures */
+.iso-entity { transition: opacity 250ms ease-in-out; }
+.fig-shadow { fill: var(--recess); fill-opacity: 0.3; }
+.fig-body,
+.fig-head,
+.fig-ball {
   stroke: var(--ink);
   stroke-width: 1.5px;
   stroke-linejoin: round;
 }
+.kind-referee .fig-body,
+.kind-referee .fig-head { stroke: var(--team-ink); }
+.fig-number { fill: var(--team-ink); }
+.fig-ball { fill: var(--surface); }
 
-.kind-interface .iso-face {
-  stroke-dasharray: 5 3;
-  fill-opacity: 0.55;
-}
-
-.iso-label-pill,
-.iso-packet-pill {
-  stroke: var(--ink);
-  stroke-width: 1.5px;
-}
-
-.kind-container .iso-label-pill {
-  stroke: var(--muted);
-  stroke-dasharray: 3 2;
-}
-
-.iso-link-line {
+/* Ground marks */
+.fig-line {
   fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.5px;
+  stroke: var(--tone);
+  stroke-width: 3px;
+  stroke-dasharray: 12 7;
   stroke-linecap: round;
 }
-.style-implements .iso-link-line { stroke-dasharray: 7 4; stroke-linecap: butt; }
-.style-injects    .iso-link-line { stroke-dasharray: 0.1 5; stroke-width: 2.5px; }
-
-.iso-packet-pill { stroke: var(--accent-strong); }
-.iso-packet { filter: drop-shadow(var(--pop-shadow)); }
+.fig-zone { fill: var(--tone); fill-opacity: 0.35; stroke: var(--tone); stroke-width: 1.5px; }
 
 .is-hidden {
   opacity: 0;
   pointer-events: none;
 }
 
-.is-highlighted .iso-face,
-.is-highlighted .iso-label-pill,
-.iso-link.is-highlighted .iso-link-line {
+.is-highlighted .fig-body,
+.is-highlighted .fig-head,
+.is-highlighted .fig-ball {
   stroke: var(--accent-strong);
-  stroke-width: 2.5px;
+  stroke-width: 3px;
 }
-.iso-entity.is-highlighted {
-  filter: drop-shadow(var(--pop-shadow));
-}
+.is-highlighted .fig-line { stroke-width: 5px; }
+.iso-entity.is-highlighted { filter: drop-shadow(var(--pop-shadow)); }
 
 @media (prefers-reduced-motion: reduce) {
-  .iso-entity,
-  .iso-link {
-    transition: none;
-  }
+  .iso-entity { transition: none; }
 }

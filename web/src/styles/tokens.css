@@ -10,16 +10,23 @@
   --muted: #5f6359;
   --line: #d9d3c4;
   --grid: #e6e0d2;
-  --accent: #6db33f;
-  --accent-strong: #4a8a26;
-  --accent-ink: #2f5d17;
-  --accent-soft: #e3f0d5;
+  --accent: #5aa646;
+  --accent-strong: #3f7f30;
+  --accent-ink: #2a5a1f;
+  --accent-soft: #e2efd6;
   --warn: #b4651d;
   --danger: #b23a2e;
   --pop-shadow: 2px 3px 0 var(--ink);
   /* Depth in drawings (ground shadows, socket holes): always darker than --bg. */
   --recess: #1c1f1a;
   --on-accent: var(--ink);
+  /* Pitch and teams (spec §5.2): fictional team a (red) and team b (blue, also striped). */
+  --pitch: #3e7a3a;
+  --pitch-line: #f4f1e6;
+  --team-a: #ffc2b8;
+  --team-b: #b9e0ff;
+  --team-ink: #1c1f1a;
+  --offside: #ffd8a8;
 }
 
 :root[data-theme="blueprint"] {
@@ -38,9 +45,16 @@
   --pop-shadow: 2px 3px 0 #061a33;
   --recess: #061a33;
   --on-accent: var(--bg);
+  /* Pitch and teams (spec §5.2): fictional team a (red) and team b (blue, also striped). */
+  --pitch: #1f5a3a;
+  --pitch-line: #d8ecff;
+  --team-a: #ffc2b8;
+  --team-b: #b9e0ff;
+  --team-ink: #1c1f1a;
+  --offside: #ffc27a;
 }
 
-/* Dark: a neutral charcoal IDE-style palette (inspired by classic dark editor themes), Spring green accent. */
+/* Dark: a neutral charcoal palette with a grass-green accent. */
 :root[data-theme="dark"] {
   --bg: #2b2b2b;
   --surface: #313335;
@@ -57,4 +71,11 @@
   --pop-shadow: 2px 3px 0 #1b1b1b;
   --recess: #1b1b1b;
   --on-accent: var(--bg);
+  /* Pitch and teams (spec §5.2): fictional team a (red) and team b (blue, also striped). */
+  --pitch: #2f5a30;
+  --pitch-line: #d6dccf;
+  --team-a: #ffc2b8;
+  --team-b: #b9e0ff;
+  --team-ink: #1c1f1a;
+  --offside: #e8a35e;
 }

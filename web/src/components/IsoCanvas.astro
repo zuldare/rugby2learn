@@ -12,7 +12,7 @@ const { scene, steps, label } = Astro.props;
 // Static HTML shows the first step's snapshot and points at its description;
 // the player takes over from there.
 const first = steps[0];
-const svg = renderScene(scene, { step: first, label, describedBy: first ? `describe-${first.id}` : undefined });
+const svg = renderScene(scene, { step: 0, label, describedBy: first ? `describe-${first.id}` : undefined });
 ---
 <figure class="iso-canvas">
   <div class="iso-canvas__stage" set:html={svg} />

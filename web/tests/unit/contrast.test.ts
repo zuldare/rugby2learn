@@ -47,3 +47,16 @@ for (const theme of ['paper', 'blueprint', 'dark'] as const) {
     expect(contrastRatio(resolveColour(t['--on-accent']!, t), t['--accent']!)).toBeGreaterThanOrEqual(4.5);
   });
 }
+
+for (const theme of ['paper', 'blueprint', 'dark'] as const) {
+  const t = readTokens(css, theme);
+  test(`${theme}: teams, pitch lines and offside line stand out on the pitch (≥ 3)`, () => {
+    for (const k of ['--team-a', '--team-b', '--pitch-line', '--offside']) {
+      expect(contrastRatio(t[k]!, t['--pitch']!), k).toBeGreaterThanOrEqual(3);
+    }
+  });
+  test(`${theme}: shirt numbers are readable on both team colours (≥ 4.5)`, () => {
+    expect(contrastRatio(t['--team-ink']!, t['--team-a']!)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(t['--team-ink']!, t['--team-b']!)).toBeGreaterThanOrEqual(4.5);
+  });
+}

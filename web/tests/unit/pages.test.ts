@@ -1,4 +1,4 @@
-// TEMP Task 3→6: el build falla hasta que render.ts use el modelo nuevo; se reactivan en Task 6
+// TEMP Task 6→7: el build importa player.ts, que se rehace en Task 7
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
