@@ -42,7 +42,7 @@ const ruck: Scene = {
       (function () {
         var t = null;
         try { t = new URLSearchParams(location.search).get('theme') || JSON.parse(localStorage.getItem('r2l:theme')); } catch (e) {}
-        if (t !== 'paper' && t !== 'blueprint' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'paper';
+        if (t !== 'paper' && t !== 'blueprint' && t !== 'dark') t = 'paper';
         document.documentElement.dataset.theme = t;
       })();
     </script>

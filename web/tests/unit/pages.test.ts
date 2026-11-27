@@ -119,3 +119,9 @@ test('tackle-ruck cheatsheet lists every referee signal the lesson uses', () => 
   expect(html).toContain('Se puede');
   expect(html).toContain('<svg');
 });
+
+test('the pre-paint theme script defaults to paper and no longer follows prefers-color-scheme', () => {
+  const html = readFileSync(`${webRoot}/dist/es/index.html`, 'utf8');
+  expect(html).not.toContain('prefers-color-scheme');
+  expect(html).toMatch(/t = 'paper'/);
+});

@@ -31,10 +31,10 @@ test('setTheme and getTheme survive a throwing localStorage getter', () => {
   expect(document.documentElement.dataset.theme).toBe('paper');
   expect(getTheme()).toBe('paper');
 });
-test('getTheme falls back to prefers-color-scheme', () => {
+test('without a stored choice the light (paper) theme is the default, even if the OS prefers dark', () => {
   window.localStorage.getItem = vi.fn(() => null);
   window.matchMedia = vi.fn().mockReturnValue({ matches: true }) as any;
-  expect(getTheme()).toBe('dark');
+  expect(getTheme()).toBe('paper');
 });
 test('stores theme as JSON string and reads it back', () => {
   setTheme('blueprint');

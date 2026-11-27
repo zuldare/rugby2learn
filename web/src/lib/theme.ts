@@ -22,7 +22,7 @@ function readStored(): unknown {
 }
 
 /**
- * Stored theme, else the OS preference. Reference implementation kept under
+ * Stored theme, else the light (paper) theme: the author's default, regardless of the OS preference. Reference implementation kept under
  * unit test: the initial theme of every page is applied before first paint by
  * the inline script in layouts/BaseLayout.astro, which is the source of truth
  * (it also honours `?theme=`). Keep both rules in sync.
@@ -30,7 +30,7 @@ function readStored(): unknown {
 export function getTheme(): Theme {
   const stored = readStored();
   if (isTheme(stored)) return stored;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'paper';
+  return 'paper';
 }
 
 export function setTheme(t: Theme): void {
