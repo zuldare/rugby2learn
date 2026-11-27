@@ -105,4 +105,10 @@ export const es: { [K in keyof typeof en]: string } = {
   signalPropPullingDownDesc: 'Puño cerrado y brazo doblado, imitando que tira del rival hacia abajo.',
   signalScrumNotStraightTitle: 'Introducción torcida en la melé',
   signalScrumNotStraightDesc: 'Las manos a la altura de la rodilla imitan una introducción que no va recta.',
+  signalHighTackleTitle: 'Placaje alto (juego sucio)',
+  signalHighTackleDesc: 'La mano pasa en horizontal por delante del cuello.',
+  signalCollapsingTitle: 'Hundir un ruck o maul a propósito',
+  signalCollapsingDesc: 'Brazos a la altura del hombro como agarrado a un rival; el tronco baja y gira como si tirara de él.',
+  signalUnplayableMaulTitle: 'Balón injugable en el maul',
+  signalUnplayableMaulDesc: 'Un brazo da la melé al equipo que no tenía el balón al empezar el maul; el otro cruza el cuerpo hasta el hombro opuesto.',
 };

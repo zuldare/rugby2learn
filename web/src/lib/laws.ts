@@ -27,7 +27,9 @@ export const CARDS = ['yellow', 'red'] as const satisfies readonly Card[];
 const LAW_PAGES: Partial<Record<LawKey, string>> = {
   scoring: '8-scoring',
   offside: '10-offside-and-onside-in-open-play',
+  'foul-play': '9-foul-play',
   'knock-on': '11-knock-forward-or-throw-forward',
+  maul: '16-maul',
   scrum: '19-scrum',
   tackle: '14-tackle',
   ruck: '15-ruck',

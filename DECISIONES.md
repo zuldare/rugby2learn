@@ -64,3 +64,10 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
 
 - **Enfoque:** cómo se juzga (los brazos del pasador; el balón puede avanzar con la inercia de la carrera sin ser falta), la ventaja, la melé y el pase intencionado (golpe de castigo).
 - **Revisión de reglas:** añadido el saque rápido como opción si el balón sale. Se descartan dos puntos del revisor: «unos cinco segundos» en el gesto de ventaja (es la descripción oficial de Passport) y *throw in* para la melé (es el término de la Ley 19).
+
+## Lección: Placaje alto y juego peligroso (`high-tackle`)
+
+- **Gesto nuevo:** «Placaje alto» (la mano pasa por delante del cuello).
+- **Contenido:** línea de sanción (hombros en élite; muchas federaciones la bajan en el rugby amateur), placaje legal frente a placaje alto, tarjetas, placaje a un jugador en el aire y revisión del TMO.
+- **Roja de 20 minutos (élite):** se usa la redacción de la Ley 9.30 en Passport («ni intencionada ni muy peligrosa»). El revisor proponía «deliberado o temerario», pero no es lo que dice el texto consultado. Coste si la guía cambió: retocar una frase.
+- **Revisión de reglas:** aplicados el caso del contacto inevitable (el placado se agacha de golpe) y la variación de la línea de sanción por federación.

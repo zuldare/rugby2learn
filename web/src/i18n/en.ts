@@ -103,4 +103,10 @@ export const en = {
   signalPropPullingDownDesc: 'Clenched fist and bent arm, mimicking pulling an opponent down.',
   signalScrumNotStraightTitle: 'Throw at scrum not straight',
   signalScrumNotStraightDesc: 'Hands at knee level mimicking a crooked throw-in.',
+  signalHighTackleTitle: 'High tackle (foul play)',
+  signalHighTackleDesc: 'A hand moves horizontally in front of the neck.',
+  signalCollapsingTitle: 'Intentionally collapsing a ruck or maul',
+  signalCollapsingDesc: 'Arms at shoulder height as if bound to an opponent; the upper body drops and twists as if pulling him down.',
+  signalUnplayableMaulTitle: 'Unplayable ball in maul',
+  signalUnplayableMaulDesc: 'One arm awards the scrum to the team not in possession when the maul began; the other swings across the body to the opposite shoulder.',
 } as const;

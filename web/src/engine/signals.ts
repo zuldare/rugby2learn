@@ -21,6 +21,9 @@ export const SIGNALS = [
   'offside-10m', // Offside under 10-metre law or not 10 metres at penalty and free-kicks
   'prop-pulling-down', // Prop pulling down opponent
   'scrum-not-straight', // Throw at scrum not straight
+  'high-tackle', // High tackle (foul play)
+  'collapsing', // Intentionally collapsing ruck or maul
+  'unplayable-maul', // Unplayable ball in maul
 ] as const;
 export type SignalName = (typeof SIGNALS)[number];
 
@@ -83,6 +86,18 @@ const GESTURES: Record<SignalName, Gesture> = {
   'scrum-not-straight': {
     arms: ['46,54 50,96 62,104', '74,54 72,96 62,104'],
     extra: `<ellipse class="sig-ball" cx="70" cy="106" rx="7" ry="4.5"/><path class="sig-motion" d="M76,108 Q92,110 104,122"/>${arrow(104, 122, 'right')}`,
+  },
+  'high-tackle': {
+    arms: [LEFT_DOWN, '74,50 70,40 52,40'],
+    extra: `<path class="sig-motion" d="M44,46 L84,46"/>${arrow(86, 46, 'right')}`,
+  },
+  collapsing: {
+    arms: ['46,52 30,52 34,62', '74,52 90,52 86,62'],
+    extra: `<path class="sig-motion" d="M60,6 Q78,16 70,34"/>${arrow(70, 36, 'down')}`,
+  },
+  'unplayable-maul': {
+    arms: ['46,52 8,52', '74,52 90,64 60,48'],
+    extra: `<path class="sig-motion" d="M96,70 Q80,86 64,56"/>${arrow(64, 54, 'left')}`,
   },
   'offside-10m': {
     arms: ['46,50 36,12', '74,50 84,12'],
