@@ -1,4 +1,4 @@
-# ADR 0001: Figuras «silueta» para jugadores y árbitro
+# ADR 0001: Figuras «super deformed» para jugadores y árbitro
 
 - **Estado:** aceptada (2026-11-27)
 - **Diseño:** [docs/superpowers/specs/2026-11-27-rugby2learn-design.md](../superpowers/specs/2026-11-27-rugby2learn-design.md) §12
@@ -26,4 +26,13 @@ El autor eligió **B · Silueta**.
 
 - `figureBox` sigue usando cajas aproximadas por postura para encuadrar la cámara.
 - El estilo A se ha retirado del código y del laboratorio.
-- **Propuesta futura del autor:** una variante «super deformed» (cabeza grande y cuerpo pequeño y redondeado) para dar un tono más divertido. Solo cambia proporciones en `silhouetteMarkup` y las cajas de `figureBox`; las escenas no se tocan.
+
+## Actualización (2026-11-27): super deformed
+
+Tras publicar la versión con silueta, el autor pidió pasar a un estilo **super deformed** (cabezones) para dar un tono más divertido. Sustituye a la silueta:
+
+- **Cabeza:** grande (radio 14 px de pie), del color del equipo, con ojos mirando hacia delante.
+- **Cuerpo:** camiseta pequeña y redondeada con el dorsal, brazos cortos y piernas cortas.
+- **Posturas:** `bound`, inclinado y con la cabeza por delante; `ground`, tumbado.
+- **Sin cambios:** se mantienen las rayas del equipo B, `--team-ink` para dorsal y ojos, el árbitro en `--ink` y el balón en `--ball`.
+- **Encuadre:** `figureBox` se ajusta a las nuevas proporciones.

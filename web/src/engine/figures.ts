@@ -1,9 +1,9 @@
-import { project, TILE_H } from './iso';
+import { project } from './iso';
 import type { Box } from './render';
 import type { Entity, EntityState, Pose } from './types';
 
 /**
- * Rugby figures in the «silhouette» style (ADR 0001).
+ * Rugby figures in the «super deformed» style (ADR 0001): big round head, small shirt, stubby legs.
  * Positioned figures (player, referee, ball) are drawn around a local origin at their
  * feet and placed with `translate(project(pos))`, so the player moves them by changing
  * one transform. Every colour is a token.
@@ -13,51 +13,54 @@ const n = (v: number): string => String(Math.round(v * 100) / 100 + 0);
 
 /** Bounding size per pose, in screen px (for camera framing): width, height. A metre is TILE_H px tall. */
 const BODY: Record<Pose, { w: number; h: number }> = {
-  standing: { w: 20, h: 1.8 * TILE_H },
-  bound: { w: 30, h: 0.95 * TILE_H },
-  ground: { w: 44, h: 0.45 * TILE_H },
+  standing: { w: 30, h: 27 },
+  bound: { w: 66, h: 13 },
+  ground: { w: 20, h: 16 },
 };
-const HEAD_R = 7;
+const HEAD_R = 14;
 const SHADOW = { rx: 15, ry: 6 };
 const BALL = { rx: 8, ry: 5 };
 
 export const isPositioned = (e: Entity): boolean => e.kind === 'player' || e.kind === 'referee' || e.kind === 'ball';
 
-/** Simplified human: head, shirt (torso) carrying the number, shorts and two legs; posture per pose. */
-function silhouetteMarkup(pose: Pose, cls: string, fill: string, label?: string): string {
+/** Super-deformed player: oversized head with eyes looking ahead, small shirt with the number, stubby legs. */
+function chibiMarkup(pose: Pose, cls: string, fill: string, label?: string): string {
   const num = (x: number, y: number) => (label === undefined ? '' : `<text class="fig-number" x="${x}" y="${y}" dy="0.35em" text-anchor="middle">${label}</text>`);
+  const head = (cx: number, cy: number, r: number) =>
+    `<circle class="fig-head" cx="${cx}" cy="${cy}" r="${r}" style="fill:${fill}"/>` +
+    `<circle class="fig-eye" cx="${cx + r * 0.2}" cy="${cy - 1}" r="1.8"/><circle class="fig-eye" cx="${cx + r * 0.55}" cy="${cy - 1}" r="1.8"/>`;
   const shadow = `<ellipse class="fig-shadow" cx="0" cy="0" rx="${SHADOW.rx}" ry="${SHADOW.ry}"/>`;
   if (pose === 'ground') {
     return (
       shadow +
-      `<path class="fig-legs" d="M-4,-6 L-22,-4 M-4,-2 L-22,0"/>` +
-      `<rect class="fig-body ${cls}" x="-6" y="-12" width="26" height="12" rx="5" style="fill:${fill}"/>` +
-      `<circle class="fig-head" cx="27" cy="-7" r="${HEAD_R}" style="fill:${fill}"/>` +
-      num(7, -6)
+      `<path class="fig-legs" d="M-6,-4 L-18,-3 M-6,-1 L-18,0"/>` +
+      `<rect class="fig-body ${cls}" x="-8" y="-12" width="22" height="11" rx="5" style="fill:${fill}"/>` +
+      head(26, -10, 12) +
+      num(3, -6)
     );
   }
   if (pose === 'bound') {
     return (
       shadow +
-      `<path class="fig-legs" d="M-10,-18 L-14,0 M-4,-18 L-2,0"/>` +
-      `<path class="fig-body ${cls}" d="M-14,-30 L14,-34 L16,-20 L-12,-16 Z" style="fill:${fill}"/>` +
-      `<circle class="fig-head" cx="22" cy="-30" r="${HEAD_R}" style="fill:${fill}"/>` +
-      num(1, -25)
+      `<path class="fig-legs" d="M-8,-10 L-11,0 M-2,-10 L0,0"/>` +
+      `<path class="fig-body ${cls}" d="M-12,-22 L10,-26 L12,-12 L-10,-8 Z" style="fill:${fill}"/>` +
+      head(20, -26, 13) +
+      num(0, -17)
     );
   }
   return (
     shadow +
-    `<path class="fig-legs" d="M-5,-26 L-6,0 M5,-26 L6,0"/>` +
-    `<path class="fig-body ${cls}" d="M-11,-54 L11,-54 L9,-24 L-9,-24 Z" style="fill:${fill}"/>` +
-    `<path class="fig-arms" d="M-11,-52 L-15,-30 M11,-52 L15,-30"/>` +
-    `<circle class="fig-head" cx="0" cy="-${54 + HEAD_R - 1}" r="${HEAD_R}" style="fill:${fill}"/>` +
-    num(0, -40)
+    `<path class="fig-legs" d="M-4,-9 L-4,0 M4,-9 L4,0"/>` +
+    `<rect class="fig-body ${cls}" x="-11" y="-27" width="22" height="18" rx="7" style="fill:${fill}"/>` +
+    `<path class="fig-arms" d="M-11,-24 L-15,-14 M11,-24 L15,-14"/>` +
+    head(0, -38, HEAD_R) +
+    num(0, -18)
   );
 }
 
 /** Inner markup of an entity. Positioned kinds are local to their feet; lines and zones use absolute coordinates. */
 export function figureMarkup(e: Entity, state: EntityState): string {
-  const body = silhouetteMarkup;
+  const body = chibiMarkup;
   switch (e.kind) {
     case 'player': {
       const fill = e.team === 'b' ? 'url(#team-b-stripes)' : 'var(--team-a)';

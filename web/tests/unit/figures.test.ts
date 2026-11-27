@@ -48,3 +48,13 @@ test('players are drawn as silhouettes with legs (ADR 0001), one drawing per pos
     expect(figureMarkup(p, { pos: { x: 0, y: 0 }, pose })).not.toEqual(standing);
   }
 });
+
+test('super deformed: the head is at least as tall as the shirt and legs together (ADR 0001)', () => {
+  const svg = figureMarkup(player('a'), { pos: { x: 0, y: 0 } });
+  const r = Number(svg.match(/<circle class="fig-head"[^>]* r="([\d.]+)"/)![1]);
+  const body = svg.match(/class="fig-body[^"]*"[^>]*/)![0];
+  const h = body.match(/height="([\d.]+)"/)?.[1];
+  const legs = 8;
+  expect(2 * r).toBeGreaterThanOrEqual(Number(h) + legs);
+  expect(svg).toMatch(/<text[^>]*>9<\/text>/);
+});

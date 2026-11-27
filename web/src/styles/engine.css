@@ -39,6 +39,8 @@
 .kind-referee .fig-body,
 .kind-referee .fig-head { stroke: var(--team-ink); }
 .fig-number { fill: var(--team-ink); }
+.fig-eye { fill: var(--team-ink); }
+.kind-referee .fig-eye { fill: var(--surface); }
 .fig-legs,
 .fig-arms { fill: none; stroke: var(--ink); stroke-width: 4px; stroke-linecap: round; }
 .fig-ball { fill: var(--ball); stroke: var(--team-ink); }
