@@ -23,16 +23,12 @@ const ruck: Scene = {
     { id: 'a6', kind: 'player', team: 'a', number: 6, pos: { x: 34.6, y: 26 }, pose: 'standing', tone: 'neutral' },
     { id: 'b6', kind: 'player', team: 'b', number: 6, pos: { x: 42, y: 32 }, pose: 'standing', tone: 'neutral' },
     { id: 'ref', kind: 'referee', pos: { x: 39, y: 24.5 }, tone: 'neutral' },
-    { id: 'ball', kind: 'ball', pos: { x: 36.6, y: 29.4 }, tone: 'accent' },
+    { id: 'ball', kind: 'ball', pos: { x: 37, y: 29.6 }, tone: 'accent' },
     { id: 'off-a', kind: 'line', pos: { x: 36.6, y: 22.5 }, to: { x: 36.6, y: 35.5 }, tone: 'warn' },
     { id: 'off-b', kind: 'line', pos: { x: 40.4, y: 22.5 }, to: { x: 40.4, y: 35.5 }, tone: 'warn' },
   ],
   steps: [{ id: 'ruck', visible: ['a12', 'a4', 'b7', 'a9', 'a6', 'b6', 'ref', 'ball', 'off-a', 'off-b'], highlight: [], moves: [] }],
 };
-const styles = [
-  { id: 'pawn', name: 'A · Peón', note: 'Geométrico, continuista con el aire «pop» de patterns2learn.' },
-  { id: 'silhouette', name: 'B · Silueta', note: 'Figura humana simplificada: se lee antes como «jugador».' },
-] as const;
 ---
 <!doctype html>
 <html lang="es" data-theme="paper">
@@ -67,16 +63,13 @@ const styles = [
   <body>
     <main class="lab">
       <h1>Laboratorio de figuras</h1>
-      <p>Mismo ruck en los dos estilos candidatos. Cambia de tema con <code>?theme=paper|blueprint|dark</code>.
+      <p>Figuras del estilo elegido («silueta», ADR 0001) en un ruck. Cambia de tema con <code>?theme=paper|blueprint|dark</code>.
         Equipo A en rojo liso, equipo B en azul con rayas (se distinguen también sin color). Las líneas discontinuas son las de fuera de juego.</p>
       <section class="styles" data-gallery="styles">
-        {styles.map((s) => (
-          <figure class="card stage" data-style={s.id} style="margin:0">
-            <h3>{s.name}</h3>
-            <p>{s.note}</p>
-            <Fragment set:html={renderScene(ruck, { step: 0, label: `Ruck, estilo ${s.name}`, figureStyle: s.id })} />
-          </figure>
-        ))}
+        <figure class="card stage" style="margin:0">
+          <h3>Silueta (ADR 0001)</h3>
+          <Fragment set:html={renderScene(ruck, { step: 0, label: 'Ruck' })} />
+        </figure>
       </section>
       <h2>Gestos del árbitro</h2>
       <section class="signals" data-gallery="signals">

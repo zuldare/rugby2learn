@@ -80,7 +80,6 @@ test('parseBox', () => {
   expect(parseBox('x')).toBeNull();
 });
 
-test('renderScene passes the figure style through', () => {
-  expect(renderScene(scene, { step: 0, figureStyle: 'silhouette' })).toContain('fig-legs');
-  expect(renderScene(scene, { step: 0 })).not.toContain('fig-legs');
+test('the ball is filled with a token that stands out on the pitch', () => {
+  expect(renderScene(scene, { step: 0 })).toContain('class="fig-ball"');
 });

@@ -41,7 +41,7 @@
 .fig-number { fill: var(--team-ink); }
 .fig-legs,
 .fig-arms { fill: none; stroke: var(--ink); stroke-width: 4px; stroke-linecap: round; }
-.fig-ball { fill: var(--surface); }
+.fig-ball { fill: var(--ball); stroke: var(--team-ink); }
 
 /* Ground marks */
 .fig-line {

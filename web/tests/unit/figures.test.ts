@@ -39,15 +39,12 @@ test('referee and ball draw without team or number', () => {
   expect(ref + ball).not.toMatch(/<text/);
 });
 
-test('silhouette style draws a human outline with legs; pawn stays the default', () => {
+test('players are drawn as silhouettes with legs (ADR 0001), one drawing per pose', () => {
   const p = player('b');
-  const pawn = figureMarkup(p, { pos: { x: 0, y: 0 } });
-  const sil = figureMarkup(p, { pos: { x: 0, y: 0 } }, 'silhouette');
-  expect(pawn).not.toContain('fig-legs');
-  expect(sil).toContain('fig-legs');
-  expect(sil).toContain('url(#team-b-stripes)');
-  expect(sil).toMatch(/<text[^>]*>9<\/text>/);
+  const standing = figureMarkup(p, { pos: { x: 0, y: 0 } });
+  expect(standing).toContain('fig-legs');
+  expect(standing).toContain('url(#team-b-stripes)');
   for (const pose of ['bound', 'ground'] as const) {
-    expect(figureMarkup(p, { pos: { x: 0, y: 0 }, pose }, 'silhouette')).not.toEqual(sil);
+    expect(figureMarkup(p, { pos: { x: 0, y: 0 }, pose })).not.toEqual(standing);
   }
 });

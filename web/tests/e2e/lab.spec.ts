@@ -8,8 +8,8 @@ for (const theme of ['paper', 'blueprint', 'dark'] as const) {
     });
     await page.goto(`/lab/figuras/?theme=${theme}`);
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-    await expect(page.locator('[data-gallery="styles"] svg.iso-scene')).toHaveCount(2);
-    await expect(page.locator('[data-style="silhouette"] .fig-legs').first()).toBeVisible();
+    await expect(page.locator('[data-gallery="styles"] svg.iso-scene')).toHaveCount(1);
+    await expect(page.locator('[data-gallery="styles"] .fig-legs').first()).toBeVisible();
     await expect(page.locator('[data-gallery="signals"] svg.signal')).toHaveCount(8);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
     expect(errors).toEqual([]);

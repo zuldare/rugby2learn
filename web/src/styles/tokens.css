@@ -26,6 +26,7 @@
   --team-a: #ffc2b8;
   --team-b: #b9e0ff;
   --team-ink: #1c1f1a;
+  --ball: #fffaf0;
   --offside: #ffd8a8;
 }
 
@@ -51,6 +52,7 @@
   --team-a: #ffc2b8;
   --team-b: #b9e0ff;
   --team-ink: #1c1f1a;
+  --ball: #fffaf0;
   --offside: #ffc27a;
 }
 
@@ -77,5 +79,6 @@
   --team-a: #ffc2b8;
   --team-b: #b9e0ff;
   --team-ink: #1c1f1a;
+  --ball: #fffaf0;
   --offside: #e8a35e;
 }

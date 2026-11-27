@@ -3,7 +3,7 @@ import type { Box } from './render';
 import type { Entity, EntityState, Pose } from './types';
 
 /**
- * Provisional rugby figures (final style chosen in the figures lab, Task 9).
+ * Rugby figures in the «silhouette» style (ADR 0001).
  * Positioned figures (player, referee, ball) are drawn around a local origin at their
  * feet and placed with `translate(project(pos))`, so the player moves them by changing
  * one transform. Every colour is a token.
@@ -11,7 +11,7 @@ import type { Entity, EntityState, Pose } from './types';
 
 const n = (v: number): string => String(Math.round(v * 100) / 100 + 0);
 
-/** Body size per pose, in screen px: width, height. A metre is TILE_H px tall. */
+/** Bounding size per pose, in screen px (for camera framing): width, height. A metre is TILE_H px tall. */
 const BODY: Record<Pose, { w: number; h: number }> = {
   standing: { w: 20, h: 1.8 * TILE_H },
   bound: { w: 30, h: 0.95 * TILE_H },
@@ -21,24 +21,7 @@ const HEAD_R = 7;
 const SHADOW = { rx: 15, ry: 6 };
 const BALL = { rx: 8, ry: 5 };
 
-/** Lab candidates (Task 9): geometric pawn (default) or simplified human silhouette. */
-export type FigureStyle = 'pawn' | 'silhouette';
-
 export const isPositioned = (e: Entity): boolean => e.kind === 'player' || e.kind === 'referee' || e.kind === 'ball';
-
-function bodyMarkup(pose: Pose, cls: string, fill: string, label?: string): string {
-  const { w, h } = BODY[pose];
-  const head =
-    pose === 'ground'
-      ? `<circle class="fig-head" cx="${n(w / 2 + HEAD_R - 2)}" cy="${n(-h / 2)}" r="${HEAD_R}" style="fill:${fill}"/>`
-      : `<circle class="fig-head" cx="${pose === 'bound' ? n(w / 2 - 2) : 0}" cy="${n(-h - HEAD_R + 2)}" r="${HEAD_R}" style="fill:${fill}"/>`;
-  return (
-    `<ellipse class="fig-shadow" cx="0" cy="0" rx="${SHADOW.rx}" ry="${SHADOW.ry}"/>` +
-    `<rect class="fig-body ${cls}" x="${n(-w / 2)}" y="${n(-h)}" width="${w}" height="${n(h)}" rx="${n(Math.min(w, h) / 2.5)}" style="fill:${fill}"/>` +
-    head +
-    (label === undefined ? '' : `<text class="fig-number" x="0" y="${n(-h / 2)}" dy="0.35em" text-anchor="middle">${label}</text>`)
-  );
-}
 
 /** Simplified human: head, shirt (torso) carrying the number, shorts and two legs; posture per pose. */
 function silhouetteMarkup(pose: Pose, cls: string, fill: string, label?: string): string {
@@ -73,8 +56,8 @@ function silhouetteMarkup(pose: Pose, cls: string, fill: string, label?: string)
 }
 
 /** Inner markup of an entity. Positioned kinds are local to their feet; lines and zones use absolute coordinates. */
-export function figureMarkup(e: Entity, state: EntityState, style: FigureStyle = 'pawn'): string {
-  const body = style === 'silhouette' ? silhouetteMarkup : bodyMarkup;
+export function figureMarkup(e: Entity, state: EntityState): string {
+  const body = silhouetteMarkup;
   switch (e.kind) {
     case 'player': {
       const fill = e.team === 'b' ? 'url(#team-b-stripes)' : 'var(--team-a)';

@@ -51,7 +51,7 @@ for (const theme of ['paper', 'blueprint', 'dark'] as const) {
 for (const theme of ['paper', 'blueprint', 'dark'] as const) {
   const t = readTokens(css, theme);
   test(`${theme}: teams, pitch lines and offside line stand out on the pitch (≥ 3)`, () => {
-    for (const k of ['--team-a', '--team-b', '--pitch-line', '--offside']) {
+    for (const k of ['--team-a', '--team-b', '--pitch-line', '--offside', '--ball']) {
       expect(contrastRatio(t[k]!, t['--pitch']!), k).toBeGreaterThanOrEqual(3);
     }
   });
