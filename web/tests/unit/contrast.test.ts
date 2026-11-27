@@ -53,6 +53,7 @@ for (const theme of ['paper', 'blueprint', 'dark'] as const) {
   test(`${theme}: teams, pitch lines and offside line stand out on the pitch (≥ 3)`, () => {
     for (const k of ['--team-a', '--team-b', '--pitch-line', '--offside', '--ball']) {
       expect(contrastRatio(t[k]!, t['--pitch']!), k).toBeGreaterThanOrEqual(3);
+      expect(contrastRatio(t[k]!, t['--pitch-stripe']!), `${k} on stripe`).toBeGreaterThanOrEqual(3);
     }
   });
   test(`${theme}: shirt numbers are readable on both team colours (≥ 4.5)`, () => {

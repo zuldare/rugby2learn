@@ -92,3 +92,7 @@ test('camera framing ignores lines and zones, which span the whole pitch window'
   const figures = step.visible.filter((id) => !['off', 'gate'].includes(id));
   expect(boxes).toHaveLength(figures.length);
 });
+
+test('the pitch has mowing stripes inside the frame', () => {
+  expect(renderScene(scene)).toContain('class="pitch-stripe"');
+});

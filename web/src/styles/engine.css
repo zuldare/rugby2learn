@@ -25,6 +25,7 @@
 
 /* Pitch */
 .pitch-grass { fill: var(--pitch); }
+.pitch-stripe { fill: var(--pitch-stripe); }
 .pitch-line { fill: none; stroke: var(--pitch-line); stroke-width: 2px; stroke-linecap: round; }
 .pitch-line--dashed { stroke-dasharray: 10 8; stroke-width: 1.5px; }
 
@@ -38,13 +39,15 @@
   stroke-width: 1.5px;
   stroke-linejoin: round;
 }
-.kind-referee .fig-body,
-.kind-referee .fig-head { stroke: var(--team-ink); }
+.kind-referee .fig-body { stroke: var(--team-ink); }
 .fig-number { fill: var(--team-ink); }
-.fig-eye { fill: var(--team-ink); }
-.kind-referee .fig-eye { fill: var(--surface); }
-.fig-legs,
-.fig-arms { fill: none; stroke: var(--ink); stroke-width: 4px; stroke-linecap: round; }
+.fig-eye { fill: var(--hair); }
+.fig-brow { fill: none; stroke: var(--hair); stroke-width: 1.5px; stroke-linecap: round; }
+.fig-hair { fill: var(--hair); }
+.fig-shorts { fill: var(--shorts); stroke: var(--ink); stroke-width: 1.5px; }
+.fig-boot { fill: var(--boot); }
+.fig-socks { stroke: var(--ink); stroke-width: 1.5px; }
+.fig-arms { fill: none; stroke-width: 4.5px; stroke-linecap: round; }
 .fig-ball { fill: var(--ball); stroke: var(--team-ink); }
 
 /* Goal posts */

@@ -68,3 +68,17 @@ test('posts draw two uprights and a crossbar, taller than a player', () => {
   const pb = figureBox(player('a'), { pos: posts.pos });
   expect(box.maxY - box.minY).toBeGreaterThan(pb.maxY - pb.minY);
 });
+
+test('retro sprite look: skin-toned face with hair and eyes, shirt, shorts and team socks', () => {
+  const svg = figureMarkup(player('b'), { pos: { x: 0, y: 0 } });
+  expect(svg).toContain('fig-hair');
+  expect(svg).toContain('fig-shorts');
+  expect(svg).toMatch(/class="fig-socks[^"]*"[^>]*url\(#team-b-stripes\)|class="fig-socks[^"]*"[^>]*var\(--team-b\)/);
+  expect(svg).toMatch(/class="fig-head"[^>]*var\(--skin-\d\)/);
+  expect(svg.match(/class="fig-eye"/g)?.length).toBe(2);
+});
+
+test('skin tone varies between players (by shirt number) so the squad is not uniform', () => {
+  const tone = (n: number) => figureMarkup({ ...player('a'), number: n }, { pos: { x: 0, y: 0 } }).match(/var\((--skin-\d)\)/)![1];
+  expect(new Set([1, 2, 3, 4].map(tone)).size).toBe(4);
+});

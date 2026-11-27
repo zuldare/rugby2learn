@@ -26,9 +26,17 @@ export function pitchMarkup(frame: PitchFrame): string {
     return `${n(p.sx)},${n(p.sy)}`;
   };
   const grass = `<polygon class="pitch-grass" points="${[pt(x0, y0), pt(x1, y0), pt(x1, y1), pt(x0, y1)].join(' ')}"/>`;
+  // Mowing stripes: every other 5 m band across the pitch.
+  const stripes: string[] = [];
+  for (let k = Math.floor(x0 / 5); k * 5 < x1; k++) {
+    if (k % 2 !== 0) continue;
+    const a = Math.max(x0, k * 5);
+    const b = Math.min(x1, k * 5 + 5);
+    if (b > a) stripes.push(`<polygon class="pitch-stripe" points="${[pt(a, y0), pt(b, y0), pt(b, y1), pt(a, y1)].join(' ')}"/>`);
+  }
   const line = (id: string, a: string, b: string, dashed?: boolean) =>
     `<path class="pitch-line${dashed ? ' pitch-line--dashed' : ''}" data-pitch-line="${id}" d="M${a} L${b}"/>`;
   const xs = X_LINES.filter((l) => l.at >= x0 && l.at <= x1).map((l) => line(`x${l.at}`, pt(l.at, y0), pt(l.at, y1), l.dashed));
   const ys = Y_LINES.filter((l) => l.at >= y0 && l.at <= y1).map((l) => line(`y${l.at}`, pt(x0, l.at), pt(x1, l.at), l.dashed));
-  return `<g class="pitch" aria-hidden="true">${grass}${xs.join('')}${ys.join('')}</g>`;
+  return `<g class="pitch" aria-hidden="true">${grass}${stripes.join('')}${xs.join('')}${ys.join('')}</g>`;
 }

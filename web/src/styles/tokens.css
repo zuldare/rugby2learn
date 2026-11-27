@@ -1,5 +1,13 @@
 :root {
   --radius: 10px;
+  /* Player sprites (ADR 0001): four skin tones, hair, shorts and boots; the same in every theme. */
+  --skin-1: #f3cfb0;
+  --skin-2: #dba77f;
+  --skin-3: #a8714d;
+  --skin-4: #6f4a33;
+  --hair: #2a1e17;
+  --shorts: #f7f4ee;
+  --boot: #1c1f1a;
   --font: "IBM Plex Mono", ui-monospace, monospace;
 }
 
@@ -22,6 +30,7 @@
   --on-accent: var(--ink);
   /* Pitch and teams (spec §5.2): fictional team a (red) and team b (blue, also striped). */
   --pitch: #3e7a3a;
+  --pitch-stripe: #41803c;
   --pitch-line: #f4f1e6;
   --team-a: #ffc2b8;
   --team-b: #b9e0ff;
@@ -48,6 +57,7 @@
   --on-accent: var(--bg);
   /* Pitch and teams (spec §5.2): fictional team a (red) and team b (blue, also striped). */
   --pitch: #1f5a3a;
+  --pitch-stripe: #22603e;
   --pitch-line: #d8ecff;
   --team-a: #ffc2b8;
   --team-b: #b9e0ff;
@@ -75,6 +85,7 @@
   --on-accent: var(--bg);
   /* Pitch and teams (spec §5.2): fictional team a (red) and team b (blue, also striped). */
   --pitch: #2f5a30;
+  --pitch-stripe: #326034;
   --pitch-line: #d6dccf;
   --team-a: #ffc2b8;
   --team-b: #b9e0ff;

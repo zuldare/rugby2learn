@@ -36,3 +36,12 @@ Tras publicar la versión con silueta, el autor pidió pasar a un estilo **super
 - **Posturas:** `bound`, inclinado y con la cabeza por delante; `ground`, tumbado.
 - **Sin cambios:** se mantienen las rayas del equipo B, `--team-ink` para dorsal y ojos, el árbitro en `--ink` y el balón en `--ball`.
 - **Encuadre:** `figureBox` se ajusta a las nuevas proporciones.
+
+## Actualización (2026-11-27): sprite deportivo retro
+
+El autor pidió que los cabezones se parecieran más a una captura de un videojuego de fútbol clásico de 8 bits. **No se copian** personajes, sprites ni el aspecto de ese juego concreto (regla de originalidad del spec). Sí se adoptan rasgos genéricos del estilo:
+
+- **Cuerpo:** proporciones de unas 2,5 cabezas, con camiseta del equipo (dorsal), pantalón blanco (`--shorts`), medias del color del equipo (rayas en el B) y botas (`--boot`).
+- **Cara:** color piel, con pelo (`--hair`), ojos y cejas mirando hacia el ataque.
+- **Tonos de piel:** cuatro (`--skin-1..4`), asignados por dorsal para que un equipo no sea uniforme. Son iguales en todos los temas.
+- **Césped:** franjas de corte cada 5 m (`--pitch-stripe`). Los equipos, las líneas y el balón mantienen un contraste de 3:1 o más también sobre las franjas.

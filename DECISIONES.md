@@ -34,3 +34,8 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
 - **Las líneas de tono acento** se pintan en el crema del balón, porque el verde acento casi no se veía sobre el césped.
 - **Qué decide si un pase es adelantado:** la lección insiste en que es el movimiento de los brazos del pasador (definición de *throw forward*), no dónde cae el balón respecto al suelo.
 - **Revisión de reglas:** 2 matices aplicados (la línea de referencia no decide; la ventaja y la opción de saque de banda en el pase adelantado).
+
+## Estilo de los jugadores: sprite deportivo retro
+
+- **Petición del autor:** que los cabezones se parecieran a una captura de un juego de fútbol de NES. Por la regla de originalidad del spec (y para no recrear el aspecto de un juego concreto) **no se copia** su arte. Se toma el estilo genérico: cara color piel con pelo, ojos y cejas; camiseta, pantalón y medias separados; botas; césped con franjas de corte. Detalle en ADR 0001.
+- **Tonos de piel:** cuatro, asignados por dorsal, para que la plantilla sea diversa. Coste si no gusta: cambiar 4 tokens en `tokens.css`.
