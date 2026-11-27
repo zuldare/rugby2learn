@@ -1,6 +1,6 @@
 # Guion: «Placaje y ruck» (`tackle-ruck`)
 
-- **Estado:** borrador para el visto bueno del autor (Task 10). Revisado contra las leyes 14 y 15 por un revisor independiente; corregidos sus 4 puntos.
+- **Estado:** aprobado por el autor (2026-11-27). Revisado contra las leyes 14 y 15 por un revisor independiente; corregidos sus 4 puntos.
 - **Categoría:** `ground` (El juego en el suelo) · unos 10 minutos · nivel `beginner`
 - **Fuente:** World Rugby, *Laws of the Game*, consultadas el 2026-11-27 en World Rugby Passport:
   - [Ley 14 · Placaje](https://passport.world.rugby/laws-of-the-game/laws-by-number/14-tackle/)
