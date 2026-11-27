@@ -79,14 +79,9 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
 - **Revisión de reglas:** corregidos el «úsalo» (ya no se puede volver a empujar) y qué hace que el maul acabe en melé.
 - **Retoque:** en «Placaje alto», separados el 14 y el 11 en el paso del jugador en el aire, que se solapaban.
 
-## Estado al cortar la sesión (límite de uso)
+## Corte por límite de uso (2026-11-27)
 
-- **Hechas y publicadas (11):** Placaje y ruck, Cómo se puntúa, El pase hacia atrás, Avant, Fuera de juego, Melé, Pase adelantado, Placaje alto, Maul (más el estilo retro y el tema claro por defecto).
-- **Preparado para Touche:**
-  - gestos (lanzamiento torcido, fuera de juego en la touche, levantar antes de tiempo);
-  - URLs de las leyes 7, 12, 18 y 20;
-  - notas de esas leyes en `docs/law-notes.md`.
-- **Pendientes (6):** Touche, Saques de reinicio, Golpe de castigo y free kick, Ventaja, Tarjetas y TMO, El campo y las posiciones.
+La sesión se interrumpió tras Maul y se reanudó con Touche; ver las secciones siguientes.
 
 ## Lección: Touche (`lineout`)
 
@@ -116,3 +111,14 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
 - **Gesto nuevo:** «El árbitro consulta al TMO» (los índices dibujan una pantalla).
 - **Contenido:** el TMO aconseja y el árbitro decide; amarilla (10 min), dos amarillas = roja, roja con la sustitución a los 20 min en élite (redacción de la Ley 9.30) y faltas repetidas.
 - **Revisión de reglas:** sin errores. Se omite a propósito la excepción de primera línea con amarilla (otro jugador puede cambiarse para que la melé siga disputándose), por ser demasiado detalle para empezar.
+
+## Lección: El campo y las posiciones (`pitch-positions`)
+
+- **Ley nueva en el catálogo:** Ley 1 «El campo» (`ground`), con su URL de Passport.
+- **Escena:** el equipo rojo completo colocado como para una melé. En los pasos de delanteros y medios solo se ve ese grupo, para que la cámara se acerque. La vista de los 15 se ve pequeña, porque el encuadre ocupa casi medio campo. Coste: figuras pequeñas en dos pasos.
+- **Revisión de reglas:** sin errores; aplicados 4 matices (medidas mínimas y máximas, todas las líneas continuas, «alcanzar» la línea de 10 m, el 9 también introduce en la melé).
+
+## Estado final
+
+- **Las 15 lecciones del catálogo están hechas, revisadas y publicadas.**
+- **Pendiente de decisión del autor:** ver `DUDAS.md`.

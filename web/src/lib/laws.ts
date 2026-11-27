@@ -3,6 +3,7 @@ import type { Card, Outcome } from '../engine/types';
 
 /** World Rugby Laws of the Game numbering (spec §9). Verify against the current edition before citing a new law. */
 export const LAWS = {
+  ground: 1,
   advantage: 7,
   scoring: 8,
   'foul-play': 9,
@@ -25,6 +26,7 @@ export const CARDS = ['yellow', 'red'] as const satisfies readonly Card[];
 
 /** World Rugby Passport page per law. Only verified slugs are listed; others link to the law index. */
 const LAW_PAGES: Partial<Record<LawKey, string>> = {
+  ground: '1-the-ground',
   scoring: '8-scoring',
   offside: '10-offside-and-onside-in-open-play',
   'foul-play': '9-foul-play',
