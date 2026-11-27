@@ -26,3 +26,11 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
 - **Pasos:** un solo paso para golpe de castigo a palos y drop (los dos valen 3), para quedarse en 8.
 - **Límite de 60 s:** se menciona como ensayo de ley global en la transformación (8.8c está marcado así en Passport).
 - **Revisión de reglas:** 5 puntos, todos aplicados (el más importante: el ensayo no es «lo máximo de una vez», porque el ensayo de castigo vale 7).
+
+## Lección: El pase hacia atrás (`pass-backwards`)
+
+- **Ley 11:** World Rugby la llama ahora *Knock forward or throw forward* (antes *knock-on*). La etiqueta inglesa de la ley y su URL de Passport se actualizan. En el catálogo se mantiene «Avant / Knock-on», que es lo que se oye en las retransmisiones, y la lección explica el nombre nuevo.
+- **Gestos nuevos** (para esta lección y las siguientes): pase adelantado, avant (*knock forward*) y melé.
+- **Las líneas de tono acento** se pintan en el crema del balón, porque el verde acento casi no se veía sobre el césped.
+- **Qué decide si un pase es adelantado:** la lección insiste en que es el movimiento de los brazos del pasador (definición de *throw forward*), no dónde cae el balón respecto al suelo.
+- **Revisión de reglas:** 2 matices aplicados (la línea de referencia no decide; la ventaja y la opción de saque de banda en el pase adelantado).

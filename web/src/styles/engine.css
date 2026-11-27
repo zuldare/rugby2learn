@@ -20,6 +20,8 @@
 .tone-accent  { --tone: var(--accent); }
 .tone-warn    { --tone: var(--offside); }
 .tone-danger  { --tone: var(--danger); }
+/* Accent lines sit on the grass: use the ball cream so they stand out (≥ 3:1 on --pitch, tested). */
+.kind-line.tone-accent { --tone: var(--ball); }
 
 /* Pitch */
 .pitch-grass { fill: var(--pitch); }

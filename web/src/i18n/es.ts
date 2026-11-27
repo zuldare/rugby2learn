@@ -93,4 +93,10 @@ export const es: { [K in keyof typeof en]: string } = {
   signalsInLesson: 'Gestos del árbitro de esta lección',
   signalTryTitle: 'Ensayo y ensayo de castigo',
   signalTryDesc: 'De espaldas a la línea de balón muerto, con el brazo levantado en vertical.',
+  signalForwardPassTitle: 'Pase adelantado',
+  signalForwardPassDesc: 'Las manos imitan un pase hacia delante con un balón imaginario.',
+  signalKnockForwardTitle: 'Avant',
+  signalKnockForwardDesc: 'Brazo extendido por encima de la cabeza, con la mano abierta, moviéndose adelante y atrás.',
+  signalScrumTitle: 'Melé',
+  signalScrumDesc: 'Brazo en horizontal, apuntando al equipo que introducirá el balón.',
 };

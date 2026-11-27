@@ -12,3 +12,9 @@ test('Spanish law names use broadcast terminology', () => {
   expect(lawLabel('es', 'penalty-free-kick')).toBe('Golpe de castigo y free kick');
   expect(outcomeLabel('es', 'penalty')).toBe('Golpe de castigo');
 });
+
+test('Law 11 uses World Rugby\'s current name and page', async () => {
+  const { lawUrl } = await import('../../src/lib/laws');
+  expect(lawLabel('en', 'knock-on')).toBe('Knock forward or throw forward');
+  expect(lawUrl('knock-on')).toBe('https://passport.world.rugby/laws-of-the-game/laws-by-number/11-knock-forward-or-throw-forward/');
+});
