@@ -59,3 +59,8 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
 - **Gestos nuevos:** «Pilier que tira hacia abajo» e «Introducción torcida en la melé».
 - **Revisión de reglas:** 3 puntos aplicados (el empuje adelantado es antes de que *entre* el balón; el 9 que no introduce no pasa la línea central del túnel, 19.30, ensayo de ley global; quién introduce si no hubo falta).
 - **`docs/law-notes.md`:** resumen de las leyes consultadas, para no tener que volver a pedirlas.
+
+## Lección: Pase adelantado (`forward-pass`)
+
+- **Enfoque:** cómo se juzga (los brazos del pasador; el balón puede avanzar con la inercia de la carrera sin ser falta), la ventaja, la melé y el pase intencionado (golpe de castigo).
+- **Revisión de reglas:** añadido el saque rápido como opción si el balón sale. Se descartan dos puntos del revisor: «unos cinco segundos» en el gesto de ventaja (es la descripción oficial de Passport) y *throw in* para la melé (es el término de la Ley 19).
