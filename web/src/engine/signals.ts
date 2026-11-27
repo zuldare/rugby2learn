@@ -24,6 +24,9 @@ export const SIGNALS = [
   'high-tackle', // High tackle (foul play)
   'collapsing', // Intentionally collapsing ruck or maul
   'unplayable-maul', // Unplayable ball in maul
+  'lineout-not-straight', // Throw at lineout not straight
+  'offside-lineout', // Offside in the lineout
+  'early-lifting', // Early lifting and lifting in lineout
 ] as const;
 export type SignalName = (typeof SIGNALS)[number];
 
@@ -98,6 +101,18 @@ const GESTURES: Record<SignalName, Gesture> = {
   'unplayable-maul': {
     arms: ['46,52 8,52', '74,52 90,64 60,48'],
     extra: `<path class="sig-motion" d="M96,70 Q80,86 64,56"/>${arrow(64, 54, 'left')}`,
+  },
+  'lineout-not-straight': {
+    arms: [LEFT_DOWN, '74,50 80,10'],
+    extra: `<path class="sig-motion" d="M86,8 Q104,14 98,34"/>${arrow(98, 36, 'down')}`,
+  },
+  'offside-lineout': {
+    arms: [LEFT_DOWN, '74,52 62,62 40,60'],
+    extra: `<path class="sig-motion" d="M86,70 L36,70"/>${arrow(34, 70, 'left')}`,
+  },
+  'early-lifting': {
+    arms: ['46,54 54,84', '74,54 66,84'],
+    extra: `<circle class="sig-hand" cx="54" cy="86" r="5"/><circle class="sig-hand" cx="66" cy="86" r="5"/><path class="sig-motion" d="M88,96 L88,66"/>${arrow(88, 64, 'down').replace('points="88,64 84,57 92,57"', 'points="88,60 84,67 92,67"')}`,
   },
   'offside-10m': {
     arms: ['46,50 36,12', '74,50 84,12'],

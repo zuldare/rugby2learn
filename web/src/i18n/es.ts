@@ -111,4 +111,10 @@ export const es: { [K in keyof typeof en]: string } = {
   signalCollapsingDesc: 'Brazos a la altura del hombro como agarrado a un rival; el tronco baja y gira como si tirara de él.',
   signalUnplayableMaulTitle: 'Balón injugable en el maul',
   signalUnplayableMaulDesc: 'Un brazo da la melé al equipo que no tenía el balón al empezar el maul; el otro cruza el cuerpo hasta el hombro opuesto.',
+  signalLineoutNotStraightTitle: 'Lanzamiento torcido en la touche',
+  signalLineoutNotStraightDesc: 'La mano por encima de la cabeza dibuja la trayectoria del balón, que no va recta.',
+  signalOffsideLineoutTitle: 'Fuera de juego en la touche',
+  signalOffsideLineoutDesc: 'Mano y brazo cruzan el pecho en horizontal, hacia donde estuvo la falta.',
+  signalEarlyLiftingTitle: 'Levantar antes de tiempo en la touche',
+  signalEarlyLiftingDesc: 'Los dos puños cerrados delante, a la cintura, haciendo el gesto de levantar.',
 };

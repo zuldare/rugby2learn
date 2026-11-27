@@ -78,3 +78,12 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
 - **Escena:** maul en juego abierto (el 8 rojo sujetado de pie por el 6 azul), no tras una touche, para poder contar cómo se forma. El maul tras touche se menciona como lo más típico.
 - **Revisión de reglas:** corregidos el «úsalo» (ya no se puede volver a empujar) y qué hace que el maul acabe en melé.
 - **Retoque:** en «Placaje alto», separados el 14 y el 11 en el paso del jugador en el aire, que se solapaban.
+
+## Estado al cortar la sesión (límite de uso)
+
+- **Hechas y publicadas (11):** Placaje y ruck, Cómo se puntúa, El pase hacia atrás, Avant, Fuera de juego, Melé, Pase adelantado, Placaje alto, Maul (más el estilo retro y el tema claro por defecto).
+- **Preparado para Touche:**
+  - gestos (lanzamiento torcido, fuera de juego en la touche, levantar antes de tiempo);
+  - URLs de las leyes 7, 12, 18 y 20;
+  - notas de esas leyes en `docs/law-notes.md`.
+- **Pendientes (6):** Touche, Saques de reinicio, Golpe de castigo y free kick, Ventaja, Tarjetas y TMO, El campo y las posiciones.

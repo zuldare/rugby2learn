@@ -109,4 +109,10 @@ export const en = {
   signalCollapsingDesc: 'Arms at shoulder height as if bound to an opponent; the upper body drops and twists as if pulling him down.',
   signalUnplayableMaulTitle: 'Unplayable ball in maul',
   signalUnplayableMaulDesc: 'One arm awards the scrum to the team not in possession when the maul began; the other swings across the body to the opposite shoulder.',
+  signalLineoutNotStraightTitle: 'Throw at lineout not straight',
+  signalLineoutNotStraightDesc: 'A hand above the head traces the path of the ball, which is not straight.',
+  signalOffsideLineoutTitle: 'Offside in the lineout',
+  signalOffsideLineoutDesc: 'Hand and arm move horizontally across the chest, towards the offence.',
+  signalEarlyLiftingTitle: 'Early lifting in the lineout',
+  signalEarlyLiftingDesc: 'Both fists clenched in front at waist level, making a lifting gesture.',
 } as const;
