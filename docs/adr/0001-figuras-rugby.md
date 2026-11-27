@@ -26,3 +26,4 @@ El autor eligió **B · Silueta**.
 
 - `figureBox` sigue usando cajas aproximadas por postura para encuadrar la cámara.
 - El estilo A se ha retirado del código y del laboratorio.
+- **Propuesta futura del autor:** una variante «super deformed» (cabeza grande y cuerpo pequeño y redondeado) para dar un tono más divertido. Solo cambia proporciones en `silhouetteMarkup` y las cajas de `figureBox`; las escenas no se tocan.
