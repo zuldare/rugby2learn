@@ -87,3 +87,10 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
   - URLs de las leyes 7, 12, 18 y 20;
   - notas de esas leyes en `docs/law-notes.md`.
 - **Pendientes (6):** Touche, Saques de reinicio, Golpe de castigo y free kick, Ventaja, Tarjetas y TMO, El campo y las posiciones.
+
+## Lección: Touche (`lineout`)
+
+- **Escena:** el balón bota dentro del campo antes de salir, para que la touche sea donde sale (una patada directa a la banda desde fuera del propio 22 se saca a la altura de la patada, como explica el paso).
+- **Gestos nuevos:** lanzamiento torcido, fuera de juego en la touche, levantar antes de tiempo.
+- **Revisión de reglas:** 4 puntos aplicados (la línea de touche pasa por la marca; la touche acaba con un ruck o maul solo cuando todos los pies pasan la línea de touche; tras un lanzamiento torcido se elige touche o melé, así que se quita la sanción fija; condiciones del saque rápido).
+- **Criterio del panel del árbitro:** el gesto de cada paso es el de la falta típica de esa fase, aunque en la escena el juego sea correcto; el texto lo presenta como «si…».
