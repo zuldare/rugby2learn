@@ -117,4 +117,6 @@ export const es: { [K in keyof typeof en]: string } = {
   signalOffsideLineoutDesc: 'Mano y brazo cruzan el pecho en horizontal, hacia donde estuvo la falta.',
   signalEarlyLiftingTitle: 'Levantar antes de tiempo en la touche',
   signalEarlyLiftingDesc: 'Los dos puños cerrados delante, a la cintura, haciendo el gesto de levantar.',
+  signalDropOutTitle: 'Saque de 22 o desde la línea de ensayo',
+  signalDropOutDesc: 'El brazo apunta a la línea desde la que se saca.',
 };

@@ -27,6 +27,7 @@ export const SIGNALS = [
   'lineout-not-straight', // Throw at lineout not straight
   'offside-lineout', // Offside in the lineout
   'early-lifting', // Early lifting and lifting in lineout
+  'drop-out', // Drop-out
 ] as const;
 export type SignalName = (typeof SIGNALS)[number];
 
@@ -113,6 +114,10 @@ const GESTURES: Record<SignalName, Gesture> = {
   'early-lifting': {
     arms: ['46,54 54,84', '74,54 66,84'],
     extra: `<circle class="sig-hand" cx="54" cy="86" r="5"/><circle class="sig-hand" cx="66" cy="86" r="5"/><path class="sig-motion" d="M88,96 L88,66"/>${arrow(88, 64, 'down').replace('points="88,64 84,57 92,57"', 'points="88,60 84,67 92,67"')}`,
+  },
+  'drop-out': {
+    arms: [LEFT_DOWN, '74,52 112,70'],
+    extra: `<path class="sig-motion" d="M90,96 L118,96"/>`,
   },
   'offside-10m': {
     arms: ['46,50 36,12', '74,50 84,12'],

@@ -115,4 +115,6 @@ export const en = {
   signalOffsideLineoutDesc: 'Hand and arm move horizontally across the chest, towards the offence.',
   signalEarlyLiftingTitle: 'Early lifting in the lineout',
   signalEarlyLiftingDesc: 'Both fists clenched in front at waist level, making a lifting gesture.',
+  signalDropOutTitle: 'Drop-out',
+  signalDropOutDesc: 'The arm points to the line the drop-out is taken from.',
 } as const;

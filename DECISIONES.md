@@ -94,3 +94,9 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
 - **Gestos nuevos:** lanzamiento torcido, fuera de juego en la touche, levantar antes de tiempo.
 - **Revisión de reglas:** 4 puntos aplicados (la línea de touche pasa por la marca; la touche acaba con un ruck o maul solo cuando todos los pies pasan la línea de touche; tras un lanzamiento torcido se elige touche o melé, así que se quita la sanción fija; condiciones del saque rápido).
 - **Criterio del panel del árbitro:** el gesto de cada paso es el de la falta típica de esa fase, aunque en la escena el juego sea correcto; el texto lo presenta como «si…».
+
+## Lección: Saque inicial y de 22 (`restarts`)
+
+- **Gesto nuevo:** «Saque de 22 o desde la línea de ensayo» (el brazo apunta a la línea).
+- **Escena:** el encuadre no llega a la banda (y = 70), así que el saque directo a la banda se explica en el texto, sin animarlo. El saque desde la línea de ensayo también se explica solo en el texto.
+- **Revisión de reglas:** corregido que solo un tanto (ensayo o patada convertida) da saque inicial, y precisado cuándo hay saque de 22.
