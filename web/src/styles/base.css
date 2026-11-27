@@ -78,7 +78,7 @@ main:focus { outline: none; }
   box-shadow: none;
   transform: none;
 }
-/* Spring green is only a fill and always outlined in --ink (spec §5.2). */
+/* The grass-green accent is only a fill and always outlined in --ink (spec §5.2). */
 .btn--accent { background: var(--accent); color: var(--on-accent); }
 .btn--accent:disabled { background: var(--surface); }
 .btn--small { padding: 0.2rem 0.6rem; font-size: 0.85rem; }

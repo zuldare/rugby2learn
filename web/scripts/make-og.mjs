@@ -1,4 +1,4 @@
-// Generates public/og.png (1200x630) from the Strategy scene's `recap` step.
+// Generates public/og.png (1200x630) from the tackle-ruck scene's `joining` step (the full ruck).
 // Usage: pnpm -C web og   (needs a system `chromium`; set CHROMIUM=/path to override)
 // The image is committed; re-run only when the scene or the brand changes.
 import { execFileSync } from 'node:child_process';
@@ -16,21 +16,12 @@ const astroRequire = createRequire(createRequire(import.meta.url).resolve('astro
 const { createServer } = await import(astroRequire.resolve('vite'));
 const vite = await createServer({ root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
 const { renderScene } = await vite.ssrLoadModule('/src/engine/render.ts');
-const { default: scene } = await vite.ssrLoadModule('/src/content/lessons/strategy/scene.ts');
+const { default: scene } = await vite.ssrLoadModule('/src/content/lessons/tackle-ruck/scene.ts');
 await vite.close();
 
-// The recap step's snapshot, as the lesson player shows it. Items the step
-// hides are dropped (not just hidden) so the viewBox crops to what is visible.
-const step = scene.steps.find((s) => s.id === 'recap');
-const visible = new Set(step.visible);
-const svg = renderScene(
-  {
-    ...scene,
-    entities: scene.entities.filter((e) => visible.has(e.id)),
-    links: scene.links.filter((l) => visible.has(l.from) && visible.has(l.to)),
-  },
-  { step, label: 'Strategy pattern' },
-);
+// The `joining` step's snapshot, as the lesson player shows it (camera framed on the ruck).
+const step = scene.steps.findIndex((s) => s.id === 'joining');
+const svg = renderScene(scene, { step, label: 'Ruck' });
 
 // Paper tokens inlined as :root vars, so the same engine.css styles the raster.
 const tokens = read('src/styles/tokens.css');
@@ -56,7 +47,7 @@ p { margin-top: 20px; font-size: 24px; line-height: 1.35; font-weight: 500; max-
 .iso-scene { width: 640px; height: auto; }
 .iso-scene text { font-size: 11px; }
 </style>
-<div><h1>patterns<span>2</span>learn</h1><p>Design patterns, the Spring Boot way</p></div>
+<div><h1>rugby<span>2</span>learn</h1><p>Las reglas del rugby, explicadas para quien empieza a verlo</p></div>
 <div>${svg}</div>`;
 
 function pathUrl(p) { return 'file://' + resolve(root, p); }
