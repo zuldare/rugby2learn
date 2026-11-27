@@ -1,7 +1,7 @@
 import { isSignalName, signalDesc, signalMarkup, SIGNALS, signalTitle } from '../../src/engine/signals';
 
 test('catalogue holds the signals the lessons use, named after World Rugby signals', () => {
-  for (const s of ['penalty', 'free-kick', 'advantage', 'tackler-not-releasing', 'not-releasing', 'handling-in-ruck', 'joining-from-side', 'offside-ruck', 'try', 'forward-pass', 'knock-forward', 'scrum']) {
+  for (const s of ['penalty', 'free-kick', 'advantage', 'tackler-not-releasing', 'not-releasing', 'handling-in-ruck', 'joining-from-side', 'offside-ruck', 'try', 'forward-pass', 'knock-forward', 'scrum', 'offside-10m']) {
     expect(SIGNALS, s).toContain(s);
   }
   expect(isSignalName('penalty')).toBe(true);

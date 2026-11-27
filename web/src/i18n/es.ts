@@ -52,7 +52,7 @@ export const es: { [K in keyof typeof en]: string } = {
   lawAdvantage: 'Ventaja',
   lawScoring: 'Puntuación',
   lawFoulPlay: 'Juego sucio',
-  lawOffside: 'Fuera de juego',
+  lawOffside: 'Fuera de juego en juego abierto',
   lawKnockOn: 'Avant y pase adelantado',
   lawRestarts: 'Saques de reinicio',
   lawTackle: 'Placaje',
@@ -99,4 +99,6 @@ export const es: { [K in keyof typeof en]: string } = {
   signalKnockForwardDesc: 'Brazo extendido por encima de la cabeza, con la mano abierta, moviéndose adelante y atrás.',
   signalScrumTitle: 'Melé',
   signalScrumDesc: 'Brazo en horizontal, apuntando al equipo que introducirá el balón.',
+  signalOffside10mTitle: 'Fuera de juego de los 10 metros',
+  signalOffside10mDesc: 'Las dos manos abiertas por encima de la cabeza.',
 };

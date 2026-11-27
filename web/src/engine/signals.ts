@@ -18,6 +18,7 @@ export const SIGNALS = [
   'forward-pass', // Throw forward or forward pass
   'knock-forward', // Knock forward
   'scrum', // Scrum
+  'offside-10m', // Offside under 10-metre law or not 10 metres at penalty and free-kicks
 ] as const;
 export type SignalName = (typeof SIGNALS)[number];
 
@@ -73,6 +74,10 @@ const GESTURES: Record<SignalName, Gesture> = {
     extra: `<path class="sig-motion" d="M78,10 Q90,2 102,10"/>${arrow(103, 11, 'right')}${arrow(77, 11, 'left')}`,
   },
   scrum: { arms: [LEFT_DOWN, '74,52 116,52'] },
+  'offside-10m': {
+    arms: ['46,50 36,12', '74,50 84,12'],
+    extra: '<circle class="sig-hand" cx="35" cy="9" r="5"/><circle class="sig-hand" cx="85" cy="9" r="5"/>',
+  },
   'offside-ruck': {
     arms: [LEFT_DOWN, '74,52 80,114'],
     extra: `<path class="sig-motion" d="M62,124 Q80,138 100,122"/>${arrow(100, 122, 'right')}`,

@@ -403,6 +403,7 @@ html:not(.js) .step-text + .step-text { border-top: 1.5px dashed var(--line); pa
 .signal .sig-limb, .signal .sig-whistle { fill: none; stroke: var(--ink); stroke-width: 5px; stroke-linecap: round; stroke-linejoin: round; }
 .signal .sig-motion { fill: none; stroke: var(--accent-strong); stroke-width: 2.5px; stroke-dasharray: 5 4; }
 .signal .sig-arrow { fill: var(--accent-strong); }
+.signal .sig-hand { fill: var(--surface); stroke: var(--ink); stroke-width: 2.5px; }
 .signal .sig-ball { fill: var(--surface); stroke: var(--ink); stroke-width: 2px; }
 
 /* End-of-lesson recap */

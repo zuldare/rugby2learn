@@ -35,8 +35,19 @@ export function skinTone(number = 1): string {
  * Retro sports-sprite player (ADR 0001): big head with hair, eyes and brows, a sturdy shirt with
  * the number, shorts, socks in the team colour and boots. Drawn per pose around the feet.
  */
-function spriteMarkup(pose: Pose, cls: string, fill: string, skin: string, label?: string): string {
-  const num = (x: number, y: number) => (label === undefined ? '' : `<text class="fig-number" x="${x}" y="${y}" dy="0.35em" text-anchor="middle">${label}</text>`);
+function spriteMarkup(pose: Pose, cls: string, fill: string, skin: string, label?: string, mirror = false): string {
+  // Team b faces the other way: the body is mirrored, the shirt number is drawn after it unmirrored.
+  let numAt: [number, number] | null = null;
+  const num = (x: number, y: number) => {
+    numAt = [x, y];
+    return '';
+  };
+  const finish = (body: string) => {
+    const wrapped = mirror ? `<g transform="scale(-1 1)">${body}</g>` : body;
+    if (label === undefined || !numAt) return wrapped;
+    const [x, y] = numAt;
+    return wrapped + `<text class="fig-number" x="${mirror ? -x : x}" y="${y}" dy="0.35em" text-anchor="middle">${label}</text>`;
+  };
   // Head facing the reader's right: hair cap on top, two eyes and brows towards the face side.
   const head = (cx: number, cy: number, r: number) =>
     `<circle class="fig-head" cx="${cx}" cy="${cy}" r="${r}" style="fill:${skin}"/>` +
@@ -46,7 +57,7 @@ function spriteMarkup(pose: Pose, cls: string, fill: string, skin: string, label
   const shadow = `<ellipse class="fig-shadow" cx="0" cy="0" rx="${SHADOW.rx}" ry="${SHADOW.ry}"/>`;
   const arm = (d: string) => `<path class="fig-arms" d="${d}" style="stroke:${skin}"/>`;
   if (pose === 'ground') {
-    return (
+    return finish(
       shadow +
       `<rect class="fig-socks fig-legs" x="-22" y="-7" width="8" height="5" rx="2" style="fill:${fill}"/>` +
       `<rect class="fig-shorts" x="-14" y="-9" width="7" height="8" rx="2"/>` +
@@ -56,7 +67,7 @@ function spriteMarkup(pose: Pose, cls: string, fill: string, skin: string, label
     );
   }
   if (pose === 'bound') {
-    return (
+    return finish(
       shadow +
       `<path class="fig-socks fig-legs" d="M-11,-8 L-13,-1 L-9,-1 L-7,-8 Z M-3,-8 L-2,-1 L2,-1 L1,-8 Z" style="fill:${fill}"/>` +
       `<rect class="fig-shorts" x="-12" y="-14" width="14" height="7" rx="2"/>` +
@@ -66,7 +77,7 @@ function spriteMarkup(pose: Pose, cls: string, fill: string, skin: string, label
       num(0, -19)
     );
   }
-  return (
+  return finish(
     shadow +
     `<ellipse class="fig-boot" cx="-4" cy="-1" rx="3.5" ry="2"/><ellipse class="fig-boot" cx="4" cy="-1" rx="3.5" ry="2"/>` +
     `<path class="fig-socks fig-legs" d="M-7,-9 h5 v7 h-5 Z M2,-9 h5 v7 h-5 Z" style="fill:${fill}"/>` +
@@ -83,7 +94,7 @@ export function figureMarkup(e: Entity, state: EntityState): string {
   switch (e.kind) {
     case 'player': {
       const fill = e.team === 'b' ? 'url(#team-b-stripes)' : 'var(--team-a)';
-      return spriteMarkup(state.pose ?? 'standing', `fig-player team-${e.team}`, fill, skinTone(e.number), String(e.number ?? ''));
+      return spriteMarkup(state.pose ?? 'standing', `fig-player team-${e.team}`, fill, skinTone(e.number), String(e.number ?? ''), e.team === 'b');
     }
     case 'referee':
       return spriteMarkup(state.pose ?? 'standing', 'fig-referee', 'var(--ink)', skinTone(2));

@@ -45,3 +45,10 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
 - **Ocho pasos:** qué ves, definición, el avant, recuperarlo antes de que caiga, caerse hacia atrás, *charge down*, arrancado por el rival y la sanción. Los casos que no son avant se cuentan como «otra situación» sobre la misma escena.
 - **Avant intencionado:** se menciona que puede acabar en tarjeta (Ley 9, juego desleal), además del golpe de castigo de la Ley 11.3.
 - **Revisión de reglas:** sin errores; 2 retoques de redacción aplicados.
+
+## Lección: Fuera de juego (`offside`)
+
+- **Alcance:** solo juego abierto (Ley 10, «Offside and onside in open play»). El fuera de juego en ruck, melé y touche se explica en cada lección.
+- **Gesto nuevo:** «Fuera de juego de los 10 metros» (las dos manos abiertas sobre la cabeza). El revisor lo puso en duda sin consultar la fuente; se mantiene porque figura en la lista oficial de Passport (ver `docs/referee-signals.md`).
+- **Revisión de reglas:** corregido que a un jugador atrapado por la regla de los 10 metros no le habilita ninguna acción del rival (10.8).
+- **Motor:** el equipo azul se dibuja mirando hacia su lado de ataque (figura reflejada, con el dorsal sin invertir), para que en ruck y melé los dos equipos se miren de frente.

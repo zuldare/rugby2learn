@@ -82,3 +82,13 @@ test('skin tone varies between players (by shirt number) so the squad is not uni
   const tone = (n: number) => figureMarkup({ ...player('a'), number: n }, { pos: { x: 0, y: 0 } }).match(/var\((--skin-\d)\)/)![1];
   expect(new Set([1, 2, 3, 4].map(tone)).size).toBe(4);
 });
+
+test('team b faces the other way (mirrored) but its shirt number stays readable', () => {
+  const b = figureMarkup(player('b'), { pos: { x: 0, y: 0 }, pose: 'bound' });
+  const a = figureMarkup(player('a'), { pos: { x: 0, y: 0 }, pose: 'bound' });
+  expect(b).toContain('transform="scale(-1 1)"');
+  expect(a).not.toContain('scale(-1 1)');
+  const text = b.slice(b.lastIndexOf('<text'));
+  expect(b.indexOf('</g>')).toBeLessThan(b.lastIndexOf('<text')); // number drawn outside the mirrored group
+  expect(text).toMatch(/>9<\/text>/);
+});

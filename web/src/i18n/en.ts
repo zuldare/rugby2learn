@@ -50,7 +50,7 @@ export const en = {
   lawAdvantage: 'Advantage',
   lawScoring: 'Scoring',
   lawFoulPlay: 'Foul play',
-  lawOffside: 'Offside and onside in general play',
+  lawOffside: 'Offside and onside in open play',
   lawKnockOn: 'Knock forward or throw forward',
   lawRestarts: 'Kick-off and restart kicks',
   lawTackle: 'Tackle',
@@ -97,4 +97,6 @@ export const en = {
   signalKnockForwardDesc: 'Arm stretched above the head with an open hand, moving backwards and forwards.',
   signalScrumTitle: 'Scrum',
   signalScrumDesc: 'Arm horizontal, pointing to the team that will throw the ball in.',
+  signalOffside10mTitle: 'Offside under the 10-metre law',
+  signalOffside10mDesc: 'Both hands held open above the head.',
 } as const;

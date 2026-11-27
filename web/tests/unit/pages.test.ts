@@ -104,8 +104,11 @@ test('tackle-ruck lesson: 8 steps, recap block with allowed / not allowed, relat
     expect(html.match(/class="step-text"/g)?.length).toBe(8);
     const recap = html.slice(html.indexOf('class="lesson-recap"'), html.indexOf('</section>', html.indexOf('class="lesson-recap"')));
     expect(recap).toContain(lang === 'es' ? 'No se puede' : 'Not allowed');
-    expect(recap).toContain(lang === 'es' ? 'Fuera de juego' : 'Offside'); // related, still coming soon: no link
-    expect(recap).not.toContain(`href="/${lang}/rules/offside/"`);
+    // Related rules link to the lesson when it exists, otherwise they read "coming soon".
+    for (const slug of ['offside', 'maul', 'penalty-free-kick']) {
+      const exists = existsSync(`${webRoot}/src/content/lessons/${slug}`);
+      expect(recap.includes(`href="/${lang}/rules/${slug}/"`), slug).toBe(exists);
+    }
     expect(recap).toContain('href="https://passport.world.rugby/laws-of-the-game/laws-by-number/15-ruck/"');
     expect(recap).toContain('href="https://passport.world.rugby/laws-of-the-game/laws-by-number/14-tackle/"');
   }

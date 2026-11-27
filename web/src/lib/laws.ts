@@ -26,7 +26,9 @@ export const CARDS = ['yellow', 'red'] as const satisfies readonly Card[];
 /** World Rugby Passport page per law. Only verified slugs are listed; others link to the law index. */
 const LAW_PAGES: Partial<Record<LawKey, string>> = {
   scoring: '8-scoring',
+  offside: '10-offside-and-onside-in-open-play',
   'knock-on': '11-knock-forward-or-throw-forward',
+  scrum: '19-scrum',
   tackle: '14-tackle',
   ruck: '15-ruck',
   'in-goal': '21-in-goal',
