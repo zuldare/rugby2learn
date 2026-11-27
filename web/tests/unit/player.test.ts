@@ -161,3 +161,16 @@ test('destroy removes keyboard handling and stops movement', async () => {
   root.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
   expect(p.index).toBe(5);
 });
+
+test('startAt resumes on a step without animating from step 0, even with motion on', () => {
+  const raf = vi.spyOn(window, 'requestAnimationFrame');
+  const root = document.createElement('div'); root.innerHTML = renderScene(scene, { step: 0 });
+  document.body.append(root);
+  const calls: number[] = [];
+  const p = new LessonPlayer(root, scene, { reducedMotion: false, startAt: 4, onStep: (i) => calls.push(i) });
+  players.push(p);
+  expect(p.index).toBe(4);
+  expect(calls).toEqual([4]);
+  expectAtSnapshot(root, 4);
+  expect(raf.mock.calls.length).toBe(0);
+});

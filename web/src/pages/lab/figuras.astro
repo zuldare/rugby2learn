@@ -53,9 +53,9 @@ const ruck: Scene = {
       .lab p { color: var(--muted); max-width: 75ch; }
       h2 { margin: 32px 0 8px; font-size: 1.15rem; }
       .card { background: var(--surface); border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 12px; box-shadow: var(--pop-shadow); }
-      .styles { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+      .styles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 16px; }
       .styles h3 { margin: 0 0 4px; font-size: 1rem; }
-      .signals { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+      .signals { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; }
       .signals .referee-step__signal { grid-template-columns: 80px 1fr; }
       .signals svg { width: 80px; }
     </style>

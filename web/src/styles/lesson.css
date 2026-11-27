@@ -148,7 +148,7 @@ html:not(.js) .step-text + .step-text { border-top: 1.5px dashed var(--line); pa
 .step-text code { overflow-wrap: anywhere; }
 .step-controls { display: flex; justify-content: space-between; gap: 12px; }
 
-/* ---------- Code ---------- */
+/* ---------- Referee panel ---------- */
 
 .referee-panel {
   min-width: 0;
@@ -170,6 +170,7 @@ html:not(.js) .step-text + .step-text { border-top: 1.5px dashed var(--line); pa
    script mounts it (sets data-open + data-mounted), avoiding a first-paint jump.
    The toggle keeps its space but stays invisible until its label is right. */
 @media (max-width: 959.98px) {
+  html.js .referee-panel:not([data-mounted]) .referee-steps { display: none; }
   html.js .referee-panel:not([data-mounted]) .referee-panel__head { border-bottom: 0; }
   html.js .referee-panel:not([data-mounted]) [data-action="toggle-referee"] { visibility: hidden; }
 }

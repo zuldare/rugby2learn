@@ -15,6 +15,8 @@ export const ARC_HEIGHT = 1.5;
 export type LessonPlayerOptions = {
   onStep?: (index: number) => void;
   reducedMotion?: boolean;
+  /** Step to open on (a deep link or saved progress): drawn directly, never animated from step 0. */
+  startAt?: number;
 };
 
 /** Key events from inside these keep their native meaning instead of changing step. */
@@ -59,7 +61,7 @@ export class LessonPlayer {
     this.reducedMotion = opts.reducedMotion ?? prefersReducedMotion();
     if (!root.hasAttribute('tabindex')) root.tabIndex = 0;
     root.addEventListener('keydown', this.onKey);
-    this.goTo(0);
+    this.goTo(opts.startAt ?? 0);
   }
 
   get index(): number {
@@ -71,7 +73,7 @@ export class LessonPlayer {
     const i = Math.min(last, Math.max(0, Math.trunc(index) || 0));
     this.running?.cancel();
     this.running = null;
-    const forwardOne = i === this.current + 1;
+    const forwardOne = this.framedOnce && i === this.current + 1;
     this.current = i;
     const step = this.scene.steps[i]!;
     const target = this.snapshots[i]!;

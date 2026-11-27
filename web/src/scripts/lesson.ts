@@ -64,15 +64,16 @@ function mountLesson(root: HTMLElement): void {
     saveStep(slug, i, ids.length);
   };
 
-  const player = new LessonPlayer(root, scene, {
-    onStep: sync,
-    reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  });
   const start = indexFromHash();
   // A #step-<id> link wins; otherwise resume where the reader left off.
   const saved = loadProgress().lessons[slug]?.step;
   const resume = start >= 0 ? start : Number.isInteger(saved) && saved! > 0 && saved! < ids.length ? saved! : 0;
-  if (resume > 0) player.goTo(resume);
+  // The resumed step is drawn in place (no animation from step 0), so the pitch matches the step text.
+  const player = new LessonPlayer(root, scene, {
+    onStep: sync,
+    reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    startAt: resume,
+  });
   // A #step-<id> deep link restores the step; the lesson UI is laid out from
   // the top (diagram first), so undo the browser's jump to the text section.
   if (start >= 0) {
