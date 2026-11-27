@@ -99,4 +99,8 @@ export const en = {
   signalScrumDesc: 'Arm horizontal, pointing to the team that will throw the ball in.',
   signalOffside10mTitle: 'Offside under the 10-metre law',
   signalOffside10mDesc: 'Both hands held open above the head.',
+  signalPropPullingDownTitle: 'Prop pulling down opponent',
+  signalPropPullingDownDesc: 'Clenched fist and bent arm, mimicking pulling an opponent down.',
+  signalScrumNotStraightTitle: 'Throw at scrum not straight',
+  signalScrumNotStraightDesc: 'Hands at knee level mimicking a crooked throw-in.',
 } as const;

@@ -101,4 +101,8 @@ export const es: { [K in keyof typeof en]: string } = {
   signalScrumDesc: 'Brazo en horizontal, apuntando al equipo que introducirá el balón.',
   signalOffside10mTitle: 'Fuera de juego de los 10 metros',
   signalOffside10mDesc: 'Las dos manos abiertas por encima de la cabeza.',
+  signalPropPullingDownTitle: 'Pilier que tira hacia abajo',
+  signalPropPullingDownDesc: 'Puño cerrado y brazo doblado, imitando que tira del rival hacia abajo.',
+  signalScrumNotStraightTitle: 'Introducción torcida en la melé',
+  signalScrumNotStraightDesc: 'Las manos a la altura de la rodilla imitan una introducción que no va recta.',
 };

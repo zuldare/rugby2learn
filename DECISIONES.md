@@ -52,3 +52,10 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
 - **Gesto nuevo:** «Fuera de juego de los 10 metros» (las dos manos abiertas sobre la cabeza). El revisor lo puso en duda sin consultar la fuente; se mantiene porque figura en la lista oficial de Passport (ver `docs/referee-signals.md`).
 - **Revisión de reglas:** corregido que a un jugador atrapado por la regla de los 10 metros no le habilita ninguna acción del rival (10.8).
 - **Motor:** el equipo azul se dibuja mirando hacia su lado de ataque (figura reflejada, con el dorsal sin invertir), para que en ruck y melé los dos equipos se miren de frente.
+
+## Lección: Melé (`scrum`)
+
+- **Escena:** los 16 delanteros con su dorsal real; el pilier izquierdo (1) de cada equipo en su lado izquierdo según hacia dónde ataca, frente al pilier derecho (3) rival. Las filas se separan algo más que en la realidad para que se lean las figuras.
+- **Gestos nuevos:** «Pilier que tira hacia abajo» e «Introducción torcida en la melé».
+- **Revisión de reglas:** 3 puntos aplicados (el empuje adelantado es antes de que *entre* el balón; el 9 que no introduce no pasa la línea central del túnel, 19.30, ensayo de ley global; quién introduce si no hubo falta).
+- **`docs/law-notes.md`:** resumen de las leyes consultadas, para no tener que volver a pedirlas.
