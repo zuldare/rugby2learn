@@ -3,52 +3,27 @@ import type { Category, Scene } from '../../../../engine/types';
 /** Fixture lesson used by the build smoke test (only loaded when R2L_FIXTURES=1). */
 export const category: Category = 'behavioral';
 
-
 const scene: Scene = {
+  frame: { from: { x: 20, y: 20 }, to: { x: 40, y: 40 } },
   entities: [
-    { id: 'ctx', kind: 'container', label: 'Spring context', pos: { x: 0, y: 0 }, size: { w: 7, d: 6, h: 0.25 }, tone: 'neutral' },
-    { id: 'client', kind: 'actor', label: 'Client', pos: { x: -3.5, y: 4 }, size: { w: 1, d: 1, h: 0.5 }, tone: 'neutral' },
-    { id: 'service', kind: 'block', label: 'PricingService', pos: { x: 1, y: 2, z: 0.25 }, size: { w: 1.5, d: 1.5, h: 1 }, tone: 'accent', icon: 'gear' },
-    { id: 'strategy', kind: 'interface', label: 'PricingStrategy', pos: { x: 4.5, y: 0.5, z: 0.25 }, size: { w: 1.5, d: 1.5, h: 1 }, tone: 'neutral' },
-    { id: 'tenpack', kind: 'block', label: 'TenPackPricing', pos: { x: 4.5, y: 4, z: 0.25 }, size: { w: 1.5, d: 1.5, h: 0.75 }, tone: 'warn', icon: 'ten' },
-  ],
-  links: [
-    { id: 'l-call', from: 'client', to: 'service', style: 'call' },
-    { id: 'l-inject', from: 'strategy', to: 'service', style: 'injects' },
-    { id: 'l-impl', from: 'tenpack', to: 'strategy', style: 'implements' },
+    { id: 'p9', kind: 'player', team: 'a', number: 9, pos: { x: 26, y: 30 }, pose: 'standing', tone: 'neutral' },
+    { id: 'p10', kind: 'player', team: 'a', number: 10, pos: { x: 24, y: 34 }, pose: 'standing', tone: 'neutral' },
+    { id: 'p7', kind: 'player', team: 'b', number: 7, pos: { x: 32, y: 30 }, pose: 'standing', tone: 'neutral' },
+    { id: 'ball', kind: 'ball', pos: { x: 26.5, y: 30 }, tone: 'accent' },
+    { id: 'off', kind: 'line', label: 'offside', pos: { x: 28, y: 22 }, to: { x: 28, y: 38 }, tone: 'warn' },
   ],
   steps: [
-    { id: 'intro', visible: ['client'], highlight: [], packets: [] },
-    {
-      id: 'interface',
-      visible: ['client', 'ctx', 'strategy'],
-      highlight: ['strategy'],
-      packets: [],
-    },
-    {
-      id: 'service',
-      visible: ['client', 'ctx', 'strategy', 'service'],
-      highlight: ['service'],
-      packets: [],
-    },
+    { id: 'intro', visible: ['p9', 'ball'], highlight: [], moves: [] },
+    { id: 'interface', visible: ['p9', 'p10', 'ball'], highlight: ['p10'], moves: [] },
+    { id: 'service', visible: ['p9', 'p10', 'p7', 'ball'], highlight: ['p7'], moves: [{ entity: 'p7', pos: { x: 30, y: 30 } }] },
     {
       id: 'request',
-      visible: ['client', 'ctx', 'strategy', 'service'],
-      highlight: [],
-      packets: [{ link: 'l-call', label: 'plan=ten-pack' }],
+      visible: ['p9', 'p10', 'p7', 'ball'],
+      highlight: ['ball'],
+      moves: [{ entity: 'ball', pos: { x: 24.5, y: 34 }, arc: true }],
     },
-    {
-      id: 'strategies',
-      visible: ['client', 'ctx', 'strategy', 'service', 'tenpack'],
-      highlight: ['tenpack'],
-      packets: [],
-    },
-    {
-      id: 'price',
-      visible: ['client', 'ctx', 'strategy', 'service', 'tenpack'],
-      highlight: ['tenpack'],
-      packets: [{ link: 'l-call', label: '120.00 EUR', reverse: true }],
-    },
+    { id: 'strategies', visible: ['p9', 'p10', 'p7', 'ball', 'off'], highlight: ['off'], moves: [{ entity: 'p9', pose: 'ground' }] },
+    { id: 'price', visible: ['p9', 'p10', 'p7', 'ball', 'off'], highlight: [], moves: [{ entity: 'p7', pos: { x: 29, y: 31 }, pose: 'bound' }] },
   ],
 };
 

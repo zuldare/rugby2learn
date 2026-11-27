@@ -1,39 +1,56 @@
 import type { Locale } from '../i18n';
-import type { IconName } from './icons';
 
 export type { Locale };
 export type Category = 'creational' | 'structural' | 'behavioral' | 'spring';
 export type Level = 'beginner' | 'intermediate' | 'advanced';
-export type EntityKind = 'actor' | 'block' | 'interface' | 'container';
-export type LinkStyle = 'call' | 'implements' | 'injects';
+export type EntityKind = 'player' | 'referee' | 'ball' | 'line' | 'zone';
 export type Tone = 'neutral' | 'accent' | 'warn' | 'danger';
+export type Team = 'a' | 'b';
+export type Pose = 'standing' | 'bound' | 'ground';
+export type Outcome = 'penalty' | 'free-kick' | 'scrum' | 'lineout' | 'play-on' | 'advantage-played';
+export type Card = 'yellow' | 'red';
+/** Narrowed in lib/laws.ts (Task 4). */
+export type LawKey = string;
+/** Narrowed in engine/signals.ts (Task 8). */
+export type SignalName = string;
 
+/** Metres: x along the pitch (0 = team a's try line), y across it (0–70). One grid unit is one metre. */
 export type IsoPoint = { x: number; y: number; z?: number };
-export type IsoSize = { w: number; d: number; h: number };
 
 export type Entity = {
   id: string;
   kind: EntityKind;
-  label: string;
+  label?: string;
   pos: IsoPoint;
-  size: IsoSize;
+  /** Other end of a line, opposite corner of a zone. */
+  to?: IsoPoint;
+  team?: Team;
+  /** Shirt number 1–15 (players only). */
+  number?: number;
+  pose?: Pose;
   tone: Tone;
-  /** Decal on blocks, cartridges and sockets (ADR 0001); not allowed on actors or containers. */
-  icon?: IconName;
 };
 
-export type Link = { id: string; from: string; to: string; style: LinkStyle };
+/** What changes for one entity at a step; omitted fields carry over from the previous step. */
+export type Move = { entity: string; pos?: IsoPoint; to?: IsoPoint; pose?: Pose; arc?: boolean };
 
-export type Packet = { link: string; label: string; reverse?: boolean };
+export type LawRef = { number: number; key: LawKey };
+export type RefereeRef = { signal?: SignalName; law?: LawRef; outcome?: Outcome; card?: Card };
 
 export type SceneStep = {
   id: string;
   visible: string[];
   highlight: string[];
-  packets: Packet[];
+  moves: Move[];
+  referee?: RefereeRef;
 };
 
-export type Scene = { entities: Entity[]; links: Link[]; steps: SceneStep[] };
+export type PitchFrame = { from: IsoPoint; to: IsoPoint };
+export type Scene = { frame: PitchFrame; entities: Entity[]; steps: SceneStep[] };
+
+export type EntityState = { pos: IsoPoint; to?: IsoPoint; pose?: Pose };
+/** Full state of every entity at one step, keyed by entity id. */
+export type Snapshot = Record<string, EntityState>;
 
 export type StepText = { id: string; title: string; html: string; describe: string };
 
@@ -64,4 +81,4 @@ export type Lesson = {
   texts: Record<Locale, LessonText>;
 };
 
-export type ResolvedStep = SceneStep & { text: StepText };
+export type ResolvedStep = SceneStep & { text: StepText; snapshot: Snapshot; arcs: string[] };

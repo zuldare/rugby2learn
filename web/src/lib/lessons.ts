@@ -7,6 +7,7 @@ import type {
   ResolvedStep,
   Scene,
 } from '../engine/types';
+import { resolveSnapshots } from '../engine/snapshots';
 import { parseLessonText } from './lesson-text';
 import { validateLesson } from './validate';
 
@@ -95,9 +96,11 @@ export async function listLessons(): Promise<Lesson[]> {
 
 export function resolveSteps(lesson: Lesson, lang: Locale): ResolvedStep[] {
   const byId = new Map(lesson.texts[lang].steps.map((s) => [s.id, s]));
-  return lesson.scene.steps.map((step) => {
+  const snapshots = resolveSnapshots(lesson.scene);
+  return lesson.scene.steps.map((step, i) => {
     const text = byId.get(step.id);
     if (!text) throw new Error(`${lesson.slug}/${lang}.md: step "${step.id}" missing`);
-    return { ...step, text };
+    const arcs = step.moves.filter((m) => m.arc).map((m) => m.entity);
+    return { ...step, text, snapshot: snapshots[i]!, arcs };
   });
 }

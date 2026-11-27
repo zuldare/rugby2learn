@@ -16,16 +16,16 @@ function textFor(ids: string[]): LessonText {
 function fixture(): [Scene, Record<Locale, LessonText>] {
   const ids = ['s1', 's2', 's3', 's4', 's5', 's6'];
   const scene: Scene = {
+    frame: { from: { x: 0, y: 0 }, to: { x: 20, y: 20 } },
     entities: [
-      { id: 'a', kind: 'actor', label: 'A', pos: { x: 0, y: 0 }, size: { w: 1, d: 1, h: 1 }, tone: 'neutral' },
-      { id: 'b', kind: 'block', label: 'B', pos: { x: 2, y: 0 }, size: { w: 1, d: 1, h: 1 }, tone: 'accent' },
+      { id: 'a', kind: 'player', team: 'a', number: 9, pos: { x: 2, y: 2 }, tone: 'neutral' },
+      { id: 'b', kind: 'ball', pos: { x: 4, y: 2 }, tone: 'accent' },
     ],
-    links: [{ id: 'l', from: 'a', to: 'b', style: 'call' }],
     steps: ids.map((id) => ({
       id,
       visible: ['a', 'b'],
       highlight: ['b'],
-      packets: [],
+      moves: [],
     })),
   };
   return [scene, { es: textFor(ids), en: textFor(ids) }];
@@ -43,14 +43,6 @@ test('steps out of order', () => {
 test('unknown entity in visible', () => {
   const [scene, texts] = fixture(); scene.steps[0].visible.push('ghost');
   expect(validateLesson('demo', scene, texts)).toContain('demo/scene.ts: step "s1" references unknown entity "ghost"');
-});
-test('unknown link in packet', () => {
-  const [scene, texts] = fixture(); scene.steps[1].packets.push({ link: 'nope', label: 'x' });
-  expect(validateLesson('demo', scene, texts)).toContain('demo/scene.ts: step "s2" references unknown link "nope"');
-});
-test('unknown entity in link endpoint', () => {
-  const [scene, texts] = fixture(); scene.links[0].to = 'zzz';
-  expect(validateLesson('demo', scene, texts)).toContain('demo/scene.ts: link "l" references unknown entity "zzz"');
 });
 test('step count bounds', () => {
   const [scene, texts] = fixture(); scene.steps = scene.steps.slice(0, 5);
@@ -71,11 +63,9 @@ test('empty describe', () => {
 test('duplicate entity, link and step ids', () => {
   const [scene, texts] = fixture();
   scene.entities.push({ ...scene.entities[0] });
-  scene.links.push({ ...scene.links[0] });
   scene.steps[1] = { ...scene.steps[1], id: 's1' };
   const errors = validateLesson('demo', scene, texts);
   expect(errors).toContain('demo/scene.ts: duplicate entity id "a"');
-  expect(errors).toContain('demo/scene.ts: duplicate link id "l"');
   expect(errors).toContain('demo/scene.ts: duplicate step id "s1"');
 });
 test('duplicate step id in a text', () => {
@@ -83,19 +73,3 @@ test('duplicate step id in a text', () => {
   expect(validateLesson('demo', scene, texts)).toContain('demo/en.md: duplicate step id "s1"');
 });
 
-function validateWithEntityPatch(id: string, patch: Partial<Scene['entities'][number]>): string[] {
-  const [scene, texts] = fixture();
-  scene.entities.push({ id: 'ctx', kind: 'container', label: 'C', pos: { x: 0, y: 0 }, size: { w: 4, d: 4, h: 0.25 }, tone: 'neutral' });
-  scene.entities = scene.entities.map((e) => (e.id === id ? { ...e, ...patch } : e));
-  return validateLesson('demo', scene, texts);
-}
-test('rejects unknown icons', () => {
-  expect(validateWithEntityPatch('b', { icon: 'rocket' as never })).toContain('demo/scene.ts: entity "b" has unknown icon "rocket"');
-});
-test('rejects icons on actors and containers', () => {
-  expect(validateWithEntityPatch('a', { icon: 'gear' })).toContain('demo/scene.ts: entity "a" (actor) cannot have an icon');
-  expect(validateWithEntityPatch('ctx', { icon: 'leaf' })).toContain('demo/scene.ts: entity "ctx" (container) cannot have an icon');
-});
-test('accepts known icons on blocks', () => {
-  expect(validateWithEntityPatch('b', { icon: 'gear' })).toEqual([]);
-});

@@ -1,4 +1,3 @@
-import { isIconName } from '../engine/icons';
 import { locales } from '../i18n';
 import type { Locale, LessonText, Scene } from '../engine/types';
 
@@ -66,22 +65,13 @@ export function validateLesson(
   const errors: string[] = [];
   const sceneFile = `${slug}/scene.ts`;
   const entityIds = new Set(scene.entities.map((e) => e.id));
-  const linkIds = new Set(scene.links.map((l) => l.id));
 
   // Unique ids: the player and the DOM address items by id.
   for (const [what, ids] of [
     ['entity', scene.entities.map((e) => e.id)],
-    ['link', scene.links.map((l) => l.id)],
     ['step', scene.steps.map((s) => s.id)],
   ] as const) {
     for (const id of duplicates([...ids])) errors.push(`${sceneFile}: duplicate ${what} id "${id}"`);
-  }
-
-  // Icons (ADR 0001): only from the catalogue, never on actors or containers.
-  for (const e of scene.entities) {
-    if (e.icon === undefined) continue;
-    if (!isIconName(e.icon)) errors.push(`${sceneFile}: entity "${e.id}" has unknown icon "${String(e.icon)}"`);
-    if (e.kind === 'actor' || e.kind === 'container') errors.push(`${sceneFile}: entity "${e.id}" (${e.kind}) cannot have an icon`);
   }
 
   // Rule 4: step count
@@ -90,22 +80,10 @@ export function validateLesson(
   }
 
   // Rule 2: references
-  for (const link of scene.links) {
-    for (const end of [link.from, link.to]) {
-      if (!entityIds.has(end)) {
-        errors.push(`${sceneFile}: link "${link.id}" references unknown entity "${end}"`);
-      }
-    }
-  }
   for (const step of scene.steps) {
     for (const id of [...step.visible, ...step.highlight]) {
       if (!entityIds.has(id)) {
         errors.push(`${sceneFile}: step "${step.id}" references unknown entity "${id}"`);
-      }
-    }
-    for (const p of step.packets) {
-      if (!linkIds.has(p.link)) {
-        errors.push(`${sceneFile}: step "${step.id}" references unknown link "${p.link}"`);
       }
     }
   }
