@@ -39,3 +39,9 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
 
 - **Petición del autor:** que los cabezones se parecieran a una captura de un juego de fútbol de NES. Por la regla de originalidad del spec (y para no recrear el aspecto de un juego concreto) **no se copia** su arte. Se toma el estilo genérico: cara color piel con pelo, ojos y cejas; camiseta, pantalón y medias separados; botas; césped con franjas de corte. Detalle en ADR 0001.
 - **Tonos de piel:** cuatro, asignados por dorsal, para que la plantilla sea diversa. Coste si no gusta: cambiar 4 tokens en `tokens.css`.
+
+## Lección: Avant (`knock-on`)
+
+- **Ocho pasos:** qué ves, definición, el avant, recuperarlo antes de que caiga, caerse hacia atrás, *charge down*, arrancado por el rival y la sanción. Los casos que no son avant se cuentan como «otra situación» sobre la misma escena.
+- **Avant intencionado:** se menciona que puede acabar en tarjeta (Ley 9, juego desleal), además del golpe de castigo de la Ley 11.3.
+- **Revisión de reglas:** sin errores; 2 retoques de redacción aplicados.
