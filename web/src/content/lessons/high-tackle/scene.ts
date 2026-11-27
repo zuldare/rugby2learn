@@ -68,9 +68,9 @@ const scene: Scene = {
       visible: ['a14', 'b11', 'ball', 'ref'],
       highlight: ['a14', 'b11'],
       moves: [
-        { entity: 'a14', pos: { x: 50, y: 38, z: 0.8 } },
-        { entity: 'ball', pos: { x: 50.2, y: 38.2, z: 2.2 } },
-        { entity: 'b11', pos: { x: 51, y: 38.4 } },
+        { entity: 'a14', pos: { x: 49.4, y: 37.2, z: 1 } },
+        { entity: 'ball', pos: { x: 49.6, y: 37.4, z: 2.4 } },
+        { entity: 'b11', pos: { x: 51.2, y: 39 } },
       ],
       referee: { law: { number: 9, key: 'foul-play' }, outcome: 'penalty' },
     },

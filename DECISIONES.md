@@ -71,3 +71,10 @@ Registro de decisiones tomadas sin consultar mientras se construyen las leccione
 - **Contenido:** línea de sanción (hombros en élite; muchas federaciones la bajan en el rugby amateur), placaje legal frente a placaje alto, tarjetas, placaje a un jugador en el aire y revisión del TMO.
 - **Roja de 20 minutos (élite):** se usa la redacción de la Ley 9.30 en Passport («ni intencionada ni muy peligrosa»). El revisor proponía «deliberado o temerario», pero no es lo que dice el texto consultado. Coste si la guía cambió: retocar una frase.
 - **Revisión de reglas:** aplicados el caso del contacto inevitable (el placado se agacha de golpe) y la variación de la línea de sanción por federación.
+
+## Lección: Maul (`maul`)
+
+- **Gestos nuevos:** «Hundir un ruck o maul a propósito» y «Balón injugable en el maul» (melé para el equipo que no tenía el balón al empezar el maul, según la descripción oficial del gesto).
+- **Escena:** maul en juego abierto (el 8 rojo sujetado de pie por el 6 azul), no tras una touche, para poder contar cómo se forma. El maul tras touche se menciona como lo más típico.
+- **Revisión de reglas:** corregidos el «úsalo» (ya no se puede volver a empujar) y qué hace que el maul acabe en melé.
+- **Retoque:** en «Placaje alto», separados el 14 y el 11 en el paso del jugador en el aire, que se solapaban.
