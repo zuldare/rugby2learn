@@ -33,7 +33,7 @@ const stepCss = [
 // `<` is escaped so the JSON can never close the script element.
 const sceneJson = JSON.stringify(lesson.scene).replace(/</g, '\\u003c');
 ---
-<BaseLayout lang={lang} title={`${text.title} — patterns2learn`} description={text.summary} path={`/patterns/${lesson.slug}/`} hasTree>
+<BaseLayout lang={lang} title={`${text.title} — rugby2learn`} description={text.summary} path={`/rules/${lesson.slug}/`} hasTree>
   <Fragment slot="head" set:html={`<style>${stepCss}</style>`} />
   <div class="lesson-shell">
     <CourseTree lang={lang} lessons={lessons} current={lesson.slug} />
@@ -64,7 +64,7 @@ const sceneJson = JSON.stringify(lesson.scene).replace(/</g, '\\u003c');
       </header>
       <IsoCanvas scene={lesson.scene} steps={steps} label={text.title} />
       <StepBar lang={lang} steps={steps} />
-      <StepPanel lang={lang} steps={steps} cheatsheetHref={`/${lang}/patterns/${lesson.slug}/cheatsheet/`} />
+      <StepPanel lang={lang} steps={steps} cheatsheetHref={`/${lang}/rules/${lesson.slug}/cheatsheet/`} />
       </div>
       <div class="lesson-end">
         <Quiz lang={lang} slug={lesson.slug} questions={text.quiz} />

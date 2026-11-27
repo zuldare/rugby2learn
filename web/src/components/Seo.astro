@@ -6,7 +6,7 @@ interface Props {
   lang: Locale;
   title: string;
   description: string;
-  /** Path below the locale prefix, e.g. `/patterns/strategy/` (`/` for the locale home). */
+  /** Path below the locale prefix, e.g. `/rules/strategy/` (`/` for the locale home). */
   path: string;
 }
 
@@ -23,7 +23,7 @@ const ogImage = new URL('/og.png', site).href;
 <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="patterns2learn" />
+<meta property="og:site_name" content="rugby2learn" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />

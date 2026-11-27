@@ -15,10 +15,10 @@ interface Props {
 }
 
 const { lang, lessons, current, static: isStatic = false, section = 'course' } = Astro.props;
-const groups = catalogGroups(lessons);
+const groups = catalogGroups(lessons, lang);
 const trees = [
-  { kind: 'course', title: t(lang, 'course'), keyPrefix: '', href: (slug: string) => `/${lang}/patterns/${slug}/` },
-  { kind: 'sheets', title: t(lang, 'cheatsheets'), keyPrefix: 'sheets:', href: (slug: string) => `/${lang}/patterns/${slug}/cheatsheet/` },
+  { kind: 'course', title: t(lang, 'course'), keyPrefix: '', href: (slug: string) => `/${lang}/rules/${slug}/` },
+  { kind: 'sheets', title: t(lang, 'cheatsheets'), keyPrefix: 'sheets:', href: (slug: string) => `/${lang}/rules/${slug}/cheatsheet/` },
 ] as const;
 ---
 <aside class:list={['course-tree', { 'course-tree--static': isStatic }]} id="course-tree" aria-label={t(lang, 'course')}>

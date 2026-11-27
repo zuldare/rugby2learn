@@ -3,7 +3,7 @@ import type { LawKey } from '../lib/laws';
 import type { SignalName } from './signals';
 
 export type { Locale, LawKey, SignalName };
-export type Category = 'creational' | 'structural' | 'behavioral' | 'spring';
+export type Category = 'basics' | 'common-fouls' | 'ground' | 'set-pieces' | 'referee';
 export type Level = 'beginner' | 'intermediate' | 'advanced';
 export type EntityKind = 'player' | 'referee' | 'ball' | 'line' | 'zone';
 export type Tone = 'neutral' | 'accent' | 'warn' | 'danger';

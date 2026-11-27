@@ -27,7 +27,7 @@ const last = steps.find((s) => s.id === 'recap') ?? steps[steps.length - 1]!;
 // Static mini diagram with the recap step baked in, so it needs no JS.
 const svg = renderScene(lesson.scene, { step: last, label: text.title });
 ---
-<BaseLayout lang={lang} title={`${t(lang, 'cheatsheet')}: ${text.title} — patterns2learn`} description={recap.why} path={`/patterns/${lesson.slug}/cheatsheet/`} hasTree>
+<BaseLayout lang={lang} title={`${t(lang, 'cheatsheet')}: ${text.title} — rugby2learn`} description={recap.why} path={`/rules/${lesson.slug}/cheatsheet/`} hasTree>
   <link slot="head" rel="stylesheet" href={printCss} media="print" />
   <div class="lesson-shell sheet-shell">
   <CourseTree lang={lang} lessons={lessons} current={lesson.slug} section="sheets" />
@@ -70,7 +70,7 @@ const svg = renderScene(lesson.scene, { step: last, label: text.title });
         </section>
       )}
     </div>
-    <p class="sheet__back"><a href={`/${lang}/patterns/${lesson.slug}/`}>← {text.title}</a></p>
+    <p class="sheet__back"><a href={`/${lang}/rules/${lesson.slug}/`}>← {text.title}</a></p>
   </article>
   </div>
 </BaseLayout>

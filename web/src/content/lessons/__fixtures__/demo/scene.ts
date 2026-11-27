@@ -1,7 +1,7 @@
 import type { Category, Scene } from '../../../../engine/types';
 
 /** Fixture lesson used by the build smoke test (only loaded when R2L_FIXTURES=1). */
-export const category: Category = 'behavioral';
+export const category: Category = 'basics';
 
 const scene: Scene = {
   frame: { from: { x: 20, y: 20 }, to: { x: 40, y: 40 } },
