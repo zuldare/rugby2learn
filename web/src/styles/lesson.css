@@ -150,28 +150,28 @@ html:not(.js) .step-text + .step-text { border-top: 1.5px dashed var(--line); pa
 
 /* ---------- Code ---------- */
 
-.code-panel {
+.referee-panel {
   min-width: 0;
   background: var(--surface);
   border: 1.5px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
 }
-.code-panel__head {
+.referee-panel__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 8px 12px;
 }
-.code-panel[data-open="true"] .code-panel__head { border-bottom: 1.5px solid var(--line); }
-.code-panel__title { font-size: 0.9rem; font-weight: 700; }
+.referee-panel[data-open="true"] .referee-panel__head { border-bottom: 1.5px solid var(--line); }
+.referee-panel__title { font-size: 0.9rem; font-weight: 700; }
 /* Below 960px the panel starts collapsed with JS: keep it so until the lesson
    script mounts it (sets data-open + data-mounted), avoiding a first-paint jump.
    The toggle keeps its space but stays invisible until its label is right. */
 @media (max-width: 959.98px) {
-  html.js .code-panel:not([data-mounted]) .code-panel__head { border-bottom: 0; }
-  html.js .code-panel:not([data-mounted]) [data-action="toggle-code"] { visibility: hidden; }
+  html.js .referee-panel:not([data-mounted]) .referee-panel__head { border-bottom: 0; }
+  html.js .referee-panel:not([data-mounted]) [data-action="toggle-referee"] { visibility: hidden; }
 }
 
 
@@ -288,7 +288,7 @@ html:not(.js) .step-text + .step-text { border-top: 1.5px dashed var(--line); pa
   .lesson__head { grid-area: head; }
   .iso-canvas { grid-area: canvas; }
   .step-nav { grid-area: bar; }
-  .code-panel { grid-area: code; }
+  .referee-panel { grid-area: code; /* the referee panel takes the code panel's place */ }
   /* Capped to the viewport so Back/Next stay reachable on long steps. */
   .step-panel { grid-area: text; position: sticky; top: 16px; }
   /* With JS one step shows at a time: cap it to the viewport so Back/Next stay
@@ -382,3 +382,24 @@ html:not(.js) .step-text + .step-text { border-top: 1.5px dashed var(--line); pa
   .lesson-shell { grid-template-columns: 220px minmax(0, 1fr); }
   .lesson { --text-col: minmax(280px, 340px); }
 }
+
+/* Referee panel (spec §5.1) */
+.referee-steps { padding: 12px 14px; }
+.referee-step[hidden] { display: none !important; }
+.referee-step__signal { margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; }
+.referee-step__signal svg { width: 96px; height: auto; }
+.referee-step__signal figcaption { display: grid; gap: 4px; font-size: 0.9rem; }
+.referee-step__desc { color: var(--muted); }
+.referee-step__facts { margin: 10px 0 0; padding-top: 8px; border-top: 1.5px dashed var(--line); display: grid; gap: 2px; font-size: 0.9rem; }
+.referee-step__facts div { display: flex; gap: 6px; }
+.referee-step__facts dd { margin: 0; font-weight: 600; }
+.referee-step__signal + .referee-step__facts { margin-top: 10px; }
+.referee-step__signal:only-child { margin-bottom: 0; }
+.referee-step__card--yellow::before, .referee-step__card--red::before { content: ''; display: inline-block; width: 10px; height: 14px; margin-right: 6px; border: 1.5px solid var(--ink); border-radius: 2px; vertical-align: -2px; }
+.referee-step__card--yellow::before { background: var(--warn); }
+.referee-step__card--red::before { background: var(--danger); }
+.signal .sig-torso, .signal .sig-head { fill: var(--surface); stroke: var(--ink); stroke-width: 2.5px; }
+.signal .sig-limb, .signal .sig-whistle { fill: none; stroke: var(--ink); stroke-width: 5px; stroke-linecap: round; stroke-linejoin: round; }
+.signal .sig-motion { fill: none; stroke: var(--accent-strong); stroke-width: 2.5px; stroke-dasharray: 5 4; }
+.signal .sig-arrow { fill: var(--accent-strong); }
+.signal .sig-ball { fill: var(--surface); stroke: var(--ink); stroke-width: 2px; }

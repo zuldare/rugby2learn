@@ -1,0 +1,55 @@
+---
+import { signalDesc, signalMarkup, signalTitle } from '../engine/signals';
+import type { ResolvedStep } from '../engine/types';
+import { t, type Locale } from '../i18n';
+import { cardLabel, lawLabel, outcomeLabel } from '../lib/laws';
+
+interface Props {
+  lang: Locale;
+  steps: ResolvedStep[];
+}
+
+const { lang, steps } = Astro.props;
+---
+{/* Replaces patterns2learn's code panel (spec §5.1). One block per step; the lesson's per-step CSS
+    shows the current one and hides the whole panel on steps without referee data. */}
+<div class="referee-panel" data-open="true">
+  <div class="referee-panel__head">
+    <h2 class="referee-panel__title">{t(lang, 'refereePanel')}</h2>
+    <button
+      class="btn btn--small"
+      type="button"
+      data-action="toggle-referee"
+      aria-controls="referee-steps"
+      aria-expanded="true"
+      data-label-open={t(lang, 'hideReferee')}
+      data-label-closed={t(lang, 'showReferee')}
+      data-js-only
+    >{t(lang, 'hideReferee')}</button>
+  </div>
+  <div class="referee-steps" id="referee-steps">
+    {steps.map((s) => {
+      const r = s.referee;
+      return (
+        <section class="referee-step" data-step-id={s.id} hidden={!r || (!r.signal && !r.law && !r.outcome && !r.card)}>
+          {r?.signal && (
+            <figure class="referee-step__signal">
+              <Fragment set:html={signalMarkup(r.signal)} />
+              <figcaption>
+                <strong class="referee-step__name">{signalTitle(lang, r.signal)}</strong>
+                <span class="referee-step__desc">{signalDesc(lang, r.signal)}</span>
+              </figcaption>
+            </figure>
+          )}
+          {(r?.law || r?.outcome || r?.card) && (
+            <dl class="referee-step__facts">
+              {r.law && <div><dt class="sr-only">{t(lang, 'law')}</dt><dd>{t(lang, 'law')} {r.law.number} · {lawLabel(lang, r.law.key)}</dd></div>}
+              {r.outcome && <div><dt>{t(lang, 'sanction')}:</dt><dd>{outcomeLabel(lang, r.outcome)}</dd></div>}
+              {r.card && <div><dt class="sr-only">{t(lang, 'card')}</dt><dd class={`referee-step__card referee-step__card--${r.card}`}>{cardLabel(lang, r.card)}</dd></div>}
+            </dl>
+          )}
+        </section>
+      );
+    })}
+  </div>
+</div>

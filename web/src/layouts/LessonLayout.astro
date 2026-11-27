@@ -7,6 +7,7 @@ import StepBar from '../components/StepBar.astro';
 import DonateCard from '../components/DonateCard.astro';
 import Quiz from '../components/Quiz.astro';
 import StepPanel from '../components/StepPanel.astro';
+import RefereePanel from '../components/RefereePanel.astro';
 import type { Lesson } from '../engine/types';
 import { resolveSteps } from '../lib/lessons';
 import { t, type Locale } from '../i18n';
@@ -29,6 +30,8 @@ const ids = steps.map((s) => s.id);
 const stepCss = [
   ...ids.map((id) => `[data-lesson][data-step]:not([data-step="${id}"]) [data-step-id="${id}"]{display:none}`),
   `html.js [data-lesson]:not([data-step]) [data-step-id]:not([data-step-id="${ids[0]}"]){display:none}`,
+  // Steps without referee data hide the whole referee panel (spec §5.1).
+  ...steps.filter((s) => !s.referee).map((s) => `[data-lesson][data-step="${s.id}"] .referee-panel{display:none}`),
 ].join('\n');
 // `<` is escaped so the JSON can never close the script element.
 const sceneJson = JSON.stringify(lesson.scene).replace(/</g, '\\u003c');
@@ -65,6 +68,7 @@ const sceneJson = JSON.stringify(lesson.scene).replace(/</g, '\\u003c');
       <IsoCanvas scene={lesson.scene} steps={steps} label={text.title} />
       <StepBar lang={lang} steps={steps} />
       <StepPanel lang={lang} steps={steps} cheatsheetHref={`/${lang}/rules/${lesson.slug}/cheatsheet/`} />
+      <RefereePanel lang={lang} steps={steps} />
       </div>
       <div class="lesson-end">
         <Quiz lang={lang} slug={lesson.slug} questions={text.quiz} />

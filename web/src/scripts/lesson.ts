@@ -4,11 +4,11 @@ import { loadProgress, saveStep } from '../lib/progress';
 import './tree-progress';
 import './tree-drawer';
 
-const CODE_BREAKPOINT = '(max-width: 959.98px)';
+const PANEL_BREAKPOINT = '(max-width: 959.98px)';
 
-function mountCodePanel(root: HTMLElement): void {
-  const panel = root.querySelector<HTMLElement>('.code-panel');
-  const toggle = root.querySelector<HTMLButtonElement>('[data-action="toggle-code"]');
+function mountRefereePanel(root: HTMLElement): void {
+  const panel = root.querySelector<HTMLElement>('.referee-panel');
+  const toggle = root.querySelector<HTMLButtonElement>('[data-action="toggle-referee"]');
   if (!panel) return;
   const set = (open: boolean) => {
     panel.dataset.open = String(open);
@@ -16,7 +16,7 @@ function mountCodePanel(root: HTMLElement): void {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = (open ? toggle.dataset.labelOpen : toggle.dataset.labelClosed) ?? toggle.textContent;
   };
-  set(!window.matchMedia(CODE_BREAKPOINT).matches);
+  set(!window.matchMedia(PANEL_BREAKPOINT).matches);
   panel.dataset.mounted = '';
   toggle?.addEventListener('click', () => set(panel.dataset.open !== 'true'));
 }
@@ -98,7 +98,7 @@ function mountLesson(root: HTMLElement): void {
     if (i >= 0 && i !== player.index) player.goTo(i);
   });
 
-  mountCodePanel(root);
+  mountRefereePanel(root);
 }
 
 const root = document.querySelector<HTMLElement>('[data-lesson]');

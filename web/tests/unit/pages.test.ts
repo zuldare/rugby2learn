@@ -83,3 +83,17 @@ test('donate placeholder URL is never published', () => {
   }
 });
 
+
+test('referee panel: gesture + law when the step has a signal, law only without one, hidden when empty', () => {
+  const html = readFileSync(`${webRoot}/dist/es/rules/demo/index.html`, 'utf8');
+  const block = (id: string) => html.match(new RegExp(`<section[^>]*class="referee-step[^"]*"[^>]*data-step-id="${id}"[^>]*>([\\s\\S]*?)</section>`)) ?? null;
+  const signal = block('strategies');
+  expect(signal?.[0]).toContain('<svg');
+  expect(signal?.[0]).toContain('Ley 15 · Ruck');
+  expect(signal?.[0]).toContain('Golpe de castigo');
+  const lawOnly = block('price');
+  expect(lawOnly?.[0]).toContain('Ley 14 · Placaje');
+  expect(lawOnly?.[0]).not.toContain('<svg');
+  expect(html).toMatch(/<section[^>]*class="referee-step[^"]*"[^>]*data-step-id="intro"[^>]*hidden/);
+  expect(html).toContain('[data-lesson][data-step="intro"] .referee-panel{display:none}');
+});

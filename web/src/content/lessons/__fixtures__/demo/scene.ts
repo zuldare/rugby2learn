@@ -22,8 +22,8 @@ const scene: Scene = {
       highlight: ['ball'],
       moves: [{ entity: 'ball', pos: { x: 24.5, y: 34 }, arc: true }],
     },
-    { id: 'strategies', visible: ['p9', 'p10', 'p7', 'ball', 'off'], highlight: ['off'], moves: [{ entity: 'p9', pose: 'ground' }] },
-    { id: 'price', visible: ['p9', 'p10', 'p7', 'ball', 'off'], highlight: [], moves: [{ entity: 'p7', pos: { x: 29, y: 31 }, pose: 'bound' }] },
+    { id: 'strategies', visible: ['p9', 'p10', 'p7', 'ball', 'off'], highlight: ['off'], moves: [{ entity: 'p9', pose: 'ground' }], referee: { signal: 'penalty', law: { number: 15, key: 'ruck' }, outcome: 'penalty' } },
+    { id: 'price', visible: ['p9', 'p10', 'p7', 'ball', 'off'], highlight: [], moves: [{ entity: 'p7', pos: { x: 29, y: 31 }, pose: 'bound' }], referee: { law: { number: 14, key: 'tackle' } } },
   ],
 };
 
