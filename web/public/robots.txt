@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rugby2learn.vercel.app/sitemap-index.xml
+Sitemap: https://rugby.2learn.dev/sitemap-index.xml

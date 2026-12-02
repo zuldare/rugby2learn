@@ -31,18 +31,18 @@ test('every page has a footer with the author LinkedIn and GitHub links', () => 
 
 test('SEO and a11y basics on demo pages', () => {
   const html = readFileSync(`${webRoot}/dist/es/rules/demo/index.html`, 'utf8');
-  expect(html).toMatch(/<link rel="canonical" href="https:\/\/rugby2learn\.vercel\.app\/es\/rules\/demo\/?"/);
-  expect(html).toContain('hreflang="x-default" href="https://rugby2learn.vercel.app/"');
-  expect(html).toContain('property="og:image" content="https://rugby2learn.vercel.app/og.png"');
+  expect(html).toMatch(/<link rel="canonical" href="https:\/\/rugby\.2learn\.dev\/es\/rules\/demo\/?"/);
+  expect(html).toContain('hreflang="x-default" href="https://rugby.2learn.dev/"');
+  expect(html).toContain('property="og:image" content="https://rugby.2learn.dev/og.png"');
   expect(html).toContain('name="twitter:card" content="summary_large_image"');
   expect(html).toContain('rel="icon"');
   expect(html).toMatch(/aria-describedby="describe-intro"/);
   expect(existsSync(`${webRoot}/dist/sitemap-index.xml`)).toBe(true);
   expect(existsSync(`${webRoot}/dist/og.png`)).toBe(true);
-  expect(readFileSync(`${webRoot}/dist/robots.txt`, 'utf8')).toContain('Sitemap: https://rugby2learn.vercel.app/sitemap-index.xml');
+  expect(readFileSync(`${webRoot}/dist/robots.txt`, 'utf8')).toContain('Sitemap: https://rugby.2learn.dev/sitemap-index.xml');
   const root = readFileSync(`${webRoot}/dist/index.html`, 'utf8');
   expect(root).not.toContain('rel="canonical"');
-  expect(root).toContain('hreflang="x-default" href="https://rugby2learn.vercel.app/"');
+  expect(root).toContain('hreflang="x-default" href="https://rugby.2learn.dev/"');
 });
 
 test('home lists the six start-here rules in order, unfinished ones as coming soon', () => {
