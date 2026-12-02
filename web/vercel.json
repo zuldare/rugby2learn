@@ -23,14 +23,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "rugby2learn.vercel.app"
         }
       ],
-      "destination": "https://rugby.2learn.dev/:path*",
+      "destination": "https://rugby.2learn.dev/$1",
       "statusCode": 301
     }
   ]
